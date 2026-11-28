@@ -5,7 +5,7 @@
 (function () {
   'use strict';
   var E = window.Engine, D = window.GameData, doc = document;
-  var VERSION = '2.0';
+  var VERSION = '2.1';
   var SAVE_KEY = 'longcure.save.v1';   // unchanged on purpose: existing saves are found and migrated by Engine.deserialize
   var TABS = [
     { id: 'work', name: 'Work' }, { id: 'staff', name: 'Staff' }, { id: 'research', name: 'Research' },
@@ -1556,6 +1556,8 @@
       '<p><a class="ext" href="wiki.html" target="_blank" rel="noopener">The Long Cure Wiki \u2197</a>: every era, discovery, therapy and collaborator.</p>' +
       '<p><a class="ext" href="' + esc(D.DONATE.url) + '" target="_blank" rel="noopener noreferrer">Donate to ' + esc(D.DONATE.name) + ' \u2197</a></p>' +
       '<p>Everything before \u2018The Frontier\u2019 is drawn from the historical record. The Frontier is speculation. This is a game, not medical advice.</p>' +
+      '<div class="btns"><button type="button" data-act="m-update">Check for updates</button></div>' +
+      (m.updMsg ? '<p class="note" id="m-updmsg">' + esc(m.updMsg) + '</p>' : '') +
       '<p class="note" id="m-version" data-act="m-ver">The Long Cure, version ' + VERSION + '</p>' +
       (m.devMsg ? '<p class="note" id="m-devmsg">' + esc(m.devMsg) + '</p>' : '') + '</div>');
     return h.join('');
@@ -1601,6 +1603,7 @@
       else { closeAllModals(); store.del(SAVE_KEY); adopt(freshState(), false); save(); return; }
     }
     else if (act === 'm-reset-no') m.reset = 0;
+    else if (act === 'm-update') { forceUpdate(); m.updMsg = 'Saving and fetching the latest version\u2026'; }
     else if (act === 'm-ver') {
       dev.taps++;
       if (dev.taps < 5) return;
@@ -1612,6 +1615,17 @@
     menuRender();
   }
 
+  /* Save, drop the offline copy, ask the service worker for a new version, and reload from the network. Saves are in
+     localStorage, which this does not touch. */
+  function forceUpdate() {
+    save();
+    var jobs = [];
+    try {
+      if (window.caches && caches.keys) jobs.push(caches.keys().then(function (ks) { return Promise.all(ks.map(function (k) { return caches.delete(k); })); }));
+      if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) jobs.push(navigator.serviceWorker.getRegistrations().then(function (rs) { return Promise.all(rs.map(function (r) { return r.update().catch(function () {}); })); }));
+    } catch (e) { /* reload anyway */ }
+    Promise.all(jobs).catch(function () {}).then(function () { window.location.reload(); });
+  }
   // ── persistence
   function save() {
     if (!state) return false;
