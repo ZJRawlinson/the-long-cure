@@ -124,6 +124,8 @@
     { id: 'burner', name: 'Charcoal burner', era: 0, req: null, out: { fuel: 0.5 }, 'in': { coin: 0.02 }, text: 'Stacks wood under turf and lets it smoulder for days.' },
     { id: 'scholar', name: 'Scholar', era: 0, req: 'fabrica', out: { knowledge: 0.12 }, 'in': { coin: 0.05, notes: 0.25 }, text: 'Reads Galen against the opened body and writes down where they disagree.' },
     { id: 'prosector', name: 'Prosector', era: 0, req: 'fabrica', out: { specimens: 0.015 }, 'in': { coin: 0.04 }, text: 'Prepares the bodies of the executed for the anatomy lesson.' },
+    { id: 'demonstrator', name: 'Demonstrator of anatomy', era: 0, req: 'fabrica', out: { knowledge: 0.16, notes: 0.15 }, 'in': { coin: 0.04, specimens: 0.008 }, text: 'Cuts and shows while the lecturer reads from Galen. Since Vesalius, the professor does it himself.' },
+    { id: 'barber', name: 'Barber-surgeon', era: 0, req: 'pare', out: { coin: 0.1, notes: 0.4 }, 'in': { coin: 0.02, patients: 0.01 }, text: 'Bleeds, sets bones, dresses wounds and lances abscesses for a fee, and notes what he sees.' },
     { id: 'glassmaker', name: 'Glassmaker', era: 0, req: 'glassmaking', out: { glass: 0.1 }, 'in': { coin: 0.03, fuel: 0.4 }, text: 'Feeds the furnace and pulls clear glass from crushed pebbles and plant ash.' },
     { id: 'grinder', name: 'Lens grinder', era: 0, req: 'lensgrinding', craft: 'lens', rate: 0.01, 'in': { coin: 0.04 }, text: 'Grinds discs of glass against a brass lap. The first ones are mostly scrap.' },
     { id: 'printer', name: 'Printer', era: 0, req: 'printing', craft: 'treatise', rate: 0.004, 'in': { coin: 0.05 }, text: 'Sets type, pulls proofs and prints the sheets. Binding is another trade.' },
