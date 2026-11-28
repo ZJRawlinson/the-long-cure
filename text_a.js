@@ -118,6 +118,10 @@
     "A screen of barium platinocyanide glowed near a covered discharge tube. On 22 December he photographed the bones of his wife Bertha’s hand, ring and all; on 28 December he handed in his paper. He took no patent. He won the first Nobel Prize in Physics in 1901.");
 
   // Era 2 — therapies
+  h("ether",
+    "On 16 October 1846 at the Massachusetts General Hospital, William Morton gave ether while John Collins Warren removed a tumour from the neck of Gilbert Abbott, who felt no pain. ‘Gentlemen, this is no humbug.’ Without antisepsis, many wounds still festered.");
+  h("caustic",
+    "Pastes of arsenic or zinc chloride were spread on a tumour until it died and fell away, over days or weeks. In 1857 the Middlesex Hospital let the American Jesse Weldon Fell treat patients on its cancer ward with zinc chloride and bloodroot. The results were disputed; the paste destroyed healthy tissue too, and the pain was severe.");
   h("surgery",
     "In Lister’s wards at Glasgow, deaths after amputation fell from about 45 per cent to about 15 per cent by 1869. With the patient asleep and the wound clean, a surgeon could take the time to remove a tumour entire.");
   h("gastrectomy",

@@ -134,7 +134,7 @@
   T('huggins', 3, 1941, 'Hormone dependence of prostate cancer', 30, { data: 1200, patients: 2000 }, ['beatson'], []);
   T('avery', 3, 1944, 'The transforming principle is DNA', 34, { data: 2000, mice: 50 }, ['inbred_mice'], [['r', 'knowledge', 1.25]]);
   T('mustard', 3, 1942, 'Nitrogen mustard', 60, { data: 3000, reagents: 8000 }, ['magic_bullet', 'fisher'], [['r', 'knowledge', 1.5], ['capAll', 2]],
-    { big: true, opens: 4, needApproved: 8 });
+    { big: true, opens: 4, needApproved: 10 });
 
   // ───────── Era 4 · Molecules (1945–1982)
   T('nih', 4, 1946, 'Peer-reviewed public funding', 1, null, [], []);
@@ -173,7 +173,7 @@
   T('tamoxifen', 4, 1977, 'Anti-oestrogens', 38, { compounds: 600 }, ['ccnsc'], []);
   T('p53', 4, 1979, 'p53', 40, { antibodies: 3 }, ['src', 'hybridoma'], [['r', 'knowledge', 1.1]]);
   T('ras', 4, 1982, 'A human oncogene', 70, { data: 2.5e5, enzymes: 400, antibodies: 5 }, ['src', 'sanger'], [['r', 'knowledge', 1.5], ['capAll', 2]],
-    { big: true, opens: 5, needApproved: 16 });
+    { big: true, opens: 5, needApproved: 18 });
 
   // ───────── Era 5 · Targets (1982–2010; the era opens with the first human oncogene, 1982)
   T('hbv', 5, 1981, 'Hepatitis B vaccine', 1, { patients: 2e4 }, [], [], { cause: 'Hepatitis B virus (hepatitis C followed in 1989)' });
@@ -216,7 +216,7 @@
   T('tcga', 5, 2006, 'The Cancer Genome Atlas', 34, { seq: 1500 }, ['ngs'], [['r', 'knowledge', 1.3]]);
   T('sipuleucel', 5, 2010, 'A therapeutic cancer vaccine', 36, { celllines: 4e4 }, ['checkpoints_found'], []);
   T('checkpoint', 5, 2011, 'Checkpoint blockade', 70, { biologics: 20, data: 4e6 }, ['checkpoints_found', 'humanised'], [['r', 'knowledge', 1.5], ['capAll', 2]],
-    { big: true, opens: 6, needApproved: 36 });
+    { big: true, opens: 6, needApproved: 38 });
 
   // ───────── Era 6 · Immunity (2010–2025)
   T('htlv', 4, 1980, 'A human retrovirus', 7, { cells: 300, data: 2000 }, ['reverse_transcriptase'], [['r', 'data', 1.2]], { cause: 'Human T-cell leukaemia virus HTLV-1 (Poiesz, Gallo)', theory: 'Some human cancers are caused by viruses (Gallo; Hinuma and Yoshida).',
@@ -252,7 +252,7 @@
   T('neoantigen', 6, 2023, 'Personalised neoantigen vaccines', 28, { mrna: 2900, seq: 48000 }, ['mrna_vaccine', 'signatures'], []);
   T('til', 6, 2024, 'Tumour-infiltrating lymphocytes', 30, { doses: 720 }, ['car_t'], []);
   T('solid_car', 6, 2025, 'CAR-T reaches solid tumours', 70, { doses: 2900, data: 8e7 }, ['car_t', 'crispr'], [['r', 'knowledge', 1.5], ['capAll', 2]],
-    { big: true, opens: 7, needApproved: 45 });
+    { big: true, opens: 7, needApproved: 47 });
 
   // ───────── Era 7 · The Frontier (speculative)
   T('platform_trials', 7, 2028, 'Adaptive platform trials', 1, { patients: 2.4e5 }, [], [['nmult', 0.6], ['enrol', 3], ['slot', 1]], { spec: true });
