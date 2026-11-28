@@ -98,6 +98,21 @@
   for (var nk in D.NHS) D.NHS[nk] = D.NHS[nk].map(function (x) { return { name: x[0], url: NHS + x[1] }; });
   D.DONATE = { name: 'Cancer Research UK', url: 'https://www.cancerresearchuk.org/get-involved/donate' };
 
+  /* The hallmarks of cancer (Hanahan and Weinberg, Cell, 2000; updated 2011). Each has its own section in the Ledger:
+     understood once a discovery tagged to it is made, treated once a tagged therapy is in practice. */
+  D.HALLMARKS = [
+    { id: 'signalling', name: 'Sustaining proliferative signalling', text: 'Cancer cells switch on growth signals that they should only receive when told to divide.', tech: ['ras', 'src', 'egfr', 'kras', 'imatinib'], ther: ['glivec', 'egfrtki', 'g12c', 'osimertinib'] },
+    { id: 'suppressors', name: 'Evading growth suppressors', text: 'They ignore the brakes: the genes that stop a cell dividing when it should not.', tech: ['rb', 'p53', 'two_hit'], ther: ['cdk'] },
+    { id: 'death', name: 'Resisting cell death', text: 'Apoptosis, the cell\u2019s own suicide programme, is switched off or bypassed.', tech: ['btk', 'imatinib'], ther: ['btki', 'glivec'] },
+    { id: 'immortality', name: 'Enabling replicative immortality', text: 'Normal cells stop after a fixed number of divisions. Cancer cells do not.', tech: ['hela', 'tissue_culture'], ther: [] },
+    { id: 'angiogenesis', name: 'Inducing angiogenesis', text: 'A tumour that cannot grow new blood vessels stops at a few millimetres.', tech: ['angiogenesis'], ther: ['bev'] },
+    { id: 'invasion', name: 'Activating invasion and metastasis', text: 'Cells leave the first tumour and settle in distant organs, where the soil suits them.', tech: ['seed_soil'], ther: [] },
+    { id: 'instability', name: 'Genome instability and mutation', text: 'Errors in DNA accumulate, and the cell with the right errors wins.', tech: ['muller_x', 'boveri', 'signatures'], ther: ['tmz'] },
+    { id: 'inflammation', name: 'Tumour-promoting inflammation', text: 'The immune response meant to fight a tumour can, chronically, feed it.', tech: ['hpylori', 'coal_tar'], ther: [] },
+    { id: 'energetics', name: 'Reprogramming energy metabolism', text: 'Tumours burn glucose for growth even with oxygen to spare: the Warburg effect.', tech: ['warburg', 'metabolomics'], ther: ['idhi'] },
+    { id: 'immunity', name: 'Avoiding immune destruction', text: 'The immune system sees the tumour, and the tumour switches the immune system off.', tech: ['checkpoint', 'pd1', 'car_t', 'til'], ther: ['antipd1', 'ctla4', 'cart19', 'tils', 'bite'] }
+  ];
+
   /* Knowledge cost of a technology = w * ERA_SCALE[era]; other resources in t.x. tools/tune.js rescales per era. */
   D.ERA_SCALE = S.map(function (x) { return 30 * x; });
 

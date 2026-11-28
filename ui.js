@@ -1073,6 +1073,9 @@
       h.push('</ul>');
     }
     ['spread', 'stage', 'hallmarks', 'signatures'].forEach(function (k) { if (has[k]) lines.push(LEDGER_LINES[k]); });
+    var allHm = E.hallmarks(state);
+    h.push('<h2>The hallmarks of cancer</h2><p class="note">' + allHm.filter(function (x) { return x.status === 'treated'; }).length + ' treated, ' + allHm.filter(function (x) { return x.status === 'understood'; }).length + ' understood, ' + allHm.filter(function (x) { return x.status === 'unknown'; }).length + ' unknown.</p><ul class="hallmarks">' +
+      allHm.map(function (x) { return '<li class="hm-' + x.status + '"><b>' + esc(x.name) + '</b> <span class="tag">' + x.status + '</span><br><span class="note">' + esc(x.text) + '</span></li>'; }).join('') + '</ul>');
     if (lines.length) {
       h.push('<h2>What is understood</h2>');
       lines.forEach(function (l) { h.push('<p>' + esc(l) + '</p>'); });

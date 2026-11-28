@@ -862,6 +862,15 @@
     if (info.phase >= info.stages - 1) { st.st = 2; st.got = 0; dirty(s); E.log(s, 'approval', h.name + ': now in practice (on a corrected figure).', h.year); }
     else { st.ph = info.phase + 1; st.st = 0; st.got = 0; E.log(s, 'trial', h.name + ': ' + info.name + ' passed on a corrected figure.'); }
   }
+  /* Hallmarks: for each, the discoveries and therapies this run has tied to it, and a status: 'treated' (a tagged therapy
+     is in practice), 'understood' (a tagged discovery is made) or 'unknown'. */
+  E.hallmarks = function (s) {
+    return D.HALLMARKS.map(function (h) {
+      var t = h.tech.filter(function (id) { return s.tech[id]; }),
+        r = h.ther.filter(function (id) { return s.ther[id] && s.ther[id].st === 2; });
+      return { id: h.id, name: h.name, text: h.text, tech: t, ther: r, status: r.length ? 'treated' : t.length ? 'understood' : 'unknown' };
+    });
+  };
   E.integrityText = function (s) { var v = Math.round(s.lab.integrity == null ? 100 : s.lab.integrity); return v >= 90 ? 'good' : v >= 60 ? 'strained' : 'poor'; };
   function addOp(s, o) { o.id = ++s.lab.opN; s.lab.ops.push(o); return o; }
   function reviewCost(s, round) {
