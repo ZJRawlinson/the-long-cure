@@ -509,7 +509,7 @@
     x = [];
     for (var j in (b.boost || {})) { var job = E.job(j); if (job) x.push(esc(job.name) + ' +' + Math.round(b.boost[j] * 100) + '%'); }
     if (x.length) parts.push('boosts ' + x.join(', '));
-    return parts.length ? 'Each: ' + parts.join('; ') : '';
+    return parts.join('; ');
   }
   function effLine(e, need, verb) { // efficiency below 95% -> 'Running at 40%: short of coal.'
     if (!(e < 0.95)) return '';
@@ -633,27 +633,27 @@
     return need;
   }
   function jobIO(j) {
-    var p = jobPer(j), s = 'Each: ', outs = flowHtml(p.out, '+');
+    var p = jobPer(j), s = '', outs = flowHtml(p.out, '+');
     if (p.craft) {
       outs.push('+' + fmtSmall(p.crate) + ' ' + rn(p.craft.out) + '/s (one every ' + E.fmtTime(1 / p.crate) + ')');
       var mat = flowHtml(p.cin, '');
-      s += 'makes ' + outs.join(', ') + (mat.length ? ' from ' + mat.join(', ') : '');
+      s += outs.join(', ') + (mat.length ? ' from ' + mat.join(', ') : '');
     } else {
       var ins = flowHtml(p.ins, '');
       s += (outs.length ? outs.join(', ') : 'nothing') + (ins.length ? ' from ' + ins.join(', ') : '');
     }
-    s += p.wages > 0 ? ' \u00b7 wages ' + fmtSmall(p.wages) + ' ' + rn('coin') + '/s' : ' \u00b7 no wages (lives on fees)';
+    s += p.wages > 0 ? ' \u00b7 wages ' + fmtSmall(p.wages) + ' ' + rn('coin') + '/s' : ' \u00b7 no wages';
     return s;
   }
   function jobBoosts(j) {
     var out = [], m = E.mods(state);
     D.BUILDINGS.forEach(function (b) {
       if (!b.boost || !b.boost[j.id] || !E.buildingVisible(state, b)) return;
-      out.push(esc(b.name) + ' (+' + Math.round(b.boost[j.id] * 100) + '% each; you have ' + (state.bld[b.id] || 0) + ')');
+      out.push(esc(b.name) + ' +' + Math.round(b.boost[j.id] * 100) + '% (' + (state.bld[b.id] || 0) + ')');
     });
     if (!out.length) return '';
     var tot = (m.jb[j.id] || 1) - 1;
-    return 'Boosted by ' + out.join(', ') + (tot > 0 ? '. Now +' + Math.round(tot * 100) + '%.' : '.');
+    return 'Boosts: ' + out.join(', ') + (tot > 0 ? ' \u00b7 now +' + Math.round(tot * 100) + '%' : '');
   }
   function jobLineage(j) { // 'Becomes …' / 'Was …': the jobs that evolve into one another
     var parts = [], prev = E.jobFrom(j.id), nx = j.next && E.job(j.next);
@@ -661,18 +661,27 @@
     if (nx) parts.push('The work will change with the times.');
     return parts.length ? '<div class="note">' + parts.join(' ') + '</div>' : '';
   }
+  var openJobs = {};   // job cards the player has opened (this session)
+  function jobSummary(j) { // the job in a line: what one worker makes
+    var p = jobPer(j);
+    if (p.craft) return '+' + fmtSmall(p.crate) + ' ' + rn(p.craft.out) + '/s';
+    var outs = flowHtml(p.out, '+'); return outs.join(', ');
+  }
   function jobHtml(j) {
     function btn(n) {
       return '<button type="button" class="step" data-act="assign" data-id="' + j.id + '" data-n="' + n + '" aria-label="' +
         (n > 0 ? 'Assign ' : 'Withdraw ') + Math.abs(n) + ' ' + esc(j.name) + '">' + (n > 0 ? '+' : '\u2212') + Math.abs(n) + '</button>';
     }
+    var open = !!openJobs[j.id];   // compact by default: name, count, -1 / +1 and a one-line summary; tap the name for the rest
     return '<div class="card job" data-job="' + j.id + '">' +
-      '<div class="row"><span class="name">' + esc(j.name) + newTag('j.' + j.id) + '</span> <span class="count n-big" data-f="n"></span></div>' +
-      '<div class="sub" data-f="io"></div>' +
+      '<div class="jrow"><button type="button" class="jname" data-act="jinfo" data-id="' + j.id + '" aria-expanded="' + open + '"><span class="name">' + esc(j.name) + newTag('j.' + j.id) + '</span>' +
+      '<span class="jsum" data-f="sum"></span></button><span class="count n-big" data-f="n"></span>' + btn(-1) + btn(1) + '</div>' +
       '<div class="why" data-f="eff" hidden></div>' +
+      '<div class="jdet" data-f="det"' + (open ? '' : ' hidden') + '>' +
+      '<div class="sub" data-f="io"></div>' +
       '<div class="boost" data-f="boost" hidden></div>' +
       '<div class="flav">' + esc(j.text) + '</div>' + jobLineage(j) +
-      '<div class="ctl">' + btn(-10) + btn(-1) + btn(1) + btn(10) + '</div></div>';
+      '<div class="ctl">' + btn(-10) + btn(10) + '</div></div></div>';
   }
   function staffGroups() {
     return eraGroups(D.JOBS.filter(function (j) { return E.jobVisible(state, j); }), function (j) { return j.req ? E.tech(j.req).era : j.era; });
@@ -735,10 +744,12 @@
       var j = E.job(id), x = r.jobs[id], n = state.jobs[id] || 0;
       if (!j) continue;
       setText(x.f.n, String(n));
-      setHtml(x.f.io, jobIO(j));
+      setHtml(x.f.sum, jobSummary(j));
+      setHidden(x.f.det, !openJobs[id]);
+      if (openJobs[id]) setHtml(x.f.io, jobIO(j));
       var eff = n > 0 ? effLine(F.eff['j:' + id], jobNeed(j, n), 'Working') : '';
       setHtml(x.f.eff, eff); setHidden(x.f.eff, !eff);
-      var bo = jobBoosts(j);
+      var bo = openJobs[id] ? jobBoosts(j) : '';
       setHtml(x.f.boost, bo); setHidden(x.f.boost, !bo);
       setDisabled(x.b['-10'], n <= 0); setDisabled(x.b['-1'], n <= 0);
       setDisabled(x.b['1'], idle <= 0); setDisabled(x.b['10'], idle <= 0);
@@ -1785,6 +1796,7 @@
     else if (act === 'unqueue') E.dequeue(state, +b.getAttribute('data-i'));
     else if (act === 'nhs') showNhs(id);
     else if (act === 'endow') E.endow(state, id);
+    else if (act === 'jinfo') { openJobs[id] = !openJobs[id]; b.setAttribute('aria-expanded', openJobs[id] ? 'true' : 'false'); }
     else if (act === 'insight') E.buyInsight(state, id);
     else if (act === 'op-yes') E.opAccept(state, +id);
     else if (act === 'op-no') E.opDecline(state, +id);
