@@ -164,8 +164,8 @@
     // era 0
     { id: 'lodgings', name: 'Lodgings', era: 0, req: null, cost: { coin: 10, notes: 6 }, ratio: 1.22, house: 1, text: 'Rooms above a shop for two more pairs of hands.' },
     { id: 'patron', name: 'Patron', era: 0, req: null, cost: { notes: 20 }, ratio: 1.22, out: { coin: 0.1 }, text: 'A dedication on the title page; a purse in return.' },
-    { id: 'strongbox', name: 'Strongbox', era: 0, req: null, cost: { coin: 40 }, ratio: 1.18, cap: { coin: 160 }, text: 'Iron-bound, two locks, kept under the bed.' },
-    { id: 'study', name: 'Study', era: 0, req: null, cost: { coin: 25 }, ratio: 1.22, cap: { notes: 50, knowledge: 30, coin: 60 }, text: 'Shelves, a lockable chest and a table by the window.' },
+    { id: 'strongbox', name: 'Strongbox', era: 0, req: null, cost: { coin: 40 }, ratio: 1.18, cap: { coin: 100 }, text: 'Iron-bound, two locks, kept under the bed.' },
+    { id: 'study', name: 'Study', era: 0, req: null, cost: { coin: 25 }, ratio: 1.22, cap: { notes: 50, knowledge: 30 }, text: 'Shelves, a lockable chest and a table by the window.' },
     { id: 'theatre', name: 'Anatomy theatre', era: 0, req: 'fabrica', cost: { coin: 90, notes: 40 }, ratio: 1.4, cap: { specimens: 6 }, boost: { prosector: 0.3, scholar: 0.05 }, text: 'Steep tiers around a table, standing room only. Padua\'s, the first permanent one, opened in 1595.' },
     { id: 'woodshed', name: 'Wood store', era: 0, req: 'glassmaking', cost: { coin: 30 }, ratio: 1.2, cap: { fuel: 80, glass: 30 }, text: 'Dry storage for charcoal and finished glass.' },
     { id: 'furnace', name: 'Glass furnace', era: 0, req: 'glassmaking', cost: { coin: 70, fuel: 30 }, ratio: 1.35, boost: { glassmaker: 0.25 }, text: 'A beehive of brick that holds its heat overnight.' },
@@ -176,7 +176,7 @@
     { id: 'college', name: 'College', era: 1, req: 'royal_society', cost: { coin: 600, knowledge: 100 }, ratio: 1.25, house: 3, text: 'Rooms for Fellows, a hall and a laboratory in the cellar.' },
     { id: 'coffeehouse', name: 'Coffee house', era: 1, req: 'royal_society', cost: { coin: 300 }, ratio: 1.3, out: { notes: 1 }, boost: { philosopher: 0.08 }, text: 'Where experiments are argued over before they are published.' },
     { id: 'lectures', name: 'Public lecture series', era: 1, req: 'royal_society', cost: { knowledge: 300 }, ratio: 1.22, out: { coin: 1.2 }, text: 'Knowledge, sold by subscription.' },
-    { id: 'bank', name: 'Bank account', era: 1, req: 'royal_society', cost: { coin: 400 }, ratio: 1.2, cap: { coin: 900 }, text: 'Your money kept by goldsmiths, who give you a note for it.' },
+    { id: 'bank', name: 'Bank account', era: 1, req: 'royal_society', cost: { coin: 400 }, ratio: 1.2, cap: { coin: 500 }, text: 'Your money kept by goldsmiths, who give you a note for it.' },
     { id: 'archive1', name: 'Repository', era: 1, req: 'royal_society', cost: { coin: 350, paper: 60 }, ratio: 1.2, cap: { knowledge: 600, notes: 300, paper: 100 }, text: 'The Society’s collection of curiosities and papers.' },
     { id: 'cabinet', name: 'Anatomical cabinet', era: 1, req: 'royal_society', cost: { coin: 450, specimens: 4 }, ratio: 1.18, cap: { specimens: 30, cases: 40 }, text: 'Preparations in spirit, labelled and shelved, as in John Hunter’s collection.' },
     { id: 'foundry', name: 'Foundry', era: 1, req: 'micrographia', cost: { coin: 500 }, ratio: 1.3, cap: { brass: 60, fuel: 150 }, boost: { founder: 0.2 }, text: 'A casting floor and a lathe.' },
@@ -196,7 +196,7 @@
     // era 3
     { id: 'institute', name: 'Research institute', era: 3, req: 'institutes', cost: { coin: 3e5, knowledge: 1e5 }, ratio: 1.25, house: 10, text: 'Full-time investigators with no patients and no teaching.' },
     { id: 'foundation', name: 'Philanthropic foundation', era: 3, req: 'institutes', cost: { knowledge: 2e5 }, ratio: 1.22, out: { coin: 150 }, text: 'Industrial fortunes looking for a legacy.' },
-    { id: 'vault', name: 'Investment trust', era: 3, req: 'institutes', cost: { coin: 2e5 }, ratio: 1.2, cap: { coin: 1e6, knowledge: 4e5, data: 500 }, text: 'Endowment, archive and card index.' },
+    { id: 'vault', name: 'Investment trust', era: 3, req: 'institutes', cost: { coin: 2e5 }, ratio: 1.2, cap: { coin: 6e5, knowledge: 4e5, data: 500 }, text: 'Endowment, archive and card index.' },
     { id: 'mine', name: 'Ore contract', era: 3, req: 'radioactivity', cost: { coin: 2e5 }, ratio: 1.3, out: { ore: 0.4 }, cap: { ore: 500 }, text: 'Pitchblende residues bought by the tonne from the mines at Joachimsthal.' },
     { id: 'radiumclinic', name: 'Radium institute', era: 3, req: 'radium_therapy', cost: { coin: 4e5, radium: 1 }, ratio: 1.3, out: { patients: 0.5 }, cap: { patients: 400 }, text: 'Patients travel a long way to sit near a few milligrams of radium salt.' },
     { id: 'cultureroom', name: 'Tissue culture room', era: 3, req: 'tissue_culture', cost: { coin: 1.5e5, glass: 400 }, ratio: 1.3, cap: { cells: 80, reagents: 200 }, boost: { technician: 0.2 }, text: 'A sterile room, an incubator and racks of glass.' },
@@ -233,7 +233,7 @@
     // era 6
     { id: 'campus6', name: 'Biomedical campus', era: 6, req: 'checkpoint', cost: { coin: 6e8, knowledge: 1e8 }, ratio: 1.25, house: 80, text: 'Hospital, institute and industry on one site.' },
     { id: 'pharma', name: 'Pharma partnership', era: 6, req: 'checkpoint', cost: { knowledge: 4e8 }, ratio: 1.22, out: { coin: 8e5 }, text: 'Licensing deals and milestone payments.' },
-    { id: 'cloud', name: 'Cloud contract', era: 6, req: 'checkpoint', cost: { coin: 4e8 }, ratio: 1.2, cap: { coin: 2.5e9, knowledge: 1e9, data: 5e6, compute: 5e5, seq: 2e4 }, text: 'Storage and accounts that grow with what you put in them.' },
+    { id: 'cloud', name: 'Cloud contract', era: 6, req: 'checkpoint', cost: { coin: 4e8 }, ratio: 1.2, cap: { coin: 1.5e9, knowledge: 1e9, data: 5e6, compute: 5e5, seq: 2e4 }, text: 'Storage and accounts that grow with what you put in them.' },
     { id: 'globalnet', name: 'Global trial network', era: 6, req: 'basket', cost: { coin: 6e8 }, ratio: 1.3, out: { patients: 60 }, cap: { patients: 2e5 }, text: 'One protocol, forty countries.' },
     { id: 'cleanroom', name: 'GMP clean room', era: 6, req: 'car_t', cost: { coin: 8e8 }, ratio: 1.3, boost: { manufacturer: 0.2, vectorlab: 0.15 }, text: 'Graded air, gowning rooms and a quality department that signs off every batch.' },
     { id: 'gpufarm', name: 'GPU cluster', era: 6, req: 'deep_learning', cost: { coin: 5e8 }, ratio: 1.3, out: { compute: 400 }, 'in': { power: 60 }, cap: { compute: 2e6, power: 1e5 }, text: 'Graphics processors repurposed to train neural networks.' },
@@ -248,7 +248,7 @@
     { id: 'consortium', name: 'Global health consortium', era: 7, req: 'platform_trials', cost: { knowledge: 5e9 }, ratio: 1.22, out: { coin: 8e6 }, text: 'Governments and funders pooling budgets against one disease.' },
     { id: 'platform', name: 'Decentralised trial platform', era: 7, req: 'platform_trials', cost: { coin: 1e10 }, ratio: 1.3, out: { patients: 400 }, cap: { patients: 3e6 }, text: 'Every willing patient, wherever they live, can enrol.' },
     { id: 'ppa', name: 'Dedicated power contract', era: 7, req: 'ai_design', cost: { coin: 5e9 }, ratio: 1.25, out: { power: 1500 }, cap: { power: 2e4 }, text: 'The whole output of a power plant, contracted for before the data centre is built.' },
-    { id: 'aidc', name: 'AI datacentre', era: 7, req: 'ai_design', cost: { coin: 8e9 }, ratio: 1.3, out: { compute: 6000 }, 'in': { power: 400 }, cap: { compute: 5e7, power: 1e6, data: 1e8, coin: 5e10, knowledge: 2e10 }, text: 'Models that propose binders, receptors and trial designs.' },
+    { id: 'aidc', name: 'AI datacentre', era: 7, req: 'ai_design', cost: { coin: 8e9 }, ratio: 1.3, out: { compute: 6000 }, 'in': { power: 400 }, cap: { compute: 5e7, power: 1e6, data: 1e8, coin: 2e10, knowledge: 2e10 }, text: 'Models that propose binders, receptors and trial designs.' },
     { id: 'atlasb', name: 'Living tumour atlas', era: 7, req: 'atlas', cost: { coin: 6e9 }, ratio: 1.3, out: { data: 3e4 }, 'in': { seq: 2, compute: 50 }, text: 'Spatial maps of every tumour, updated with each biopsy.' },
     { id: 'cloudlab', name: 'Cloud laboratory', era: 7, req: 'platform_trials', cost: { coin: 4e9 }, ratio: 1.17, cap: { compounds: 3e5, seq: 2e5, celllines: 2e5, enzymes: 2e5, isotopes: 2e4, reagents: 2e6 }, text: 'Remote-controlled laboratories that store and run everything for you.' },
     { id: 'biofoundry', name: 'Biofoundry', era: 7, req: 'allogeneic', cost: { coin: 1e10 }, ratio: 1.3, boost: { manufacturer: 0.3, vectorlab: 0.3, designer: 0.2 }, text: 'Automated design–build–test for engineered cells.' }
