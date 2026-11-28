@@ -686,7 +686,7 @@
     var h = [], g = staffGroups();
     h.push('<p class="staffline">Staff <span class="mono" data-f="pop"></span> / housing <span class="mono" data-f="house"></span> \u00b7 idle <span class="mono" data-f="idle"></span></p>');
     h.push('<p class="note" data-f="arrive"></p>');
-    h.push('<p class="note">Every worker draws wages in coin. A job whose inputs run short slows down, and so does everything that depends on what it makes.</p>');
+    h.push('<p class="note">A job whose inputs run short slows down, and so does everything that depends on what it makes.</p>');
     if (g.cur.length) {
       h.push('<div class="group" data-era="' + state.era + '">');
       if (g.eras.length) { var e0 = D.ERAS[state.era]; h.push('<h3 class="g-head">' + esc(e0.name) + '<span class="g-span">' + esc(e0.span) + '</span></h3>'); }
