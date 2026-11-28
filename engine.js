@@ -5,7 +5,7 @@
   'use strict';
   var D = root.GameData;
   if (!D && typeof require === 'function') {
-    require('./data.js'); require('./tech.js'); require('./therapies.js');
+    require('./data.js'); require('./tech.js'); require('./therapies.js'); require('./collab.js');
     ['a', 'b', 'c', 'd', 'e'].forEach(function (k) {
       try { require('./text_' + k + '.js'); } catch (e) { if (e.code !== 'MODULE_NOT_FOUND') throw e; }
     });
@@ -22,9 +22,12 @@
   var TR = D.TRIALS;
 
   // ── indexes
-  var idx;
+  var idx, IMG = {};
+  function has(list, x) { return list.indexOf(x) >= 0; }
   function reindex() {
-    idx = { tech: {}, bld: {}, ther: {}, res: {}, craft: {}, type: {}, job: {}, craftByOut: {} };
+    idx = { tech: {}, bld: {}, ther: {}, res: {}, craft: {}, type: {}, job: {}, craftByOut: {}, collab: {} };
+    (D.COLLABS || []).forEach(function (c) { idx.collab[c.id] = c; });
+    IMG = {}; (D.IMAGING || []).forEach(function (id) { IMG[id] = 1; });
     D.TECHS.forEach(function (t) { idx.tech[t.id] = t; });
     D.BUILDINGS.forEach(function (b) { idx.bld[b.id] = b; });
     D.THERAPIES.forEach(function (t) { idx.ther[t.id] = t; });
@@ -42,6 +45,7 @@
   E.job = function (id) { return idx.job[id]; };
   E.craftDef = function (id) { return idx.craft[id]; };
   E.craftFor = function (resId) { return idx.craftByOut[resId]; };
+  E.collab = function (id) { return idx.collab[id]; };
   E.data = D;
 
   var TX = function () { return D.TEXT || {}; };
@@ -49,12 +53,13 @@
   E.therapyText = function (id) { return (TX().ther || {})[id] || { text: '' }; };
 
   // ── state
-  E.newState = function (now) {
+  E.newState = function (now, legacy) {
     var s = { v: SAVE_VERSION, t: now || 0, played: 0, era: 0, res: {}, bld: {}, tech: {}, ther: {}, seen: {}, rev: {},
       made: {}, jobs: {}, vis: {}, pop: 0, popT: 0, log: [], ev: {}, nextEv: 300, seed: ((now || 1) >>> 0) || 1, clicks: 0,
-      won: false, wonAt: 0, startedAt: now || 0 };
+      won: false, wonAt: 0, startedAt: now || 0, legacy: legacy || E.newLegacy(), lab: newLab() };
     D.RES.forEach(function (r) { s.res[r.id] = 0; });
     E.log(s, 'era', D.ERAS[0].intro);
+    startRun(s);
     return s;
   };
   E.serialize = function (s) { var o = {}; for (var k in s) if (k.charAt(0) !== '_') o[k] = s[k]; return JSON.stringify(o); };
@@ -63,6 +68,7 @@
     if (!s || typeof s !== 'object' || !s.res || typeof s.res !== 'object') throw new Error('not a save');
     var f = E.newState(s.t); f.log = [];
     for (var k in s) f[k] = s[k];
+    f.legacy = cleanLegacy(s.legacy); f.lab = cleanLab(s.lab);
     if (!s.vis || typeof s.vis !== 'object') { // saves from before first-sight rules: keep what the player has already seen
       s.vis = {};
       for (var vb in s.seen || {}) if (/^[bct]\./.test(vb)) s.vis[vb] = 1;
@@ -129,10 +135,12 @@
     var m = { b: {}, j: {}, jin: {}, r: {}, cap: {}, craft: {}, jb: {}, click: 1, clickKn: 0, pop: 1, house: 1,
       sigma: 1, enrol: 1, nmult: 1, slots: 1, auto: false, p1: 0, bio: false };
     function mul(o, k, v) { o[k] = (o[k] || 1) * v; }
-    for (var id in s.tech) {
-      var t = idx.tech[id]; if (!t) continue;
-      for (var i = 0; i < t.fx.length; i++) {
-        var f = t.fx[i], k = f[0];
+    var team = E.team(s), L = D.LEGACY, imaging = has(team, 'franklin'), tu = has(team, 'tu') ? 1 + L.tuPerEra * s.era : 1;
+    var grudge = E.grudge(s);
+    function apply(fx, amp) { // amp(value, kind) scales the bonus part of an effect
+      for (var i = 0; i < fx.length; i++) {
+        var f = fx[i], k = f[0];
+        if (amp) { f = f.slice(); var vi = k === 'jin' ? 3 : (k === 'b' || k === 'j' || k === 'r' || k === 'cap' || k === 'craft') ? 2 : 1; if (typeof f[vi] === 'number') f[vi] = amp(f[vi], k); }
         if (k === 'b') mul(m.b, f[1], f[2]);
         else if (k === 'j') mul(m.j, f[1], f[2]);
         else if (k === 'jin') { m.jin[f[1]] = m.jin[f[1]] || {}; mul(m.jin[f[1]], f[2], f[3]); }
@@ -153,6 +161,23 @@
         else if (k === 'bio') m.bio = true;
       }
     }
+    function boost(x) { return function (v, k) { if (k === 'clickKn' || k === 'slot' || k === 'p1') return v; return v < 1 ? Math.pow(v, x) : 1 + (v - 1) * x; }; }
+    for (var id in s.tech) {
+      var t = idx.tech[id]; if (!t) continue;
+      var a = 1;
+      if (imaging && IMG[id]) a *= L.imagingBoost;
+      if (tu > 1 && t.era <= 1) a *= tu;
+      apply(t.fx, a !== 1 ? boost(a) : null);
+    }
+    team.forEach(function (cid) {
+      var c = idx.collab[cid]; if (!c || !c.fx) return;
+      apply(c.fx, grudge === cid ? boost(0.5) : null);
+    });
+    if (has(team, 'mullis') && s.legacy.mullis && idx.res[s.legacy.mullis]) {
+      D.RES.forEach(function (r) { if (r.id !== s.legacy.mullis) mul(m.r, r.id, L.mullisOther); });
+      mul(m.r, s.legacy.mullis, E.mullisAmp(s));
+    }
+    (s.lab.buffs || []).forEach(function (b) { if (b.until > s.played) mul(m.r, b.r, b.m); });
     for (var bid in s.bld) {
       var b = idx.bld[bid], n = s.bld[bid]; if (!b || !n || !b.boost) continue;
       for (var jid in b.boost) m.jb[jid] = (m.jb[jid] || 1) + n * b.boost[jid];
@@ -220,6 +245,7 @@
       var cost = E.craftCost(s, c); if (!E.canAfford(s, cost)) break;
       pay(s, cost); s.res[c.out] += 1; s.made[id] = (s.made[id] || 0) + 1; s.seen[c.out] = 1; done++;
     }
+    if (done) serendipity(s);
     return done;
   };
 
@@ -278,10 +304,10 @@
   E.applyBalance = function (b) { bal = b; };
   E.balance = function () { return bal; };
   function eraFactor(kind, era) { return bal && bal[kind] && bal[kind][era] != null ? bal[kind][era] : 1; }
-  E.techCost = function (t) { // knowledge scales with bal.tech; materials with bal.mat (falls back to bal.tech)
+  E.techCost = function (t, s) { // knowledge scales with bal.tech; materials with bal.mat (falls back to bal.tech)
     var f = eraFactor('tech', t.era), fm = bal && bal.mat ? eraFactor('mat', t.era) : f, c = {}, r;
     if (t.cost) { for (r in t.cost) c[r] = t.cost[r] <= 20 ? t.cost[r] : round2(t.cost[r] * f); return c; }
-    if (t.w > 0) c.knowledge = round2(t.w * D.ERA_SCALE[t.era] * f);
+    if (t.w > 0 && !(s && t.id === 'double_helix' && E.pair(s))) c.knowledge = round2(t.w * D.ERA_SCALE[t.era] * f);
     for (r in t.x) { var v = t.x[r] * fm; c[r] = v < 20 ? Math.max(1, Math.round(v)) : round2(v); }
     return c;
   };
@@ -322,7 +348,7 @@
   E.techState = function (s, t) {
     if (s.tech[t.id]) return 'owned';
     if (!prereqs(s, t)) return 'hidden';
-    if (E.revealed(s, t)) return t.auto ? 'hidden' : (gate(s, 't.' + t.id, E.techCost(t)) ? 'open' : 'hidden');
+    if (E.revealed(s, t)) return t.auto ? 'hidden' : (gate(s, 't.' + t.id, E.techCost(t, s)) ? 'open' : 'hidden');
     return t.hint ? 'rumour' : 'hidden';
   };
   E.techVisible = function (s, t) { return E.techState(s, t) === 'open'; };
@@ -342,13 +368,13 @@
     var tx = E.techText(t.id);
     E.log(s, t.big || t.auto ? 'big' : 'tech', (t.auto ? 'Discovery: ' : '') + t.name + (tx.who ? ' — ' + tx.who : '') + (tx.text ? '. ' + tx.text : '.'), t.year);
     if (t.opens != null && t.opens > s.era) { s.era = t.opens; E.log(s, 'era', D.ERAS[s.era].name + ' (' + D.ERAS[s.era].span + '). ' + D.ERAS[s.era].intro, t.year); }
-    if (t.win && !s.won) { s.won = true; s.wonAt = s.played; }
+    if (t.win && !s.won) { s.won = true; s.wonAt = s.played; s.legacy.wins++; }
     if (t.auto) (s._found = s._found || []).push(t.id);
   }
   E.buyTech = function (s, id) {
     var t = idx.tech[id]; if (!t || E.techState(s, t) !== 'open' || E.techBlocked(s, t)) return false;
-    var c = E.techCost(t); if (!E.canAfford(s, c)) return false;
-    pay(s, c); acquire(s, t); return true;
+    var c = E.techCost(t, s); if (!E.canAfford(s, c)) return false;
+    pay(s, c); acquire(s, t); serendipity(s); return true;
   };
   /* Chance discoveries: free, the moment their conditions hold. Returns the ids found (the UI announces them). */
   E.checkDiscoveries = function (s) {
@@ -374,7 +400,12 @@
     return true;
   }
   E.gate = gate;
-  E.buildingUnlocked = function (s, b) { return !b.req || !!s.tech[b.req]; };
+  E.buildingUnlocked = function (s, b) {
+    if (b.req && !s.tech[b.req]) return false;
+    if (b.needAny && !b.needAny.some(function (x) { return s.bld[x] > 0; }) && !(s.bld[b.id] > 0)) return false;
+    return true;
+  };
+  E.buildingMaxed = function (s, b) { return b.max != null && (s.bld[b.id] || 0) >= b.max; };
   E.buildingVisible = function (s, b) {
     if (!E.buildingUnlocked(s, b)) return false;
     return (s.bld[b.id] || 0) > 0 || gate(s, 'b.' + b.id, E.buildingCost(s, b));
@@ -386,13 +417,15 @@
   E.observe = function (s) {
     var m = E.mods(s), caps = E.caps(s);
     s.res.notes = Math.min(caps.notes, s.res.notes + m.click); s.clicks++; s.seen.notes = 1;
+    serendipity(s);
     if (m.clickKn > 0) s.res.knowledge = Math.min(caps.knowledge, s.res.knowledge + m.clickKn * Math.max(1, E.rates(s, 0).knowledge));
     return m.click;
   };
   E.buyBuilding = function (s, id) {
     var b = idx.bld[id]; if (!b || !E.buildingVisible(s, b)) return false;
+    if (E.buildingMaxed(s, b)) return false;
     var c = E.buildingCost(s, b); if (!E.canAfford(s, c)) return false;
-    pay(s, c); s.bld[id] = (s.bld[id] || 0) + 1; dirty(s); return true;
+    pay(s, c); s.bld[id] = (s.bld[id] || 0) + 1; dirty(s); serendipity(s); return true;
   };
 
   // ── clinical trials
@@ -463,10 +496,12 @@
       if (info.phase >= info.stages - 1) {
         st.st = 2; st.got = 0; dirty(s);
         E.log(s, 'approval', h.name + ': now in practice' + (tx.text ? '. ' + tx.text : '.'), h.year);
+        maybeReview(s);
         return 'approved';
       }
       st.ph = info.phase + 1; st.st = 0; st.got = 0;
       E.log(s, 'trial', h.name + ': ' + info.name + ' succeeded (' + st.n + ' patients).');
+      maybeReview(s);
       if (E.mods(s).auto) E.startTrial(s, h.id, st.sz);
       return 'advanced';
     }
@@ -542,12 +577,14 @@
     if (s.pop > H) { s.pop = H; trimJobs(s); }
     advanceTrials(s, dt);
     E.checkDiscoveries(s);
+    labTick(s, dt);
     s.nextEv -= dt;
     if (s.nextEv <= 0) { fireEvent(s); s.nextEv = 240 + rnd(s) * 300; }
     s.played += dt;
   };
   E.offline = function (s, seconds) {
-    var secs = Math.max(0, Math.min(seconds, E.OFFLINE_CAP));
+    var secs = Math.max(0, Math.min(seconds, E.OFFLINE_CAP)), bonus = E.curieBonus(s, secs);
+    secs += bonus;
     var before = {}, last = s.log[s.log.length - 1], r;
     for (r in s.res) before[r] = s.res[r];
     var steps = Math.min(4000, Math.max(1, Math.ceil(secs / 5))), dt = secs / steps;
@@ -555,8 +592,227 @@
     var gained = {};
     for (r in s.res) if (s.res[r] - before[r] > 0) gained[r] = s.res[r] - before[r];
     var at = last ? s.log.indexOf(last) : -1;
-    return { seconds: secs, capped: seconds > E.OFFLINE_CAP, gained: gained, entries: s.log.slice(at + 1) };
+    return { seconds: secs - bonus, bonus: bonus, capped: seconds > E.OFFLINE_CAP, gained: gained, entries: s.log.slice(at + 1) };
   };
+
+  // ── legacy: publication, citations and collaborators. The legacy object travels from run to run inside the save.
+  E.newLegacy = function () {
+    return { pubs: 0, wins: 0, cites: 0, earned: 0, rec: {}, team: [], mullis: null, mendel: [], bestEra: 0, bestSurv: 0, history: [] };
+  };
+  function cleanLegacy(g) {
+    var f = E.newLegacy();
+    if (!g || typeof g !== 'object' || Array.isArray(g)) return f;
+    ['pubs', 'wins', 'cites', 'earned', 'bestEra', 'bestSurv'].forEach(function (k) { if (typeof g[k] === 'number' && isFinite(g[k]) && g[k] >= 0) f[k] = g[k]; });
+    f.pubs = Math.floor(f.pubs); f.wins = Math.floor(f.wins); f.bestEra = Math.min(D.ERAS.length - 1, Math.floor(f.bestEra));
+    if (g.rec && typeof g.rec === 'object') for (var id in g.rec) if (idx.collab[id]) f.rec[id] = 1;
+    if (Array.isArray(g.team)) g.team.forEach(function (id) { if (f.rec[id] && f.team.indexOf(id) < 0) f.team.push(id); });
+    if (!E.teamOk(f.team, f)) f.team = [];
+    if (typeof g.mullis === 'string' && D.MULLIS_RES.indexOf(g.mullis) >= 0) f.mullis = g.mullis;
+    if (Array.isArray(g.mendel)) g.mendel.forEach(function (id) { var t = idx.tech[id]; if (t && t.era === 0 && t.opens == null && f.mendel.indexOf(id) < 0) f.mendel.push(id); });
+    if (Array.isArray(g.history)) f.history = g.history.filter(function (h) { return h && typeof h === 'object'; }).slice(-50);
+    return f;
+  }
+  function newLab() {
+    return { cites: 0, pt: 0, ph: 0, ops: [], buffs: [], opN: 0, grantT: 600, freezeT: 2400, jumpT: 900, flemT: -1e9, revT: 0 };
+  }
+  function cleanLab(l) {
+    var f = newLab();
+    if (!l || typeof l !== 'object' || Array.isArray(l)) return f;
+    for (var k in f) if (typeof f[k] === 'number' && typeof l[k] === 'number' && isFinite(l[k])) f[k] = l[k];
+    if (Array.isArray(l.ops)) f.ops = l.ops.filter(function (o) { return o && typeof o === 'object' && typeof o.k === 'string' && o.cost && typeof o.cost === 'object'; });
+    if (Array.isArray(l.buffs)) f.buffs = l.buffs.filter(function (b) { return b && idx.res[b.r] && b.m > 0 && b.until > 0; });
+    return f;
+  }
+  function startRun(s) { // perks that act once, at the start of a run
+    if (has(E.team(s), 'mendel') && s.legacy.mendel.length) {
+      s.legacy.mendel.forEach(function (id) { if (idx.tech[id]) { s.tech[id] = 1; s.rev[id] = 1; s.vis['t.' + id] = 1; } });
+      dirty(s);
+      E.log(s, 'big', 'Gregor Mendel has kept your old notes: ' + s.legacy.mendel.length + ' discoveries are already in the notebook.');
+    }
+  }
+  E.slots = function (s) { return s.legacy.wins > 0 ? D.LEGACY.slotsAfterWin : D.LEGACY.slots; };
+  E.team = function (s) { return (s.legacy && s.legacy.team) || []; };
+  E.hasCollab = function (s, id) { return has(E.team(s), id); };
+  E.pair = function (s) { var t = E.team(s); return has(t, 'watson') && has(t, 'crick'); };
+  /* Which collaborator is under Franklin's grudge (only one of Watson and Crick alongside her), or null. */
+  E.grudge = function (s) {
+    var t = E.team(s); if (!has(t, 'franklin')) return null;
+    var w = has(t, 'watson'), c = has(t, 'crick');
+    return w && !c ? 'watson' : c && !w ? 'crick' : null;
+  };
+  /* A team is allowed if it fits the slots, everyone is recruited, and Franklin is not asked to work with both Watson and Crick. */
+  E.teamOk = function (team, g, slots) {
+    if (slots != null && team.length > slots) return false;
+    for (var i = 0; i < team.length; i++) if (!g.rec[team[i]] || team.indexOf(team[i]) !== i) return false;
+    return !(has(team, 'franklin') && has(team, 'watson') && has(team, 'crick'));
+  };
+  E.mullisAmp = function (s) { return Math.pow(2, 1 + Math.floor(s.era / 2)); };
+  E.curieBonus = function (s, secs) { // extra seconds credited: integral of 2^(-t/h) over the time away
+    if (!s.legacy || !has(E.team(s), 'curie') || !(secs > 0)) return 0;
+    var h = D.LEGACY.curieHalfLife;
+    return h / Math.LN2 * (1 - Math.pow(2, -secs / h));
+  };
+  E.title = function (s) {
+    var t = ''; (D.LEGACY.titles || []).forEach(function (x) { if (s.legacy.pubs >= x.pubs) t = x.title; });
+    return t;
+  };
+  E.canPublish = function (s) { return s.era >= D.LEGACY.publishEra || s.won; };
+  /* Citations a publication of this run would earn. */
+  E.citations = function (s) {
+    var sv = E.survival(s).overall, n = E.approvedCount(s);
+    var base = 10 * s.era + 1.5 * n + 60 * sv + (s.won ? 50 : 0), bonus = s.lab.cites || 0;
+    var credit = E.hasCollab(s, 'franklin') && !E.grudge(s) ? D.LEGACY.franklinCredit : 1;
+    return { base: base, bonus: bonus, credit: credit, total: Math.round((base + bonus) * credit) };
+  };
+  E.recruit = function (s, id) {
+    var c = idx.collab[id], g = s.legacy;
+    if (!c || g.rec[id] || g.cites < c.cost) return false;
+    g.cites -= c.cost; g.rec[id] = 1;
+    return true;
+  };
+  /* Publish: bank the citations, remember what this run achieved, and begin a new run with the chosen team. */
+  E.publish = function (s, team, mullisRes, now, recruits) {
+    if (!E.canPublish(s)) return null;
+    var g = s.legacy, c = E.citations(s), spend = 0, rec = {}, id;
+    recruits = (recruits || []).filter(function (x, i, a) { return idx.collab[x] && !g.rec[x] && a.indexOf(x) === i; });
+    recruits.forEach(function (x) { spend += idx.collab[x].cost; });
+    if (spend > g.cites + c.total) return null;
+    for (id in g.rec) rec[id] = 1;
+    recruits.forEach(function (x) { rec[x] = 1; });
+    team = (team || []).filter(function (x, i, a) { return a.indexOf(x) === i; });
+    if (!E.teamOk(team, { rec: rec }, E.slots(s))) return null;
+    g.pubs++; g.cites += c.total - spend; g.earned += c.total; g.rec = rec;
+    g.bestEra = Math.max(g.bestEra, s.era); g.bestSurv = Math.max(g.bestSurv, E.survival(s).overall);
+    D.TECHS.forEach(function (t) { if (s.tech[t.id] && t.era === 0 && t.opens == null && g.mendel.indexOf(t.id) < 0) g.mendel.push(t.id); });
+    g.history.push({ n: g.pubs, era: s.era, year: E.year(s), cites: c.total, surv: E.survival(s).overall, played: s.played, team: E.team(s).slice() });
+    if (g.history.length > 50) g.history.splice(0, g.history.length - 50);
+    g.team = team;
+    if (mullisRes && D.MULLIS_RES.indexOf(mullisRes) >= 0) g.mullis = mullisRes;
+    if (has(team, 'mullis') && !g.mullis) g.mullis = 'reagents';
+    var n = E.newState(now || s.t || 1, g);
+    if (n.seed === s.seed) n.seed = (s.seed ^ 0x5bd1e995) >>> 0;
+    E.log(n, 'pub', 'Publication ' + g.pubs + ' is out: ' + c.total + ' citations. A new notebook, page one.');
+    return n;
+  };
+
+  // ── lab life: grants, Reviewer 2, freezers, jumping genes, serendipity and posters
+  function pick(s, list) { return list[Math.floor(rnd(s) * list.length) % list.length]; }
+  function addKnow(s, seconds) {
+    var caps = E.caps(s), k = Math.max(5, seconds * Math.max(0, E.rates(s, 0).knowledge));
+    s.res.knowledge = Math.min(caps.knowledge, s.res.knowledge + k);
+    return k;
+  }
+  function roundCost(x) { return x < 20 ? Math.max(1, Math.round(x)) : round2(x); }
+  function serendipity(s) { // Alexander Fleming: any action may turn up something
+    if (!E.hasCollab(s, 'fleming') || s.played - s.lab.flemT < D.LEGACY.flemingCool) return;
+    if (rnd(s) >= D.LEGACY.flemingP) return;
+    s.lab.flemT = s.played;
+    addKnow(s, 60);
+    var line = 'Serendipity. ' + pick(s, D.LAB.serendipity), rum = E.rumours(s);
+    if (rum.length && rnd(s) < 0.4) { var t = rum[Math.floor(rnd(s) * rum.length)]; s.rev[t.id] = 1; line += ' It points straight at ' + t.name.toLowerCase() + '.'; }
+    E.log(s, 'luck', line);
+  }
+  E.ops = function (s) { return s.lab.ops; };
+  function addOp(s, o) { o.id = ++s.lab.opN; s.lab.ops.push(o); return o; }
+  function reviewCost(s, round) {
+    var r = E.rates(s, 0), f = Math.pow(1.6, round - 1);
+    return { knowledge: roundCost(Math.max(10, 60 * Math.max(0, r.knowledge)) * f), coin: roundCost(Math.max(10, 45 * Math.max(0, r.coin)) * f) };
+  }
+  function maybeReview(s) {
+    if (s.played < s.lab.revT || s.lab.ops.some(function (o) { return o.k === 'review'; }) || rnd(s) >= 0.35) return;
+    s.lab.revT = s.played + 480;
+    addOp(s, { k: 'review', round: 1, text: pick(s, D.LAB.review), cost: reviewCost(s, 1), exp: s.played + 300 });
+  }
+  E.opAccept = function (s, id) {
+    var o = null, i;
+    for (i = 0; i < s.lab.ops.length; i++) if (s.lab.ops[i].id === id) o = s.lab.ops[i];
+    if (!o || !E.canAfford(s, o.cost)) return false;
+    pay(s, o.cost);
+    s.lab.ops.splice(s.lab.ops.indexOf(o), 1);
+    if (o.k === 'grant') {
+      if (rnd(s) < 0.55) {
+        s.lab.buffs.push({ r: 'coin', m: 2.5, until: s.played + 300 }); dirty(s);
+        E.log(s, 'grant', 'Grant: ' + pick(s, D.LAB.grantFunded) + ' Income ×2.5 for five minutes.');
+      } else {
+        addKnow(s, 20);
+        E.log(s, 'grant', 'Grant: ' + pick(s, D.LAB.grantRejected));
+      }
+    } else if (o.k === 'review') {
+      if (rnd(s) < 0.35) {
+        addOp(s, { k: 'review', round: o.round + 1, text: pick(s, D.LAB.reviewAgain), cost: reviewCost(s, o.round + 1), exp: s.played + 300 });
+      } else {
+        var gain = 2 + o.round * 2;
+        s.lab.cites += gain; addKnow(s, 30 * o.round);
+        E.log(s, 'review', pick(s, D.LAB.reviewDone) + ' After ' + o.round + ' ' + (o.round === 1 ? 'round' : 'rounds') + ' of review: +' + gain + ' citations when you publish.');
+      }
+    }
+    return true;
+  };
+  E.opDecline = function (s, id) {
+    for (var i = 0; i < s.lab.ops.length; i++) if (s.lab.ops[i].id === id) {
+      var o = s.lab.ops.splice(i, 1)[0];
+      if (o.k === 'review') E.log(s, 'review', pick(s, D.LAB.reviewRebut));
+      return true;
+    }
+    return false;
+  };
+  var COLD = ['cells', 'celllines', 'enzymes', 'compounds'];
+  function labTick(s, dt) {
+    var L = s.lab, i;
+    // expiries
+    for (i = L.ops.length - 1; i >= 0; i--) if (L.ops[i].exp <= s.played) {
+      var gone = L.ops.splice(i, 1)[0];
+      if (gone.k === 'grant') E.log(s, 'grant', 'The grant deadline passed. There will be another call.');
+    }
+    var nb = L.buffs.length; L.buffs = L.buffs.filter(function (b) { return b.until > s.played; }); if (L.buffs.length !== nb) dirty(s);
+    // grant calls, from the age of learned societies onwards
+    if (s.era >= 1) {
+      L.grantT -= dt;
+      if (L.grantT <= 0) {
+        L.grantT = 900 + rnd(s) * 600;
+        if (!L.ops.some(function (o) { return o.k === 'grant'; })) {
+          var k = roundCost(Math.max(20, 90 * Math.max(0, E.rates(s, 0).knowledge)));
+          addOp(s, { k: 'grant', text: 'A funding call is open. Write the proposal before the deadline.', cost: { knowledge: k }, exp: s.played + 180 });
+        }
+      }
+    }
+    // the −80 freezer
+    if ((s.bld.coldstore || s.bld.biorepository || s.bld.autostore)) {
+      L.freezeT -= dt;
+      if (L.freezeT <= 0) {
+        L.freezeT = 1800 + rnd(s) * 1800;
+        if (s.bld.alarm) { if (rnd(s) < 0.34) E.log(s, 'freezer', D.LAB.freezerSaved); }
+        else {
+          var lost = [];
+          COLD.forEach(function (r) { if (s.res[r] > 0) { s.res[r] *= 0.65; lost.push(idx.res[r].name.toLowerCase()); } });
+          if (lost.length) E.log(s, 'freezer', D.LAB.freezer + ' Lost: about a third of the ' + lost.join(', ') + '. A freezer alarm would have caught it.');
+        }
+      }
+    }
+    // Barbara McClintock
+    if (E.hasCollab(s, 'mcclintock')) {
+      L.jumpT -= dt;
+      if (L.jumpT <= 0) {
+        var J = D.LEGACY.jumpEvery; L.jumpT = J[0] + rnd(s) * (J[1] - J[0]);
+        var own = D.BUILDINGS.filter(function (b) { return s.bld[b.id] > 0 && b.max == null; });
+        if (own.length) {
+          var b = own[Math.floor(rnd(s) * own.length)];
+          s.bld[b.id]++; dirty(s);
+          E.log(s, 'jump', pick(s, D.LAB.jumping).replace('{b}', b.name.toLowerCase()).replace('{n}', s.bld[b.id]));
+        }
+      }
+    }
+    // posters and papers read at meetings
+    var nt = 0; for (var t in s.tech) nt++;
+    var na = E.approvedCount(s), P = D.LAB;
+    while (L.pt < P.posterTechs.length && nt >= P.posterTechs[L.pt]) { L.pt++; poster(s, nt + ' discoveries'); }
+    while (L.ph < P.posterTher.length && na >= P.posterTher[L.ph]) { L.ph++; poster(s, na + ' ' + (na === 1 ? 'therapy' : 'therapies') + ' in practice'); }
+  }
+  function poster(s, what) {
+    var venue = D.LAB.venues[s.era] || D.LAB.venues[0], gain = 1 + Math.floor(s.era / 2);
+    s.lab.cites += gain;
+    E.log(s, 'poster', (s.era >= 4 ? 'Poster' : 'Paper read') + ' at ' + venue + ': ' + what + '. +' + gain + (gain === 1 ? ' citation' : ' citations') + ' when you publish.');
+  }
 
   // ── formatting
   var SUF = ['', 'K', 'M', 'B', 'T', 'Qa', 'Qi', 'Sx', 'Sp'];

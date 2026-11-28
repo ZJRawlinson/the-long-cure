@@ -20,6 +20,8 @@
   var DEFAULT_THEORY = 'Cancer is an excess of black bile (Galen, second century).';
   var WHOLE = { patients: 1 };
   var SIZE_NAMES = ['Small', 'Standard', 'Large'];
+  var LAB_KINDS = { luck: 1, jump: 1, grant: 1, review: 1, freezer: 1, poster: 1, pub: 1 };
+  var NB = window.Notebook;
   var DESIGN_FX = { sigma: 1, enrol: 1, nmult: 1, slot: 1, auto: 1, p1: 1, bio: 1 };
   var BG = { light: '#f5f1e8', dark: '#151412' };   // must match --paper in style.css
 
@@ -323,6 +325,7 @@
       var b = el.tabs[t.id], vis = tabVisible(t.id);
       setHidden(b, !vis);
       setClass(b, 'on', t.id === active);
+      if (t.id === 'ledger') setText(b.firstChild, NB.tabName(state.era));
       b.setAttribute('aria-selected', t.id === active ? 'true' : 'false');
       setHidden(b._dot, !(vis && t.id !== active && (flags[t.id] || hasNew(t.id))));
     });
@@ -368,7 +371,8 @@
   // ── header and resources
   function updateHeader() {
     var era = D.ERAS[state.era] || D.ERAS[0];
-    setText(el.year, 'A.D. ' + E.year(state));
+    var ttl = E.title(state);
+    setText(el.year, (ttl ? ttl + ' \u00b7 ' : '') + 'A.D. ' + E.year(state));
     setText(el.era, era.name);
     setText(el.span, era.span);
     setText(el.line, state.tech.bills
@@ -567,11 +571,11 @@
     for (id in r.blds) {
       var b = E.building(id), x = r.blds[id];
       if (!b) continue;
-      var bc = E.buildingCost(state, b), ok = E.canAfford(state, bc), n = state.bld[id] || 0;
+      var bc = E.buildingCost(state, b), maxed = E.buildingMaxed(state, b), ok = !maxed && E.canAfford(state, bc), n = state.bld[id] || 0;
       var painted = paintCost(x.p, bc);
-      setText(x.f.n, '(' + n + ')');
+      setText(x.f.n, maxed ? '(installed)' : '(' + n + ')');
       setHtml(x.f.prod, bldProd(b, m, caps));
-      setText(x.f.eta, ok ? '' : (painted.over.length ? 'needs storage' : etaText(eta(bc, rates))));
+      setText(x.f.eta, ok || maxed ? '' : (painted.over.length ? 'needs storage' : etaText(eta(bc, rates))));
       var eff = '';
       if (n > 0 && b['in']) {
         var need = {}; for (var k in b['in']) need[k] = b['in'][k] * n;
@@ -729,7 +733,7 @@
     var list = E.availableTechs(state), order = {};
     D.TECHS.forEach(function (t, i) { order[t.id] = i; });
     return list.sort(function (a, b) {
-      var ka = E.techCost(a).knowledge || 0, kb = E.techCost(b).knowledge || 0;
+      var ka = E.techCost(a, state).knowledge || 0, kb = E.techCost(b, state).knowledge || 0;
       return ka - kb || order[a.id] - order[b.id];
     });
   }
@@ -748,7 +752,7 @@
       var tx = E.techText(t.id), fx = E.effectText(t);
       h.push('<button type="button" class="item tech" data-act="tech" data-id="' + t.id + '">' +
         '<span class="row"><span class="name">' + esc(t.name) + (t.spec ? '<span class="tag spec">speculative</span>' : '') + newTag('t.' + t.id) + '</span> ' +
-        '<span class="cost" data-f="cost">' + costSkel(E.techCost(t)) + '</span></span>' +
+        '<span class="cost" data-f="cost">' + costSkel(E.techCost(t, state)) + '</span></span>' +
         (fx ? '<span class="sub">' + esc(fx) + '</span>' : '') +
         '<span class="who"><span class="mono">' + t.year + '</span>' + (tx.who ? ' \u00b7 ' + esc(tx.who) : '') + '</span>' +
         (tx.text ? ' <span class="flav">' + esc(tx.text) + '</span>' : '') +
@@ -791,7 +795,7 @@
       var t = E.tech(id), x = r.techs[id];
       if (!t) continue;
       if (state.tech[id]) { setDisabled(x.el, true); setHidden(x.f.why, true); continue; }   // bought; list not rebuilt yet
-      var cost = E.techCost(t), blocked = E.techBlocked(state, t), ok = E.canAfford(state, cost), why = '';
+      var cost = E.techCost(t, state), blocked = E.techBlocked(state, t), ok = E.canAfford(state, cost), why = '';
       var painted = paintCost(x.p, cost);
       if (blocked) why = blocked + '.';
       if (!ok) why += (why ? ' ' : '') + whyShort(cost, rates, painted);
@@ -964,17 +968,58 @@
     }
   }
 
-  // ── Ledger
+  // ── Ledger: your own notebook. Its medium follows the era (see notebook.js).
+  function theoryHistory() {
+    var list = [{ text: DEFAULT_THEORY, year: 150 }];
+    D.TECHS.filter(function (t) { return state.tech[t.id] && t.theory; }).sort(function (a, b) { return a.year - b.year; })
+      .forEach(function (t) { list.push({ text: t.theory, year: t.year }); });
+    return list;
+  }
+  function elnRequired() { // the first required field your administrator has added and nobody has filled in, or ''
+    var at = state.seen.eln_at; if (at == null) return '';
+    var done = state.seen.eln_req || 0, added = Math.min(NB.REQUIRED.length, 1 + Math.floor(Math.max(0, state.played - at) / NB.REQUIRED_EVERY));
+    return done < added ? NB.REQUIRED[done] : '';
+  }
+  function notebookEntries(md) {
+    var out = [], log = state.log, v = 1 + E.approvedCount(state) * 2 + Object.keys(state.tech).length;
+    for (var i = log.length - 1; i >= 0 && out.length < 8; i--) {
+      if (!NB.KINDS[log[i].k]) continue;
+      out.push(NB.entry(log[i], i, { medium: md, v: v, code: String(1000 + (state.legacy.pubs || 0) + 1).slice(-4), esc: esc }));
+    }
+    return out;
+  }
+  function signer() {
+    var t = E.team(state), c = t.length ? E.collab(t[0]) : null;
+    if (E.title(state) === 'Professor') return 'yourself, as PI';
+    return c ? c.name : 'the PI';
+  }
   function ledgerHtml() {
-    var h = [], theory = DEFAULT_THEORY, causes = [], lines = [], has = {}, sv = E.survival(state), chance = 0;
+    var h = [], causes = [], lines = [], has = {}, sv = E.survival(state), chance = 0, md = NB.medium(state.era);
     D.TECHS.forEach(function (t) {
       if (!state.tech[t.id]) return;
-      if (t.theory) theory = t.theory;
       if (t.cause) causes.push(t.cause);
       if (t.ledger) has[t.ledger] = true;
       if (t.auto) chance++;
     });
-    h.push('<h2>Prevailing theory</h2><p class="theory">' + esc(theory) + '</p>');
+    var yr = E.year(state), ttl = E.title(state), pages = 1 + Math.floor(state.log.length / 3);
+    if (md === 'scrawl') h.push('<p class="nb-head">' + (ttl ? esc(ttl) + '’s lab book' : 'lab book') + ' — private — <s>do not</s> please return if found</p>');
+    else if (md === 'bound') h.push('<p class="nb-head">Laboratory notebook No. ' + (state.era * 3 + 1 + (state.legacy.pubs || 0)) + ' · p. ' + pages + '<span class="nb-date">' + esc(NB.date(yr, 'page' + pages, 'bound')) + '</span></p>');
+    else {
+      var req = elnRequired();
+      h.push('<div class="nb-bar"><span>ELN · LC-' + String(1000 + (state.legacy.pubs || 0) + 1).slice(-4) + ' · v' + (state.log.length + Object.keys(state.tech).length) + '</span>' +
+        '<span class="nb-sync" data-f="sync"></span></div>');
+      if (req) h.push('<div class="nb-req"><p><b>Required field missing:</b> ' + esc(req) + ' <span class="req">*</span><br>This page cannot be signed until all required fields are complete.</p>' +
+        '<div class="btns"><button type="button" data-act="eln-fill">Fill in ' + esc(req.toLowerCase()) + '</button></div></div>');
+    }
+    // theory, with what it replaced struck through
+    var th = theoryHistory();
+    h.push('<h2>Prevailing theory</h2>');
+    th.forEach(function (x, i) {
+      var cur = i === th.length - 1;
+      if (cur) h.push('<p class="theory">' + esc(x.text) + '</p>');
+      else if (md === 'eln') h.push('<p class="theory old">v' + (i + 1) + ' (archived): ' + esc(x.text) + '</p>');
+      else h.push('<p class="theory old"><s>' + esc(x.text) + '</s>' + (md === 'bound' ? ' <span class="note">superseded ' + x.year + '</span>' : '') + '</p>');
+    });
     h.push('<h2>The count</h2>');
     if (state.tech.bills) {
       h.push('<p>Of every 100 cancer deaths, ' + Math.round(sv.overall * 100) + ' are now averted.</p>' +
@@ -999,20 +1044,216 @@
       h.push('<h2>What is understood</h2>');
       lines.forEach(function (l) { h.push('<p>' + esc(l) + '</p>'); });
     }
+    var ents = notebookEntries(md);
+    if (ents.length) {
+      h.push('<h2>' + (md === 'eln' ? 'Recent entries' : 'Entries') + '</h2><ol class="nb-entries">');
+      ents.forEach(function (x) { h.push('<li class="k-' + esc(x.k) + ' m-' + x.md + '"><span class="nb-d">' + esc(x.date) + '</span> <span class="nb-t">' + x.html + '</span></li>'); });
+      h.push('</ol>');
+    }
     var n = E.approvedCount(state);
     h.push('<h2>In practice</h2><p>' + n + ' ' + plural(n, 'therapy', 'therapies') + ' in practice.</p>');
+    h.push(legacyHtml());
     h.push('<h2>Institution</h2><p>Staff: <span class="mono">' + Math.floor(state.pop) + '</span> (housing ' + E.housing(state) + ', idle ' + E.idle(state) + ')</p>' +
       '<p>Discoveries by chance: <span class="mono">' + chance + '</span></p>' +
       '<p>Time played: <span class="mono" data-f="played"></span></p><p>Observations made by hand: <span class="mono" data-f="clicks"></span></p>');
-    h.push('<p class="foot">\u2018Deaths averted\u2019 is a game abstraction, not an epidemiological estimate.</p>');
-    return '<div class="ledger">' + h.join('') + '</div>';
+    if (md === 'bound') h.push('<p class="nb-sign"><span>Signed: <i>(you)</i></span><span>Countersigned: <i>' + esc(signer()) + '</i></span></p>');
+    if (md === 'eln') h.push('<p class="nb-sign eln"><span>e-Signed by you · 21 CFR Part 11</span><span data-f="saved"></span></p>');
+    h.push('<p class="foot">‘Deaths averted’ is a game abstraction, not an epidemiological estimate.</p>');
+    var cls = 'ledger nb nb-' + md + (md === 'scrawl' && (state.era >= 1 || state.bld.coffeehouse) ? ' coffee' : '');
+    return '<div class="' + cls + '">' + h.join('') + '</div>';
+  }
+  function legacyHtml() {
+    var g = state.legacy, h = [], team = E.team(state), gr = E.grudge(state);
+    h.push('<h2>Collaborators</h2>');
+    if (team.length) {
+      h.push('<ul class="collabs">');
+      team.forEach(function (id) {
+        var c = E.collab(id); if (!c) return;
+        var extra = id === 'mullis' && g.mullis ? ' Amplifying ' + lc(g.mullis) + ' ×' + E.mullisAmp(state) + '.' : '';
+        if (gr === id) extra += ' Franklin’s grudge: halved.';
+        if (id === 'franklin' && gr) extra += ' She keeps her photographs to herself.';
+        h.push('<li><b>' + esc(c.name) + '</b> — ' + esc(c.short) + esc(extra) + '</li>');
+      });
+      h.push('</ul>');
+    } else h.push('<p>' + (g.pubs ? 'Nobody this run.' : 'Nobody yet. Publish a run to earn citations, and spend them on famous collaborators who stay with you from run to run.') + '</p>');
+    h.push('<p class="note">' + g.pubs + ' ' + plural(g.pubs, 'publication', 'publications') + ' · ' + E.fmtInt(g.cites) + ' ' + plural(g.cites, 'citation', 'citations') + ' banked' +
+      (E.title(state) ? ' · ' + esc(E.title(state)) : '') + '</p>');
+    h.push('<h2>Publication</h2>');
+    var c = E.citations(state);
+    if (E.canPublish(state)) {
+      h.push('<p>Writing this run up now would earn <span class="mono">' + c.total + '</span> ' + plural(c.total, 'citation', 'citations') + '.</p>' +
+        '<div class="btns"><button type="button" data-act="pub-open">Write it up…</button></div>');
+    } else {
+      h.push('<p>Nothing worth publishing yet. A run can be written up from ' + esc(D.ERAS[D.LEGACY.publishEra].name) + ' (' + esc(D.ERAS[D.LEGACY.publishEra].span) + ').</p>');
+    }
+    if (c.bonus > 0) h.push('<p class="note">Includes +' + E.fmtInt(c.bonus) + ' from posters, papers and reviews this run.</p>');
+    if (g.history.length) {
+      h.push('<ol class="pubs">');
+      g.history.slice(-5).reverse().forEach(function (x) {
+        h.push('<li><span class="mono">No. ' + x.n + '</span> A.D. ' + x.year + ', ' + esc((D.ERAS[x.era] || D.ERAS[0]).name) + ', ' + pct(x.surv || 0) + ' averted: ' + x.cites + ' citations</li>');
+      });
+      h.push('</ol>');
+    }
+    return h.join('');
   }
   function updateLedger() {
     var html = ledgerHtml();
-    if (sigs.ledger !== html) { rebuild('ledger', html, html); refs.ledger = fields(el.panels.ledger); }
-    setText(refs.ledger.played, E.fmtTime(state.played));
-    setText(refs.ledger.clicks, E.fmtInt(state.clicks || 0));
+    if (sigs.ledger !== html && (sigs.ledger == null || canRebuild())) { rebuild('ledger', html, html); refs.ledger = fields(el.panels.ledger); }
+    var r = refs.ledger || {};
+    setText(r.played, E.fmtTime(state.played));
+    setText(r.clicks, E.fmtInt(state.clicks || 0));
+    var now = Date.now();
+    if (r.sync) {
+      var bad = NB.hash(String(Math.floor(now / 20000))) % 11 === 0;
+      setText(r.sync, bad ? 'Sync failed. Retrying…' : savedAt ? 'Saved ' + E.fmtTime(Math.max(1, (now - savedAt) / 1000)) + ' ago' : 'Not saved');
+      setClass(r.sync, 'bad', bad);
+    }
+    if (r.saved) setText(r.saved, savedAt ? 'Last saved ' + new Date(savedAt).toLocaleTimeString() : '');
   }
+  function checkMedium() { // the notebook changes with the era; say so once
+    var md = NB.medium(state.era), was = state.seen.nb;
+    if (md === 'eln' && state.seen.eln_at == null) state.seen.eln_at = state.played;
+    if (was === md) return;
+    state.seen.nb = md;
+    if (!was || !NB.CHANGE[md]) return;
+    flags.ledger = true;
+    showModal({ kind: 'notice', kicker: 'The ' + NB.tabName(state.era), title: NB.CHANGE[md].title, body: '<p>' + esc(NB.CHANGE[md].body) + '</p>' });
+  }
+
+  // ── requests: grant calls and Reviewer 2, and money from a grant while it lasts
+  var OP_BTNS = { grant: ['Submit', 'Let it pass'], review: ['Do the experiment', 'Rebut'] };
+  var OP_HEAD = { grant: 'Grant deadline', review: 'Peer review' };
+  function noticesSig() {
+    return E.ops(state).map(function (o) { return o.id; }).join(',') + '|' + state.lab.buffs.length;
+  }
+  function buildNotices() {
+    var h = [];
+    E.ops(state).forEach(function (o) {
+      var b = OP_BTNS[o.k] || ['Accept', 'Decline'];
+      h.push('<div class="notice k-' + esc(o.k) + '" data-op="' + o.id + '"><p><b>' + esc(OP_HEAD[o.k] || 'Request') + (o.round > 1 ? ', round ' + o.round : '') + '.</b> ' + esc(o.text) +
+        ' <span class="left" data-f="left"></span></p><div class="btns"><button type="button" data-act="op-yes" data-id="' + o.id + '">' + esc(b[0]) +
+        ' <span class="cost" data-f="cost">' + costSkel(o.cost) + '</span></button><button type="button" data-act="op-no" data-id="' + o.id + '">' + esc(b[1]) + '</button></div></div>');
+    });
+    state.lab.buffs.forEach(function (b, i) {
+      h.push('<p class="notice buff" data-buff="' + i + '">Grant money: ' + esc(lc(b.r)) + ' income ×' + b.m + ' <span class="left" data-f="left"></span></p>');
+    });
+    return h.join('');
+  }
+  function updateNotices() {
+    var sig = noticesSig();
+    if (sigs.notices !== sig && (sigs.notices == null || canRebuild())) {
+      el.notices.innerHTML = buildNotices(); sigs.notices = sig;
+      refs.notices = { ops: {}, buffs: [] };
+      var list = el.notices.querySelectorAll('[data-op]'), i;
+      for (i = 0; i < list.length; i++) { var f = fields(list[i]); refs.notices.ops[list[i].getAttribute('data-op')] = { f: f, p: partsOf(f.cost), yes: list[i].querySelector('[data-act="op-yes"]') }; }
+      list = el.notices.querySelectorAll('[data-buff]');
+      for (i = 0; i < list.length; i++) refs.notices.buffs.push(fields(list[i]));
+    }
+    setHidden(el.notices, !sig.replace(/[|0]/g, ''));
+    var r = refs.notices; if (!r) return;
+    E.ops(state).forEach(function (o) {
+      var x = r.ops[o.id]; if (!x) return;
+      paintCost(x.p, o.cost);
+      setText(x.f.left, E.fmtTime(Math.max(0, o.exp - state.played)) + ' left');
+      setDisabled(x.yes, !E.canAfford(state, o.cost));
+    });
+    state.lab.buffs.forEach(function (b, i) { if (r.buffs[i]) setText(r.buffs[i].left, E.fmtTime(Math.max(0, b.until - state.played)) + ' left'); });
+  }
+
+  // ── publishing: write the run up, recruit, choose who comes along, begin again
+  var pubm = null;
+  function openPublish() {
+    if (!E.canPublish(state)) return;
+    var g = state.legacy;
+    pubm = { team: E.team(state).filter(function (id) { return g.rec[id]; }).slice(0, E.slots(state)), rec: [], mullis: g.mullis || 'reagents', confirm: 0 };
+    showModal({ kind: 'pub', title: 'Write it up', body: pubHtml, button: 'Not yet' });
+  }
+  function pubAvail() {
+    var spent = 0; pubm.rec.forEach(function (id) { spent += E.collab(id).cost; });
+    return state.legacy.cites + E.citations(state).total - spent;
+  }
+  function pubOwned(id) { return !!state.legacy.rec[id] || pubm.rec.indexOf(id) >= 0; }
+  function pubHtml() {
+    var c = E.citations(state), g = state.legacy, h = [], slots = E.slots(state), avail = pubAvail(), team = pubm.team;
+    var rows = [['Furthest era: ' + D.ERAS[state.era].name, 10 * state.era], ['Therapies in practice', 1.5 * E.approvedCount(state)],
+      ['Deaths averted', 60 * E.survival(state).overall], ['Posters, papers and reviews', c.bonus]];
+    if (state.won) rows.push(['The last ward', 50]);
+    h.push('<p>Publishing ends this run. The institution, its staff, its stores and its discoveries stay behind in ' + E.year(state) + '; you begin again in 1543 with a new notebook. What you keep is your name: citations, collaborators and your title.</p>');
+    h.push('<table class="gain"><tbody>');
+    rows.forEach(function (r) { if (r[1] > 0) h.push('<tr><td>' + esc(r[0]) + '</td><td>+' + E.fmt(r[1]) + '</td></tr>'); });
+    if (c.credit < 1) h.push('<tr><td>Rosalind Franklin’s share of the credit</td><td>×' + c.credit + '</td></tr>');
+    h.push('<tr class="tot"><td>Citations</td><td>' + c.total + '</td></tr></tbody></table>');
+    h.push('<p class="note">To spend: <span class="mono">' + E.fmtInt(avail) + '</span> (' + E.fmtInt(g.cites) + ' banked + ' + c.total + ' from this paper). ' +
+      'Collaborators: ' + team.length + ' of ' + slots + ' slots' + (slots < D.LEGACY.slotsAfterWin ? '; a third opens once you have won.' : '.') + '</p>');
+    h.push('<div class="collab-list">');
+    D.COLLABS.forEach(function (x) {
+      var owned = pubOwned(x.id), on = team.indexOf(x.id) >= 0, pending = pubm.rec.indexOf(x.id) >= 0, block = '';
+      if (!on && owned) {
+        var trial = team.concat([x.id]);
+        if (trial.length > slots) block = 'No free slot.';
+        else if (trial.indexOf('franklin') >= 0 && trial.indexOf('watson') >= 0 && trial.indexOf('crick') >= 0) block = x.id === 'franklin' ? 'Will not work with Watson and Crick together.' : 'Franklin will not work with Watson and Crick together.';
+      }
+      h.push('<div class="collab' + (on ? ' on' : '') + '"><p class="c-name"><b>' + esc(x.name) + '</b> <span class="note">' + esc(x.life) + '</span></p>' +
+        '<p>' + esc(x.short) + '</p><p class="note">' + esc(x.text) + (x.grudge ? ' ' + esc(x.grudge) : '') + '</p>' +
+        (x.bio ? '<p class="c-bio">' + esc(x.bio) + '</p>' : ''));
+      if (x.id === 'mullis' && on) {
+        h.push('<p><label for="pub-mullis">Amplify</label> <select id="pub-mullis">');
+        D.MULLIS_RES.forEach(function (r) {
+          if (!E.resource(r)) return;
+          h.push('<option value="' + r + '"' + (r === pubm.mullis ? ' selected' : '') + '>' + esc(E.resource(r).name) + '</option>');
+        });
+        h.push('</select></p>');
+      }
+      h.push('<div class="btns">');
+      if (!owned) h.push('<button type="button" data-act="pub-rec" data-id="' + x.id + '"' + (avail < x.cost ? ' disabled' : '') + '>Recruit · ' + x.cost + ' citations</button>');
+      else {
+        h.push('<button type="button" data-act="pub-team" data-id="' + x.id + '"' + (block ? ' disabled' : '') + '>' + (on ? 'In the team ✓' : 'Bring along') + '</button>');
+        if (pending) h.push('<button type="button" data-act="pub-rec" data-id="' + x.id + '">Undo recruit</button>');
+      }
+      h.push('</div>' + (block ? '<p class="note">' + esc(block) + '</p>' : '') + '</div>');
+    });
+    h.push('</div>');
+    if (pubm.confirm === 0) h.push('<div class="btns"><button type="button" data-act="pub-go">Publish</button></div>');
+    else h.push('<p class="note err">This run ends now. Publish and begin again in 1543?</p><div class="btns"><button type="button" data-act="pub-go">Yes, publish</button><button type="button" data-act="pub-cancel">Cancel</button></div>');
+    return h.join('');
+  }
+  function pubRender() {
+    if (!pubm || !modalNow || modalNow.kind !== 'pub') return;
+    var y = el.mBody.scrollTop; el.mBody.innerHTML = pubHtml(); el.mBody.scrollTop = y;
+  }
+  function pubAct(act, id) {
+    if (!pubm) return;
+    var i;
+    if (act === 'pub-rec') {
+      i = pubm.rec.indexOf(id);
+      if (i >= 0) { pubm.rec.splice(i, 1); var j = pubm.team.indexOf(id); if (j >= 0) pubm.team.splice(j, 1); }
+      else if (E.collab(id) && !state.legacy.rec[id] && pubAvail() >= E.collab(id).cost) {
+        pubm.rec.push(id);
+        var trial = pubm.team.concat([id]);
+        if (trial.length <= E.slots(state) && E.teamOk(trial, { rec: (function () { var o = {}; trial.forEach(function (x) { o[x] = 1; }); return o; })() })) pubm.team.push(id);
+      }
+    } else if (act === 'pub-team') {
+      i = pubm.team.indexOf(id);
+      if (i >= 0) pubm.team.splice(i, 1); else pubm.team.push(id);
+    } else if (act === 'pub-cancel') pubm.confirm = 0;
+    else if (act === 'pub-go') {
+      if (pubm.confirm === 0) pubm.confirm = 1;
+      else {
+        var sel = $('pub-mullis'); if (sel) pubm.mullis = sel.value;
+        var cites = E.citations(state).total, n2 = E.publish(state, pubm.team, pubm.mullis, Date.now(), pubm.rec);
+        if (!n2) { pubm.confirm = 0; pubRender(); return; }
+        markSeenAll(n2);
+        pubm = null; closeAllModals(); adopt(n2, false); save();
+        var names = E.team(state).map(function (x) { return E.collab(x).name; });
+        showModal({ kind: 'notice', kicker: 'Publication ' + state.legacy.pubs, title: 'In print', body: '<p>' + cites + ' citations. ' +
+          (names.length ? joinAnd(names) + ' ' + (names.length === 1 ? 'comes' : 'come') + ' with you.' : 'You start again alone.') +
+          (E.title(state) ? ' You are now ' + esc(E.title(state)) + '.' : '') + '</p><p>' + esc(D.ERAS[0].intro) + '</p>' });
+        return;
+      }
+    }
+    pubRender();
+  }
+  function markSeenAll(s) { var keep = state; state = s; markSeen('work'); state = keep; }
 
   // ── Journal
   function logLi(e) {
@@ -1039,16 +1280,16 @@
     lastLog = last;
     var show = null;
     fresh.forEach(function (e) {
-      if (e.k !== 'approval' && e.k !== 'trial' && e.k !== 'fail' && e.k !== 'news') return;
+      if (e.k !== 'approval' && e.k !== 'trial' && e.k !== 'fail' && e.k !== 'news' && !LAB_KINDS[e.k]) return;
       if (active !== 'journal') flags.journal = true;
-      if (e.k !== 'news' && active !== 'clinic') flags.clinic = true;
+      if ((e.k === 'approval' || e.k === 'trial' || e.k === 'fail') && active !== 'clinic') flags.clinic = true;
       show = e;
     });
     if (show) toast(show);
   }
   function toast(e) {
     var t = logText(e.t), cut = t.indexOf('. ');
-    if (cut > 0 && e.k !== 'news') t = t.slice(0, cut + 1);
+    if (cut > 0 && e.k !== 'news' && !LAB_KINDS[e.k]) t = t.slice(0, cut + 1);
     el.toast.textContent = (e.k === 'news' && e.y ? e.y + '. ' : '') + t;
     el.toast.hidden = false;
     if (toastTimer) clearTimeout(toastTimer);
@@ -1071,8 +1312,8 @@
     el.modal.hidden = false;
     try { el.mFoot.firstChild.focus(); } catch (e) { /* focus is a nicety */ }
   }
-  function closeModal() { if (modalNow) nextModal(); }
-  function closeAllModals() { modalQueue = []; modalNow = null; menu = null; el.modal.hidden = true; el.modal.setAttribute('data-kind', ''); }
+  function closeModal() { if (modalNow && modalNow.kind === 'pub') pubm = null; if (modalNow) nextModal(); }
+  function closeAllModals() { modalQueue = []; modalNow = null; menu = null; pubm = null; el.modal.hidden = true; el.modal.setAttribute('data-kind', ''); }
 
   /* opened: index of the era this discovery opened, or null. chance: found by the engine during play (t.auto). */
   function announce(t, opened, chance) {
@@ -1109,6 +1350,7 @@
     var h = [], any = false, list = res.entries || [], MAXE = 40, rows = [];
     h.push('<p>Time credited: <span class="mono">' + esc(E.fmtTime(res.seconds)) + '</span>.' +
       (res.capped ? ' You were gone longer; at most 24 hours are credited.' : '') + '</p>');
+    if (res.bonus > 1) h.push('<p class="note">Marie Curie\u2019s sources kept decaying while you were gone: <span class="mono">+' + esc(E.fmtTime(res.bonus)) + '</span> more.</p>');
     D.RES.forEach(function (x) {
       var r = x.id; if (!(res.gained && res.gained[r] > 0)) return;
       var shown = fmtRes(r, res.gained[r]);
@@ -1131,7 +1373,8 @@
     showModal({ kind: 'win', title: 'The last ward', body: '<p>Cancer has not vanished. Cells still divide, and sometimes err. ' +
       'But a diagnosis is no longer a sentence: it is found early, read completely, and answered within the week. ' +
       'It took you ' + esc(took) + ' and everyone else about five centuries. Everything before The Frontier in this game happened. ' +
-      'What came after has not happened yet.</p>' });
+      'What came after has not happened yet.</p>' +
+      '<p class="note">You can publish this run from the ' + esc(NB.tabName(state.era)) + ' for a large haul of citations. From now on every run has a third collaborator slot.</p>' });
   }
 
   // ── menu
@@ -1163,7 +1406,7 @@
     }
     h.push('</div><div class="menu-sec">');
     if (m.reset === 0) h.push('<div class="btns"><button type="button" data-act="m-reset">Hard reset</button></div>');
-    else if (m.reset === 1) h.push('<p class="note err" id="m-resetmsg">Erase this game and begin again in 1543?</p>' +
+    else if (m.reset === 1) h.push('<p class="note err" id="m-resetmsg">Erase this game, and every publication, citation and collaborator, and begin again in 1543? (To keep them, publish from the ' + esc(NB.tabName(state.era)) + ' instead.)</p>' +
       '<div class="btns"><button type="button" data-act="m-reset-no">Cancel</button><button type="button" data-act="m-reset">Erase\u2026</button></div>');
     else h.push('<p class="note err" id="m-resetmsg">There is no undo. ' + esc(E.fmtTime(state.played)) + ' of play will be gone.</p>' +
       '<div class="btns"><button type="button" data-act="m-reset">Yes, erase everything</button><button type="button" data-act="m-reset-no">Cancel</button></div>');
@@ -1236,7 +1479,8 @@
   }
   function adopt(s, credit) { // make s the running game; optionally credit the time since it was saved
     state = s;
-    sigs = {}; refs = {}; flags = {}; scrollPos = {};
+    if (el.toast) el.toast.hidden = true;
+    sigs = {}; refs = {}; flags = {}; scrollPos = {}; if (el.notices) { el.notices.innerHTML = ''; }
     open.disc = false; open.practice = false;
     active = 'work';
     lastEra = s.era; lastPop = Math.floor(s.pop || 0);
@@ -1271,7 +1515,9 @@
     var F = flowsNow();
     processLog();
     watchPop();
+    checkMedium();
     updateHeader();
+    updateNotices();
     updateResources(F);
     updateTabs();
     if (active === 'work') updateWork(F);
@@ -1366,6 +1612,14 @@
       if (h) { if (E.startTrial(state, id, +b.getAttribute('data-k') || 0)) state.seen['h.' + id] = 1; }
     }
     else if (act === 'stop') E.stopTrial(state, id);
+    else if (act === 'op-yes') E.opAccept(state, +id);
+    else if (act === 'op-no') E.opDecline(state, +id);
+    else if (act === 'pub-open') openPublish();
+    else if (act.slice(0, 4) === 'pub-') { pubAct(act, id); return; }
+    else if (act === 'eln-fill') {
+      var fld = elnRequired();
+      if (fld) { state.seen.eln_req = (state.seen.eln_req || 0) + 1; toast({ k: 'news', t: fld + ' saved. ' + (elnRequired() ? 'Another required field has appeared.' : 'All required fields complete. For now.') }); }
+    }
     else if (act === 'dev-speed') { if (dev.on) { dev.speed = +b.getAttribute('data-n') || 1; lastTick = Date.now(); updateDev(); } }
     else if (act === 'dev-skip') { if (dev.on) devSkip(3600); }
     refresh();
@@ -1377,7 +1631,7 @@
   function init() {
     installColours();
     el.scroll = $('scroll'); el.year = $('h-year'); el.era = $('h-era'); el.span = $('h-span'); el.line = $('h-line');
-    el.resBox = $('res'); el.toast = $('toast');
+    el.resBox = $('res'); el.toast = $('toast'); el.notices = $('notices');
     el.devbar = $('devbar'); el.devSpeed = $('dev-speed');
     el.modal = $('modal'); el.mKicker = $('m-kicker'); el.mTitle = $('m-title'); el.mBody = $('m-body'); el.mFoot = $('m-foot');
     el.panels = {}; el.panes = {}; el.tabs = {}; el.res = {};
@@ -1405,6 +1659,7 @@
     });
 
     doc.addEventListener('click', onClick, false);
+    doc.addEventListener('change', function (ev) { if (ev.target && ev.target.id === 'pub-mullis' && pubm) pubm.mullis = ev.target.value; }, false);
     var passive = { passive: true, capture: true };
     doc.addEventListener('touchstart', pressDown, passive);
     doc.addEventListener('touchend', pressUp(400), passive);     // the click follows touchend
