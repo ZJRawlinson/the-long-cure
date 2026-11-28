@@ -70,8 +70,8 @@ ul, ol { list-style: none; }
   border-bottom: 1px solid var(--ink);
   padding: 4px max(var(--pad), env(safe-area-inset-right, 0px)) 8px max(var(--pad), env(safe-area-inset-left, 0px));
 }
-.h-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-h1 { font-size: 20px; font-weight: 600; letter-spacing: 0.01em; min-width: 0; }
+.h-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }   /* title and Menu share a top edge */
+h1 { font-size: 20px; font-weight: 600; letter-spacing: 0.01em; min-width: 0; line-height: 1; margin-top: -1px; }
 #menu-btn { flex: none; min-width: 64px; text-align: center; font-size: 14px; padding: 4px 10px; }
 .h-when { font-size: 14px; line-height: 1.3; margin-top: -2px; }
 #h-year { font-family: var(--mono); font-size: 13px; font-variant-numeric: tabular-nums; margin-right: 0.6em; }
