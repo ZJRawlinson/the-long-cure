@@ -282,6 +282,7 @@
   function outMult(m, kind, id, r) {
     return (kind === 'j' ? (m.j[id] || 1) * (m.jb[id] || 1) : (m.b[id] || 1)) * (m.r[r] || 1);
   }
+  E.BASE_PATIENTS = 0.05;
   E.flows = function (s, dt) {
     var m = E.mods(s), net = {}, eff = {}, crafts = {}, i, r, n, units = [];
     D.RES.forEach(function (x) { net[x.id] = 0; });
@@ -305,6 +306,7 @@
       for (r in (u.d.out || {})) net[r] += u.n * u.d.out[r] * outMult(m, u.k, u.d.id, r);
       eff[u.k + ':' + u.d.id] = 1;
     });
+    net.patients += E.BASE_PATIENTS * (m.r.patients || 1);   // the sick come to your door whatever you build
     units.forEach(function (u) {
       if (!u.conv) return;
       var e = 1, x;

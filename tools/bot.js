@@ -49,6 +49,7 @@ function buyTechs(s) {
 function buyBuildings(s, need) {
   var caps = E.caps(s), overCap = {};
   for (var r in need) if (need[r] > caps[r]) overCap[r] = 1;
+  if (s.res.coin >= caps.coin * 0.98) overCap.coin = 1;   // coin piling up at its limit: more storage
   var list = D.BUILDINGS.filter(function (b) { return E.buildingVisible(s, b) && !E.buildingMaxed(s, b); });
   for (var pass = 0; pass < 3; pass++) {
     list.forEach(function (b) {
@@ -69,12 +70,15 @@ function assignStaff(s, need) {
     if (j.craft) {
       var c = E.craftDef(j.craft);
       v = (need[c.out] || 0) > s.res[c.out] ? 2.5 : 0.2;
+      Object.keys(c.cost).forEach(function (r) { if (caps[r] !== Infinity && s.res[r] < caps[r] * 0.1) v *= 0.02; });   // an ingredient has run dry: let it build up
     } else {
       var outs = Object.keys(j.out || {}), full = outs.every(function (r) { return s.res[r] >= caps[r] * 0.98; });
       if (full) v = 0.1;
       if ((j.out || {}).knowledge) v *= 3;
       if ((j.out || {}).coin) v *= 2;
       outs.forEach(function (r) { if ((need[r] || 0) > s.res[r]) v *= 1.5; });
+      // a person would not set staff to eat what the next discovery needs
+      Object.keys(j['in'] || {}).forEach(function (r) { if ((need[r] || 0) > s.res[r]) v *= 0.15; });
     }
     // later-era jobs are worth more: they are what the current era is built on
     var era = j.req ? E.tech(j.req).era : j.era;
