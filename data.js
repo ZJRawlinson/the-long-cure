@@ -63,7 +63,6 @@
     { id: 'anomalies', name: 'Anomalies', era: 5, cap: null, hue: 50, rare: true },   // results that do not fit; trickle in slowly (collab.js D.ANOMALY)
     { id: 'biologics', name: 'Biologics', era: 5, cap: null, hue: 180, crafted: true },
     // era 6
-    { id: 'vectors', name: 'Viral vectors', era: 6, cap: null, hue: 345, crafted: true },
     { id: 'mrna', name: 'mRNA', era: 6, cap: null, hue: 300, crafted: true },
     { id: 'doses', name: 'Cell-therapy doses', era: 6, cap: null, hue: 10, crafted: true },
     // era 7
@@ -152,7 +151,6 @@
     { id: 'genomicist', kind: 'research', name: 'Genomicist', era: 5, req: 'hgp', out: { seq: 0.02, data: 40 }, 'in': { reagents: 2, enzymes: 0.2, compute: 2 }, text: 'Prepares libraries and keeps the sequencers running.' },
     { id: 'bioprocess', kind: 'industry', name: 'Bioprocess engineer', era: 5, req: 'humanised', craft: 'biologic', rate: 0.003, 'in': {}, text: 'Runs steel bioreactors of hamster cells that secrete antibody.' },
     { id: 'bioinformatician', kind: 'research', name: 'Bioinformatician', era: 5, req: 'tcga', out: { knowledge: 3e4, data: 60 }, 'in': { seq: 0.01, compute: 5 }, text: 'Aligns reads, calls mutations, and finds the signal in the noise.' },
-    { id: 'vectorlab', kind: 'research', name: 'Virologist', era: 6, req: 'car_t', craft: 'vector', rate: 0.0015, 'in': {}, text: 'Packages genes into disabled viruses, batch by batch, and tests every batch.' },
     { id: 'manufacturer', kind: 'industry', name: 'Cell manufacturer', era: 6, req: 'car_t', craft: 'dose', rate: 0.002, 'in': {}, text: 'Collects a patient’s T cells, engineers them and grows them in a clean room.' },
     { id: 'rnachemist', kind: 'industry', name: 'RNA chemist', era: 6, req: 'modified_mrna', craft: 'mrna_batch', rate: 0.004, 'in': {}, text: 'Transcribes modified RNA in vitro and wraps it in lipid.' },
     { id: 'designer', kind: 'research', name: 'Protein designer', era: 7, req: 'ai_design', craft: 'design', rate: 0.003, 'in': {}, text: 'Asks a model for a binder, then makes and tests what it suggests.' }
@@ -235,7 +233,7 @@
     { id: 'pharma', name: 'Pharma partnership', era: 6, req: 'checkpoint', cost: { knowledge: 4e8 }, ratio: 1.22, out: { coin: 8e5 }, text: 'Licensing deals and milestone payments.' },
     { id: 'cloud', name: 'Cloud contract', era: 6, req: 'checkpoint', cost: { coin: 4e8 }, ratio: 1.2, cap: { coin: 1.5e9, knowledge: 1e9, data: 5e6, compute: 5e5, seq: 2e4 }, text: 'Storage and accounts that grow with what you put in them.' },
     { id: 'globalnet', name: 'Global trial network', era: 6, req: 'basket', cost: { coin: 6e8 }, ratio: 1.3, out: { patients: 60 }, cap: { patients: 2e5 }, text: 'One protocol, forty countries.' },
-    { id: 'cleanroom', name: 'GMP clean room', era: 6, req: 'car_t', cost: { coin: 8e8 }, ratio: 1.3, boost: { manufacturer: 0.2, vectorlab: 0.15 }, text: 'Graded air, gowning rooms and a quality department that signs off every batch.' },
+    { id: 'cleanroom', name: 'GMP clean room', era: 6, req: 'car_t', cost: { coin: 8e8 }, ratio: 1.3, boost: { manufacturer: 0.2 }, text: 'Graded air, gowning rooms and a quality department that signs off every batch.' },
     { id: 'gpufarm', name: 'GPU cluster', era: 6, req: 'deep_learning', cost: { coin: 5e8 }, ratio: 1.3, out: { compute: 400 }, 'in': { power: 60 }, cap: { compute: 2e6, power: 1e5 }, text: 'Graphics processors repurposed to train neural networks.' },
     { id: 'bulkchem', name: 'Bulk reagent contract', era: 6, req: 'checkpoint', cost: { coin: 3e8 }, ratio: 1.22, out: { reagents: 300 }, 'in': { power: 20 }, cap: { reagents: 3e5 }, text: 'Buffers, media and solvents by the tanker, made to clinical-grade standards.' },
     { id: 'enzymeplant', name: 'Recombinant enzyme plant', era: 6, req: 'crispr', cost: { coin: 4e8 }, ratio: 1.25, out: { enzymes: 25 }, 'in': { reagents: 20, power: 10 }, cap: { enzymes: 2e4 }, text: 'Engineered bacteria in fermenters, making enzymes by the kilogram.' },
@@ -251,7 +249,7 @@
     { id: 'aidc', name: 'AI datacentre', era: 7, req: 'ai_design', cost: { coin: 8e9 }, ratio: 1.3, out: { compute: 6000 }, 'in': { power: 400 }, cap: { compute: 5e7, power: 1e6, data: 1e8, coin: 2e10, knowledge: 2e10 }, text: 'Models that propose binders, receptors and trial designs.' },
     { id: 'atlasb', name: 'Living tumour atlas', era: 7, req: 'atlas', cost: { coin: 6e9 }, ratio: 1.3, out: { data: 3e4 }, 'in': { seq: 2, compute: 50 }, text: 'Spatial maps of every tumour, updated with each biopsy.' },
     { id: 'cloudlab', name: 'Cloud laboratory', era: 7, req: 'platform_trials', cost: { coin: 4e9 }, ratio: 1.17, cap: { compounds: 3e5, seq: 2e5, celllines: 2e5, enzymes: 2e5, isotopes: 2e4, reagents: 2e6 }, text: 'Remote-controlled laboratories that store and run everything for you.' },
-    { id: 'biofoundry', name: 'Biofoundry', era: 7, req: 'allogeneic', cost: { coin: 1e10 }, ratio: 1.3, boost: { manufacturer: 0.3, vectorlab: 0.3, designer: 0.2 }, text: 'Automated design–build–test for engineered cells.' }
+    { id: 'biofoundry', name: 'Biofoundry', era: 7, req: 'allogeneic', cost: { coin: 1e10 }, ratio: 1.3, boost: { manufacturer: 0.3, designer: 0.2 }, text: 'Automated design–build–test for engineered cells.' }
   ];
 
   /* Crafted resources. Unit cost = base * max(floor, (1 + made / k) ^ -b): each is very hard to make at first and gets
@@ -266,8 +264,7 @@
     { id: 'radium', name: 'Extract radium', out: 'radium', req: 'radioactivity', cost: { ore: 400, reagents: 40, coin: 2e4 }, learn: { k: 3, b: 0.6, floor: 0.04 }, text: 'Tonnes of residue for a pinch of glowing salt.' },
     { id: 'antibody', name: 'Raise a monoclonal antibody', out: 'antibodies', req: 'hybridoma', cost: { mice: 3, celllines: 6, reagents: 60, coin: 2e5 }, learn: { k: 6, b: 0.5, floor: 0.1 }, text: 'Immunise, fuse, screen, clone, and screen again.' },
     { id: 'biologic', name: 'Manufacture a biologic batch', out: 'biologics', req: 'humanised', cost: { antibodies: 2, celllines: 20, reagents: 400, coin: 4e6 }, learn: { k: 8, b: 0.5, floor: 0.08 }, text: 'Weeks in a bioreactor, then chromatography and release testing.' },
-    { id: 'vector', name: 'Produce a vector batch', out: 'vectors', req: 'car_t', cost: { celllines: 200, enzymes: 80, reagents: 3000, coin: 1.5e7 }, learn: { k: 15, b: 0.6, floor: 0.2 }, text: 'Transfect producer cells, harvest, purify, titre, test for replication-competent virus.' },
-    { id: 'dose', name: 'Manufacture a CAR-T dose', out: 'doses', req: 'car_t', cost: { vectors: 1, biologics: 2, patients: 1, coin: 8e6 }, learn: { k: 20, b: 0.5, floor: 0.25 }, text: 'Collect, activate, transduce, expand, freeze, ship.' },
+    { id: 'dose', name: 'Manufacture a CAR-T dose', out: 'doses', req: 'car_t', cost: { biologics: 2, patients: 1, coin: 8e6 }, learn: { k: 20, b: 0.5, floor: 0.25 }, text: 'Collect, activate, transduce, expand, freeze, ship.' },
     { id: 'mrna_batch', name: 'Make an mRNA batch', out: 'mrna', req: 'modified_mrna', cost: { enzymes: 40, reagents: 600, coin: 2e7 }, learn: { k: 20, b: 0.5, floor: 0.25 }, text: 'Transcribe, cap, purify, formulate in lipid nanoparticles.' },
     { id: 'design', name: 'Design a protein', out: 'designs', req: 'ai_design', cost: { compute: 1e5, data: 1e5, coin: 3e8 }, learn: { k: 15, b: 0.55, floor: 0.25 }, text: 'Generate, filter, synthesise, test.' }
   ];

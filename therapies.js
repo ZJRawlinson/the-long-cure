@@ -133,7 +133,7 @@
     dmmr: { d: 0.5, pp: { biologics: 0.02 }, bio: true }, adcs: { d: 0.4, pp: { biologics: 0.03 }, bio: true }, g12c: { d: 0.3, pp: { compounds: 0.03 }, bio: true },
     bite: { d: 0.45, pp: { biologics: 0.02 } }, lupsma: { d: 0.35, pp: { isotopes: 0.2 } }, neovax: { d: 0.3, pp: { mrna: 0.05 } }, tils: { d: 0.35, pp: { doses: 0.5 } },
     armouredcar: { d: 0.6, pp: { doses: 1 } }, panras: { d: 0.5, pp: { compounds: 0.05 } }, rapidvax: { d: 0.5, pp: { mrna: 0.05, designs: 0.0005 } },
-    invivocar: { d: 0.6, pp: { mrna: 0.05, vectors: 0.01 } }, gliomacar: { d: 0.6, pp: { doses: 1 } }, earlydetect: { d: 0.3, pp: { seq: 0.002 } },
+    invivocar: { d: 0.6, pp: { mrna: 0.06 } }, gliomacar: { d: 0.6, pp: { doses: 1 } }, earlydetect: { d: 0.3, pp: { seq: 0.002 } },
     intercept: { d: 0.35, pp: { mrna: 0.02 } }
   };
   L.forEach(function (h) { var x = X[h.id]; if (x) for (var k in x) h[k] = x[k]; });
