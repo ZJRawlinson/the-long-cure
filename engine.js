@@ -694,7 +694,7 @@
     return true;
   };
   /* Publish: bank the citations, remember what this run achieved, and begin a new run with the chosen team. */
-  E.apc = function (s) { return Math.round(2e4 * Math.pow(3, Math.max(0, s.era - 6))); };
+  E.apc = function (s) { return roundCost(Math.max(2e4, 300 * Math.max(0, E.rates(s, 0).coin))); };   // open access: five minutes of income
   E.publish = function (s, team, mullisRes, now, recruits, oa) {
     if (!E.canPublish(s)) return null;
     var g = s.legacy, c = E.citations(s), spend = 0, rec = {}, id;
@@ -895,18 +895,19 @@
       return true;
     }
     if (o.k === 'predatory') {
-      s.lab.cites += 3; s.lab.integrity = Math.max(0, s.lab.integrity - 6);
+      s.lab.cites += 3; s.lab.integrity = Math.max(0, s.lab.integrity - D.LAB.integrityCost.predatory);
       E.log(s, 'predatory', pick(s, D.LAB.predatory) + ' Integrity down.');
       return true;
     }
     if (o.k === 'perish') {
-      s.lab.cites += 3; s.lab.integrity = Math.max(0, s.lab.integrity - 4);
+      s.lab.cites += 3; s.lab.integrity = Math.max(0, s.lab.integrity - D.LAB.integrityCost.perish);
       E.log(s, 'perish', pick(s, D.LAB.perish) + ' Integrity down.');
       return true;
     }
     if (o.k === 'fudge') {
       var fst = s.ther[o.h], fh = E.therapy(o.h);
-      if (fst && fh && fst.st === 0) { passStage(s, fh, fst); s.lab.falsified += 1; s.lab.integrity = Math.max(0, s.lab.integrity - 15); }
+      if (!(fst && fh && fst.st === 0)) return true;   // the trial has moved on; nothing to correct
+      passStage(s, fh, fst); s.lab.falsified += 1; s.lab.integrity = Math.max(0, s.lab.integrity - D.LAB.integrityCost.fudge);
       E.log(s, 'falsified', pick(s, D.LAB.fudgeDone));
       return true;
     }
