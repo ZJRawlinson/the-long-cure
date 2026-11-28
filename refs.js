@@ -62,6 +62,7 @@
     liquid_biopsy: 'Science Translational Medicine, 2014',
     spatial: 'Nature Methods, 2014; Cell, 2018; Nature Biotechnology, 2022',
     tki3: 'New England Journal of Medicine, 2018',
+    htlv: 'Proceedings of the National Academy of Sciences, 1980',
     car_nk: 'New England Journal of Medicine, 2020'
   };
   if (typeof module === 'object' && module.exports) module.exports = D.REFS;

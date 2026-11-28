@@ -125,6 +125,14 @@
     venues: ['a public anatomy at Padua', 'a meeting of the Royal Society', 'a meeting of the Académie de Médecine',
       'the annual meeting of the American Association for Cancer Research', 'a meeting of the American Association for Cancer Research',
       'the annual meeting of ASCO', 'the ESMO congress', 'a virtual congress, from your kitchen'],
+    confOffer: ['The annual meeting is in a city with a good hotel. A session is open for a talk, if you can get there.', 'An invitation to speak at the congress: a hall of two thousand people, and a poster that nobody looks at.', 'A virtual congress has opened its sessions to anyone with a login. Attendance is free; the talk is not.'],
+    confTalk: ['A lunchtime talk on the trial data draws a crowd, and two oncologists ask to share patients.', 'Your slide on the failed stage is the most discussed of the session.', 'Over coffee a company offers to fund the next stage, provided it is called a success.'],
+    predatoryOffer: ['An email from a journal you have never heard of: \u2018Fast peer review. Publication in 48 hours. Article processing fee.\u2019', 'A journal with a name very like a famous one asks for your next paper, and a fee to publish it.'],
+    predatory: ['The journal accepted the paper within a day, with no referees named. Its impact factor is its own invention.', 'The paper is out. Nobody has read it, but it is indexed in a database you did not know existed.'],
+    perishOffer: ['Your head of department writes: the faculty review is in six weeks, and you have too few papers. Could you write up what you have?', 'The grant panel counts papers, not results. A short paper on the interim data would help.'],
+    perish: ['A paper goes out before the data are ready, to meet a deadline.', 'The short paper is published: thin, but on the list.'],
+    fudge: ['The trial showed no benefit. One figure is clearly a transcription error. Correcting it would make the result significant, and nobody would notice.', 'The control arm is a little worse than expected. Excluding two patients for \u2018protocol deviation\u2019 would fix that.'],
+    fudgeDone: ['The figure was corrected. It now fits the hypothesis, and the trial passes.', 'Two patients were excluded for protocol deviation. The stage passes.'],
     posterTechs: [5, 10, 20, 35, 50, 70, 90, 110, 130],
     posterTher: [1, 3, 6, 10, 15, 22, 30, 40, 50]
   };

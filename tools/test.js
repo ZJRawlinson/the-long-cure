@@ -209,4 +209,27 @@ test('Sagan: a speculative therapy proven with Large trials only', function () {
   var t = E.newState(1); t.ther.rapidvax = { ph: 2, st: 2, fails: 0, got: 0, n: 0, eu: 0, sz: 2, allLarge: false }; E.tick(t, 0.1); assert.ok(!t.legacy.honours.sagan);
   var u = E.newState(1); u.seen.candle = 1; E.tick(u, 0.1); assert.ok(u.legacy.honours.candle);
 });
+test('conferences appear only from Immunity; attending gives patients and citations', function () {
+  var s = E.newState(1); s.res.coin = 1e9; for (var i = 0; i < 40; i++) E.tick(s, 60);
+  assert.strictEqual(E.ops(s).filter(function (o) { return o.k === 'conf'; }).length, 0, 'not before era 6');
+  to(s, 6); s.lab.confT = 1; E.tick(s, 2); var op = E.ops(s).filter(function (o) { return o.k === 'conf'; })[0]; assert.ok(op);
+  var c0 = s.lab.cites; assert.ok(E.opAccept(s, op.id)); assert.strictEqual(s.lab.cites, c0 + 2);
+  assert.ok(s.lab.buffs.some(function (b) { return b.r === 'patients'; }));
+});
+test('predatory offers cost coin and cost integrity', function () {
+  var s = E.newState(1); to(s, 5); s.res.coin = 1e6; s.lab.predT = 1; E.tick(s, 2);
+  var op = E.ops(s).filter(function (o) { return o.k === 'predatory'; })[0]; assert.ok(op); var i0 = s.lab.integrity;
+  assert.ok(E.opAccept(s, op.id)); assert.ok(s.lab.integrity < i0); assert.ok(E.citations(s).integ < 1);
+});
+test('open access costs a fee and raises citations; integrity lowers them', function () {
+  var s = E.newState(1); s.legacy.cites = 0; to(s, 6); s.lab.cites = 100; s.res.coin = 0;
+  assert.strictEqual(E.publish(s, [], null, 2, [], true), null, 'cannot afford the fee');
+  s.res.coin = 1e9; var plain = E.citations(s).total; var n2 = E.publish(s, [], null, 2, [], true);
+  assert.ok(n2 && n2.legacy.history[0].cites > plain, 'open access raises citations');
+});
+test('a falsified figure can be caught at publication, halving citations', function () {
+  var s = E.newState(1); to(s, 6); s.lab.falsified = 5; s.lab.cites = 100; var total = E.citations(s).total;
+  var seen = false; for (var k = 0; k < 20 && !seen; k++) { var t = E.deserialize(E.serialize(s)); t.seed = 1000 + k * 37; var n2 = E.publish(t, [], null, 2); if (n2 && n2.legacy.history[0].cites < total) seen = true; }
+  assert.ok(seen, 'retraction happens in some draws');
+});
 console.log(n + ' tests passed');

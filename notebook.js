@@ -56,6 +56,7 @@
       poster: ['Results read before a meeting.'],
       pub: ['A new book begun.'],
       anomaly: ['A result that does not fit. Recorded.'],
+      conf: ['Talked to people. Some of them listened.'], predatory: ['Sent to a journal nobody reads. Accepted.'], perish: ['Written up early, for the list.'], falsified: ['Figure corrected. Trial passed.'], retraction: ['A paper withdrawn. Figures were wrong.'],
       news: ['Heard: {name}.'],
       era: ['{name}']
     },
@@ -73,6 +74,7 @@
       poster: ['Results presented at meeting; well received.'],
       pub: ['Notebook begun. Pages numbered 1–200.'],
       anomaly: ['Anomalous result. Repeated; it stands.'],
+      conf: ['Congress: talk given, data shown.'], predatory: ['Submitted to an open-access journal, fee paid.'], perish: ['Short paper submitted for review.'], falsified: ['Exclusion criteria revised after unblinding.'], retraction: ['Retraction notice filed.'],
       news: ['Noted: {name}.'],
       era: ['{name}']
     },
@@ -90,6 +92,7 @@
       poster: ['Poster PDF uploaded. 3 views.'],
       pub: ['Project created. 0 entries.'],
       anomaly: ['Outlier flagged for review. Do not exclude.'],
+      conf: ['ASCO poster and talk. 412 views.'], predatory: ['Manuscript routed to a predatory APC journal. Invoice issued.'], perish: ['Early-release manuscript, publication-count target met.'], falsified: ['Data cleaning log: 2 records excluded (protocol deviation).'], retraction: ['RETRACTION NOTICE \u00b7 figure 3 \u00b7 integrity review'],
       news: ['Shared to feed: {name}'],
       era: ['{name}']
     }
@@ -115,7 +118,7 @@
       .replace('{c}', esc(ctx.code || '0001'));
     return { date: N.date(e.y || '', e.t, md), html: out, k: e.k, md: md };
   };
-  N.KINDS = { tech: 1, big: 1, trial: 1, fail: 1, approval: 1, luck: 1, jump: 1, grant: 1, review: 1, freezer: 1, poster: 1, pub: 1, anomaly: 1 };
+  N.KINDS = { tech: 1, big: 1, trial: 1, fail: 1, approval: 1, luck: 1, jump: 1, grant: 1, review: 1, freezer: 1, poster: 1, pub: 1, anomaly: 1, conf: 1, predatory: 1, perish: 1, falsified: 1, retraction: 1 };
 
   root.Notebook = N;
   if (typeof module === 'object' && module.exports) module.exports = N;

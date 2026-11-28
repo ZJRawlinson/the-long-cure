@@ -112,5 +112,8 @@
   h("tmerect", "Heald\u2019s total mesorectal excision removes the rectum in its intact envelope of fat. In the Dutch TME trial of 1,861 patients, a week of radiotherapy before it cut local recurrence at two years from 8.2% to 2.4%, though survival was no different.");
   h("magic", "In 503 patients with operable stomach or lower oesophageal cancer, three cycles of ECF chemotherapy before surgery and three after raised five-year survival from 23% to 36%.");
   h("psascreen", "In ERSPC, 162,243 men aged 55 to 69 in seven countries, PSA screening cut deaths from prostate cancer by a fifth, at the price of much overdiagnosis: 1,410 men screened and 48 treated for each death prevented in nine years.");
+  t("htlv", "Bernard Poiesz, Robert Gallo et al., National Cancer Institute, PNAS, 1980",
+    "From a lymphocyte culture of a patient with a rare cutaneous T-cell lymphoma, the team isolated a retrovirus of the type that causes leukaemia in mice. It was the first human retrovirus found. Its relative HTLV-2 followed. It causes adult T-cell leukaemia in a small fraction of carriers, after decades.");
+  ev(4, 1980, "1980: Bernard Poiesz and Robert Gallo, with colleagues at the US National Cancer Institute, report the first human retrovirus, from a patient with cutaneous T-cell lymphoma, in the Proceedings of the National Academy of Sciences. It is the first human virus shown to cause cancer.");
   if (typeof module === 'object' && module.exports) module.exports = X;
 })(typeof globalThis !== 'undefined' ? globalThis : (typeof self !== 'undefined' ? self : this));

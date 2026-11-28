@@ -219,7 +219,10 @@
     { big: true, opens: 6, needApproved: 30 });
 
   // ───────── Era 6 · Immunity (2010–2025)
+  T('htlv', 4, 1980, 'A human retrovirus', 7, { cells: 300, data: 2000 }, ['reverse_transcriptase'], [['r', 'data', 1.2]], { cause: 'Human T-cell leukaemia virus HTLV-1 (Poiesz, Gallo)', theory: 'Some human cancers are caused by viruses. The fault may be an infection, not only a broken cell.',
+    rv: { res: { cells: 200 } }, hint: 'In a lymphocyte culture from a patient with a rare skin lymphoma, a particle that looks like a tumour virus of mice turns up. Is it in every such patient?' });
   T('pd1', 6, 2014, 'PD-1 blockade', 1, { biologics: 1400 }, [], []);
+  T('oncolytic', 6, 2015, 'Oncolytic viruses', 9, { vectors: 300, biologics: 900 }, ['pd1'], [['j', 'vectorlab', 1.3]], { big: true });
   T('ldct', 6, 2011, 'Low-dose CT screening', 1.5, { patients: 8e5 }, [], []);
   T('arpi', 6, 2011, 'Androgen-receptor pathway inhibitors', 2, { compounds: 80000 }, [], []);
   T('deep_learning', 6, 2012, 'Deep learning', 2.5, { compute: 4.8e5 }, [], []);
@@ -264,6 +267,7 @@
   T('flash', 7, 2032, 'FLASH radiotherapy', 9, { power: 8000, compute: 1e6 }, [], [], { spec: true });
   T('hydrogel', 7, 2032, 'Tumour-responsive hydrogels', 7, { compounds: 1e5, designs: 150 }, ['ai_design'], [], { spec: true });
   T('alpha_conj', 7, 2033, 'Alpha-emitting antibody conjugates', 11, { biologics: 3000, isotopes: 6000 }, ['radioligand', 'radioimmuno'], [], { spec: true });
+  T('engov', 7, 2033, 'Engineered oncolytic viruses', 8, { vectors: 800, designs: 90 }, ['oncolytic', 'ai_design'], [['craft', 'vector', 0.7]], { spec: true });
   T('car_nk', 7, 2031, 'CAR-NK cells', 6, { doses: 600, celllines: 1e5 }, ['car_t'], [['craft', 'dose', 0.8]], { spec: true });
   T('in_vivo', 7, 2034, 'In vivo CAR-T', 14, { vectors: 720, mrna: 2900 }, ['allogeneic', 'lnp'], [['craft', 'dose', 0.3]], { spec: true });
   T('bbb', 7, 2035, 'Crossing the blood–brain barrier', 18, { doses: 2700, designs: 420 }, ['armoured'], [], { spec: true });
