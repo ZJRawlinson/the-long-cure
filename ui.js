@@ -1049,9 +1049,9 @@
       h.push('<table class="types"><tbody>');
       D.TYPES.forEach(function (ty) {
         var v = sv.by[ty.id] || 0;
-        h.push('<tr><td class="ty-n">' + esc(ty.name) + '</td><td class="ty-p">' + pct(v) + '</td><td class="ty-b"><span class="bar" aria-hidden="true">' + bar(v, 12) + '</span></td></tr>');
+        h.push('<tr><td class="ty-n"><button type="button" class="ty-link" data-act="nhs" data-id="' + esc(ty.id) + '">' + esc(ty.name) + '</button></td><td class="ty-p">' + pct(v) + '</td><td class="ty-b"><span class="bar" aria-hidden="true">' + bar(v, 12) + '</span></td></tr>');
       });
-      h.push('</tbody></table><p class="note">Share of deaths averted in each group.</p>');
+      h.push('</tbody></table><p class="note">Share of deaths averted in each group. Tap a group for real NHS information on its symptoms.</p>');
     } else h.push('<p>Cancer is still one disease to you.</p>');
     if (causes.length) {
       h.push('<h2>Known causes</h2><ul class="causes">');
@@ -1077,9 +1077,19 @@
       '<p>Time played: <span class="mono" data-f="played"></span></p><p>Observations made by hand: <span class="mono" data-f="clicks"></span></p>');
     if (md === 'bound') h.push('<p class="nb-sign"><span>Signed: <i>(you)</i></span><span>Countersigned: <i>' + esc(signer()) + '</i></span></p>');
     if (md === 'eln') h.push('<p class="nb-sign eln"><span>e-Signed by you · 21 CFR Part 11</span><span data-f="saved"></span></p>');
+    h.push('<div class="donate"><h2>The real work</h2><p>The last ward has not been built yet. Research like this is paid for, mostly, by people who give.</p>' +
+      '<p><a class="ext" href="' + esc(D.DONATE.url) + '" target="_blank" rel="noopener noreferrer">Donate to ' + esc(D.DONATE.name) + ' \u2197</a></p></div>');
     h.push('<p class="foot">‘Deaths averted’ is a game abstraction, not an epidemiological estimate.</p>');
     var cls = 'ledger nb nb-' + md + (md === 'scrawl' && (state.era >= 1 || state.bld.coffeehouse) ? ' coffee' : '');
     return '<div class="' + cls + '">' + h.join('') + '</div>';
+  }
+  function showNhs(id) {
+    var ty = null; D.TYPES.forEach(function (t) { if (t.id === id) ty = t; });
+    var links = (D.NHS || {})[id]; if (!ty || !links) return;
+    var h = ['<p>These links leave the game and open the NHS website in a new tab.</p><ul class="nhs">'];
+    links.forEach(function (l) { h.push('<li><a class="ext" href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer">' + esc(l.name) + ' \u2197</a></li>'); });
+    h.push('</ul><p class="note">If a symptom worries you, speak to a GP, or call 111. In an emergency, call 999. Outside the UK, contact your local health service. Nothing in this game is medical advice.</p>');
+    showModal({ kind: 'notice', kicker: 'NHS information', title: ty.name, body: h.join(''), button: 'Back to the game' });
   }
   function legacyHtml() {
     var g = state.legacy, h = [], team = E.team(state), gr = E.grudge(state);
@@ -1470,6 +1480,7 @@
     else h.push('<p class="note err" id="m-resetmsg">There is no undo. ' + esc(E.fmtTime(state.played)) + ' of play will be gone.</p>' +
       '<div class="btns"><button type="button" data-act="m-reset">Yes, erase everything</button><button type="button" data-act="m-reset-no">Cancel</button></div>');
     h.push('</div><div class="menu-sec"><h3>About</h3>' +
+      '<p><a class="ext" href="' + esc(D.DONATE.url) + '" target="_blank" rel="noopener noreferrer">Donate to ' + esc(D.DONATE.name) + ' \u2197</a></p>' +
       '<p>Collaborators are real scientists; their perks are game mechanics loosely inspired by their work, not claims about how they worked. Reviewer 2, the grants and the freezer are affectionate fiction.</p>' +
       '<p>Everything before \u2018The Frontier\u2019 is drawn from the historical record. The Frontier is speculation. How much each therapy helps, and the count of deaths averted, are game numbers chosen so that a full game ends near 98%; they are not clinical estimates. This is a game, not medical advice.</p>' +
       '<p class="note" id="m-version" data-act="m-ver">The Long Cure, version ' + VERSION + '</p>' +
@@ -1675,6 +1686,7 @@
     else if (act === 'stop') E.stopTrial(state, id);
     else if (act === 'queue') { if (E.enqueue(state, b.getAttribute('data-k'), id)) toast({ k: 'news', t: 'Queued: ' + qName(state.queue[state.queue.length - 1]) + '. It will be bought as soon as you can afford it.' }); }
     else if (act === 'unqueue') E.dequeue(state, +b.getAttribute('data-i'));
+    else if (act === 'nhs') showNhs(id);
     else if (act === 'op-yes') E.opAccept(state, +id);
     else if (act === 'op-no') E.opDecline(state, +id);
     else if (act === 'pub-open') openPublish();
