@@ -1,5 +1,5 @@
 /* The Long Cure — service worker: caches the whole game so it runs with no network once installed. */
-var CACHE = 'longcure-v15';
+var CACHE = 'longcure-v16';
 var FILES = ['./', 'index.html', 'style.css', 'data.js', 'tech.js', 'therapies.js', 'text_a.js', 'text_b.js', 'text_c.js', 'text_d.js',
   'text_e.js', 'collab.js', 'notebook.js', 'balance.js', 'engine.js', 'ui.js', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 
