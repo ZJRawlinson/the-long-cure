@@ -4,6 +4,6 @@
    most discoveries and staff are spread across trades rather than piled onto knowledge. */
 (function (root) {
   var D = root.GameData = root.GameData || {};
-  D.BALANCE = {"tech":[0.55,0.7,4.1,3.2,1.4,3.2,1.6,3.5],"mat":[0.95,1.2,4.1,7.5,1.4,3.2,1.6,4.8],"bld":[1,1,1.5,1.8,1.4,1,1,1],"trial":[1,1,1,1,1,1,1,1]};
+  D.BALANCE = {"tech":[0.55,0.7,4.1,3.2,1.4,3.2,1.6,3.5],"mat":[0.95,1.2,4.1,7.5,1.4,3.2,1.6,4.8],"bld":[1,1,1.5,1.8,1.4,1,1,1],"trial":[10,5,10,1.5,2,3,30,20]};
   if (typeof module === 'object' && module.exports) module.exports = D.BALANCE;
 })(typeof globalThis !== 'undefined' ? globalThis : (typeof self !== 'undefined' ? self : this));
