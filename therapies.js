@@ -55,19 +55,29 @@
   H('polypectomy', 5, 1993, 'Colonoscopic polypectomy screening', 'colonoscopy', 1, { bowel: 0.30 });
   H('cd20', 5, 1997, 'Rituximab', 'rituximab', 1, { blood: 0.12 });
   H('rit', 5, 2002, 'Radioimmunotherapy for lymphoma', 'radioimmuno', 0.6, { blood: 0.03 });
-  H('herceptin', 5, 1998, 'Trastuzumab', 'trastuzumab', 1, { breast: 0.10, uppergi: 0.01 });
+  H('herceptin', 5, 1998, 'Trastuzumab', 'trastuzumab', 1, { breast: 0.10, uppergi: 0.01 }, { trial: 'NSABP B-31 and NCCTG N9831' });
   H('riskadapted', 5, 1990, 'Risk-adapted paediatric protocols', 'protocols', 1, { child: 0.45, blood: 0.05 });
   H('taxane', 5, 1994, 'Taxanes and aromatase inhibitors', 'taxanes', 1.2, { breast: 0.10, gyn: 0.05, prostate: 0.03, lung: 0.02 });
-  H('glivec', 5, 2001, 'Imatinib', 'imatinib', 1.5, { blood: 0.08, other: 0.02 });
+  H('glivec', 5, 2001, 'Imatinib', 'imatinib', 1.5, { blood: 0.08, other: 0.02 }, { trial: 'IRIS' });
   H('bev', 5, 2004, 'Bevacizumab', 'angiogenesis', 1.5, { bowel: 0.03, gyn: 0.02, lung: 0.01 });
   H('egfrtki', 5, 2004, 'EGFR inhibitors in selected patients', 'egfr', 1.5, { lung: 0.05 });
-  H('tmz', 5, 2005, 'Temozolomide with radiotherapy', 'stupp', 1.5, { brain: 0.04 });
+  H('tmz', 5, 2005, 'Temozolomide with radiotherapy', 'stupp', 1.5, { brain: 0.04 }, { trial: 'EORTC–NCIC (Stupp)' });
+  H('tmerect', 5, 2001, 'Total mesorectal excision with short-course radiotherapy', 'gcp', 0.8, { bowel: 0.05 }, { trial: 'Dutch TME trial' });
+  H('magic', 5, 2006, 'Perioperative chemotherapy for stomach cancer', 'gcp', 0.8, { uppergi: 0.06 }, { trial: 'MAGIC' });
+  H('psascreen', 5, 2009, 'PSA screening', 'lhrh', 0.8, { prostate: 0.04 }, { trial: 'ERSPC' });
   H('hpvvax', 5, 2006, 'HPV vaccination', 'hpv_vaccine', 2, { gyn: 0.30, other: 0.04 });
   H('provenge', 5, 2010, 'Sipuleucel-T', 'sipuleucel', 2, { prostate: 0.01 });
   // Era 6
   H('ctla4', 6, 2011, 'Ipilimumab', 'checkpoint', 0.5, { skin: 0.08 });
   H('antipd1', 6, 2014, 'Pembrolizumab and nivolumab', 'pd1', 0.6, { skin: 0.30, lung: 0.12, other: 0.12, uppergi: 0.03, gyn: 0.03, bowel: 0.02, blood: 0.02 });
-  H('lungscreen', 6, 2011, 'Low-dose CT lung screening', 'ldct', 0.6, { lung: 0.08 });
+  H('lungscreen', 6, 2011, 'Low-dose CT lung screening', 'ldct', 0.6, { lung: 0.08 }, { trial: 'NLST' });
+  H('folfirinox', 6, 2011, 'FOLFIRINOX', 'gcp', 0.8, { hpb: 0.04 }, { trial: 'PRODIGE 4/ACCORD 11' });
+  H('cross', 6, 2012, 'Chemoradiotherapy before oesophagectomy', 'gcp', 0.8, { uppergi: 0.06 }, { trial: 'CROSS' });
+  H('cleopatra', 6, 2012, 'Pertuzumab with trastuzumab', 'trastuzumab', 0.8, { breast: 0.03 }, { trial: 'CLEOPATRA' });
+  H('nivoipi', 6, 2015, 'Nivolumab with ipilimumab', 'pd1', 0.9, { skin: 0.08 }, { trial: 'CheckMate 067' });
+  H('stampede', 6, 2016, 'Docetaxel with hormone therapy', 'taxanes', 0.8, { prostate: 0.04 }, { trial: 'STAMPEDE' });
+  H('pacific', 6, 2017, 'Durvalumab after chemoradiotherapy', 'pd1', 0.9, { lung: 0.04 }, { trial: 'PACIFIC' });
+  H('kn189', 6, 2018, 'Pembrolizumab with chemotherapy for lung cancer', 'pd1', 0.9, { lung: 0.05 }, { trial: 'KEYNOTE-189' });
   H('arpis', 6, 2011, 'Abiraterone and enzalutamide', 'arpi', 0.7, { prostate: 0.12 });
   H('cart19', 6, 2017, 'CD19 and BCMA CAR-T cells', 'car_t', 1, { child: 0.25, blood: 0.12 });
   H('btki', 6, 2013, 'Ibrutinib and venetoclax', 'btk', 0.8, { blood: 0.10 });
@@ -80,7 +90,7 @@
   H('bite', 6, 2014, 'Bispecific T-cell engagers', 'bispecific', 1.2, { blood: 0.08 });
   H('idhi', 6, 2018, 'IDH inhibitors', 'metabolomics', 0.8, { brain: 0.04, blood: 0.02, hpb: 0.01 });
   H('lupsma', 6, 2022, 'Lutetium-177 PSMA', 'radioligand', 1.5, { prostate: 0.05, other: 0.01 });
-  H('neovax', 6, 2023, 'Personalised mRNA neoantigen vaccines', 'neoantigen', 1.5, { skin: 0.10, hpb: 0.03 });
+  H('neovax', 6, 2023, 'Personalised mRNA neoantigen vaccines', 'neoantigen', 1.5, { skin: 0.10, hpb: 0.03 }, { trial: 'KEYNOTE-942' });
   H('tils', 6, 2024, 'Lifileucel', 'til', 1.5, { skin: 0.04 });
   // Era 7 (speculative)
   H('armouredcar', 7, 2030, 'Armoured CAR-T for solid tumours', 'armoured', 0.5, { solid: 0.50, uppergi: 0.60, hpb: 0.45, brain: 0.30 }, { spec: true });

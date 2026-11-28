@@ -861,6 +861,7 @@
       '<div class="meta note" data-f="ppnote" hidden></div>' +
       '<div class="meta" data-f="info"></div>' +
       '<div class="helps">' + esc(helpsText(x)) + '</div>' +
+      (x.trial ? '<div class="meta landmark">Landmark trial: ' + esc(x.trial) + '</div>' : '') +
       '<div class="prog" data-f="prog" hidden><div><span class="bar" data-f="bar" aria-hidden="true"></span><span data-f="enr"></span></div>' +
       '<div data-f="rate"></div><div class="why" data-f="pause" hidden></div>' +
       '<div class="go"><button type="button" class="stop" data-act="stop" data-id="' + x.id + '">Stop</button>' +
@@ -1070,6 +1071,12 @@
     }
     var n = E.approvedCount(state);
     h.push('<h2>In practice</h2><p>' + n + ' ' + plural(n, 'therapy', 'therapies') + ' in practice.</p>');
+    var lm = approvedList().filter(function (t) { return t.trial; });
+    if (lm.length) {
+      h.push('<h2>Landmark trials</h2><ol class="nb-entries landmarks">');
+      lm.forEach(function (t) { h.push('<li><span class="nb-d">' + t.year + '</span> <b>' + esc(t.trial) + '</b>: ' + esc(t.name) + '</li>'); });
+      h.push('</ol>');
+    }
     h.push(legacyHtml());
     h.push('<h2>Institution</h2><p>Staff: <span class="mono">' + Math.floor(state.pop) + '</span> (housing ' + E.housing(state) + ', idle ' + E.idle(state) + ')</p>' +
       '<p>Discoveries by chance: <span class="mono">' + chance + '</span></p>' +
