@@ -318,6 +318,10 @@
       e = Math.max(0, Math.min(1, e));
       for (x in u.inp) net[x] -= u.inp[x] * e;
       for (r in (u.d.out || {})) net[r] += u.n * u.d.out[r] * e * outMult(m, u.k, u.d.id, r);
+      if (u.d.cure && u.inp.patients) {   // of the patients seen, the share your treatments now save
+        if (m._cure == null) m._cure = E.survival(s).overall;
+        net.cured += u.inp.patients * e * m._cure;
+      }
       if (u.d.craft) { var c = idx.craft[u.d.craft]; net[c.out] += u.crate * e; crafts[c.id] = (crafts[c.id] || 0) + u.crate * e; }
       eff[u.k + ':' + u.d.id] = e;
     });

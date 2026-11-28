@@ -617,6 +617,7 @@
       var v = j['in'][r] * (m.jin[j.id] && m.jin[j.id][r] ? m.jin[j.id][r] : 1);
       if (r === 'coin') o.wages = v; else o.ins[r] = v;
     }
+    if (j.cure && o.ins.patients) { var cr = o.ins.patients * E.survival(state).overall; if (cr > 0) o.out.cured = cr; }   // the share saved
     if (j.craft) {
       var c = E.craftDef(j.craft), cc = E.craftCost(state, c);
       o.craft = c; o.crate = j.rate * mult;
@@ -1094,7 +1095,7 @@
     if (E.canPublish(state) || state.legacy.pubs > 0) h.push(legacyHtml());
     else if (E.honourCount(state)) h.push(honoursHtml());
     h.push('<h2>Institution</h2><p>Staff: <span>' + Math.floor(state.pop) + '</span> (housing ' + E.housing(state) + ', idle ' + E.idle(state) + ')</p>' +
-      '<p>Discoveries by chance: <span>' + chance + '</span></p>' +
+      '<p>Patients cured: <span>' + E.fmtInt(Math.floor(state.res.cured || 0)) + '</span></p><p>Discoveries by chance: <span>' + chance + '</span></p>' +
       '<p>Time played: <span data-f="played"></span></p><p>Observations made by hand: <span data-f="clicks"></span></p>');
     if (md === 'bound') h.push('<p class="nb-sign"><span>Signed: <i>(you)</i></span><span>Countersigned: <i>' + esc(signer()) + '</i></span></p>');
     if (md === 'eln') h.push('<p class="nb-sign eln"><span>e-Signed by you · 21 CFR Part 11</span><span data-f="saved"></span></p>');
@@ -1845,7 +1846,7 @@
       tabBar.appendChild(b); el.tabs[t.id] = b;
     });
     // stored resources (with a limit) first, then made things and anomalies, which have none
-    var unlimited = function (r) { return r.crafted || r.rare || E.craftFor(r.id) ? 1 : 0; };
+    var unlimited = function (r) { return r.crafted || r.rare || r.tally || E.craftFor(r.id) ? 1 : 0; };
     D.RES.filter(function (r) { return !unlimited(r); }).concat(D.RES.filter(unlimited)).forEach(function (r) {
       var tr = doc.createElement('tr'); tr.hidden = true; tr.setAttribute('data-res', r.id);
       var a = doc.createElement('td'), b = doc.createElement('td'), c = doc.createElement('td'), d = doc.createElement('td');
