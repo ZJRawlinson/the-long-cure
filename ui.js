@@ -665,8 +665,9 @@
   var openJobs = {};   // job cards the player has opened (this session)
   function jobSummary(j) { // the job in a line: what one worker makes
     var p = jobPer(j);
-    if (p.craft) return '+' + fmtSmall(p.crate) + ' ' + rn(p.craft.out) + '/s';
-    var outs = flowHtml(p.out, '+'); return outs.join(', ');
+    var outs = p.craft ? ['+' + fmtSmall(p.crate) + ' ' + rn(p.craft.out) + '/s'] : flowHtml(p.out, '+'), costs = [], need = jobNeed(j, 1), r;
+    for (r in need) costs.push('\u2212' + fmtSmall(need[r]) + ' ' + rn(r) + '/s');
+    return outs.join(', ') + (costs.length ? ' <span class="jcost">\u00b7 ' + costs.join(', ') + '</span>' : '');
   }
   function jobHtml(j) {
     function btn(n) {
