@@ -1,7 +1,7 @@
 /* The Long Cure — service worker: caches the whole game so it runs with no network once installed. */
-var CACHE = 'longcure-v4';
+var CACHE = 'longcure-v6';
 var FILES = ['./', 'index.html', 'style.css', 'data.js', 'tech.js', 'therapies.js', 'text_a.js', 'text_b.js', 'text_c.js', 'text_d.js',
-  'balance.js', 'engine.js', 'ui.js', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
+  'text_e.js', 'collab.js', 'notebook.js', 'balance.js', 'engine.js', 'ui.js', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));

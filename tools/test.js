@@ -1,0 +1,164 @@
+/* The Long Cure — engine tests for the legacy layer. Run: node tools/test.js */
+'use strict';
+var E = require('../engine.js'), D = E.data, assert = require('assert');
+var n = 0;
+function test(name, fn) { fn(); n++; console.log('ok', name); }
+function own(s, ids) { ids.forEach(function (id) { s.tech[id] = 1; }); E.dirty(s); }
+function to(s, era) { s.era = era; E.dirty(s); }
+
+test('new state carries an empty legacy', function () {
+  var s = E.newState(1);
+  assert.strictEqual(s.legacy.pubs, 0); assert.deepStrictEqual(s.legacy.team, []); assert.ok(s.lab);
+});
+test('cannot publish before era 2', function () {
+  var s = E.newState(1); assert.strictEqual(E.canPublish(s), false); assert.strictEqual(E.publish(s, []), null);
+});
+test('publish banks citations and starts a fresh run', function () {
+  var s = E.newState(1); to(s, 2); s.lab.cites = 4;
+  var c = E.citations(s).total, n2 = E.publish(s, [], null, 2);
+  assert.strictEqual(c, 3 * 4 + 4); assert.strictEqual(n2.legacy.cites, c); assert.strictEqual(n2.legacy.pubs, 1);
+  assert.strictEqual(n2.era, 0); assert.strictEqual(n2.played, 0); assert.strictEqual(n2.lab.cites, 0);
+});
+test('recruit spends citations; team limited to slots', function () {
+  var s = E.newState(1); s.legacy.cites = 500;
+  ['curie', 'fleming', 'mendel'].forEach(function (id) { assert.ok(E.recruit(s, id)); });
+  assert.strictEqual(E.recruit(s, 'curie'), false);
+  to(s, 2);
+  assert.strictEqual(E.publish(s, ['curie', 'fleming', 'mendel']), null, 'three is too many before a win');
+  s.legacy.wins = 1; assert.ok(E.publish(s, ['curie', 'fleming', 'mendel'], null, 5));
+});
+test('Watson and Crick together lock out Franklin', function () {
+  var s = E.newState(1); s.legacy.cites = 500; s.legacy.wins = 1;
+  ['watson', 'crick', 'franklin'].forEach(function (id) { E.recruit(s, id); });
+  to(s, 2);
+  assert.strictEqual(E.publish(s, ['watson', 'crick', 'franklin']), null);
+  var n2 = E.publish(s, ['watson', 'crick'], null, 9);
+  assert.ok(n2 && E.pair(n2));
+  assert.strictEqual(E.techCost(E.tech('double_helix'), n2).knowledge, undefined);
+});
+test('Franklin grudge halves the lone rival and waives the credit penalty', function () {
+  var s = E.newState(1); s.legacy.rec = { franklin: 1, watson: 1 }; s.legacy.team = ['franklin'];
+  to(s, 3); assert.strictEqual(E.citations(s).credit, D.LEGACY.franklinCredit);
+  s.legacy.team = ['franklin', 'watson']; E.dirty(s);
+  assert.strictEqual(E.grudge(s), 'watson'); assert.strictEqual(E.citations(s).credit, 1);
+  assert.ok(Math.abs(E.mods(s).j.molbio - 1.3) < 1e-9);
+  s.legacy.rec.crick = 1; s.legacy.team = ['watson', 'crick']; E.dirty(s); assert.ok(Math.abs(E.mods(s).j.molbio - 2.4) < 1e-9);
+  s.legacy.team = ['watson']; E.dirty(s); assert.ok(Math.abs(E.mods(s).j.molbio - 1.6) < 1e-9);
+});
+test('Franklin doubles imaging bonuses', function () {
+  var s = E.newState(1); own(s, ['xrays']);
+  var base = E.mods(s).r.knowledge;
+  s.legacy.rec.franklin = 1; s.legacy.team = ['franklin']; E.dirty(s);
+  assert.ok(Math.abs(E.mods(s).r.knowledge / base - 2.5 / 1.5) < 1e-9);
+});
+test('Tu Youyou scales old remedies with era', function () {
+  var s = E.newState(1); own(s, ['circulation']); to(s, 5);
+  s.legacy.rec.tu = 1; s.legacy.team = ['tu']; E.dirty(s);
+  assert.ok(Math.abs(E.mods(s).r.knowledge - (1 + 0.25 * (1 + 0.15 * 5))) < 1e-9);
+});
+test('Mullis amplifies one material and taxes the rest', function () {
+  var s = E.newState(1); s.legacy.rec.mullis = 1; s.legacy.team = ['mullis']; s.legacy.mullis = 'glass'; to(s, 4); E.dirty(s);
+  var m = E.mods(s); assert.strictEqual(m.r.glass, 8); assert.ok(!m.r.fuel); assert.ok(Math.abs(m.r.knowledge - 0.95) < 1e-9);
+});
+test('Curie credits a decaying offline bonus', function () {
+  var s = E.newState(1); assert.strictEqual(E.curieBonus(s, 3600), 0);
+  s.legacy.rec.curie = 1; s.legacy.team = ['curie'];
+  var b = E.curieBonus(s, 3 * 3600); assert.ok(b > 3 * 3600 * 0.7 && b < 3 * 3600);
+  assert.ok(E.curieBonus(s, 1e6) < D.LEGACY.curieHalfLife / Math.LN2 + 1);
+});
+test('Mendel starts with past era-0 discoveries, never the learned society', function () {
+  var s = E.newState(1); own(s, ['fabrica', 'printing', 'casebook', 'royal_society']); to(s, 2);
+  s.legacy.rec.mendel = 1;
+  var n2 = E.publish(s, ['mendel'], null, 3);
+  assert.ok(n2.tech.fabrica && n2.tech.printing && n2.tech.casebook); assert.ok(!n2.tech.royal_society);
+});
+test('McClintock duplicates an institution', function () {
+  var s = E.newState(1); s.bld.lodgings = 2; s.legacy.rec.mcclintock = 1; s.legacy.team = ['mcclintock']; s.res.coin = 1;
+  E.tick(s, 1300);
+  assert.ok(s.bld.lodgings >= 3);
+});
+test('Fleming: serendipity is rate-limited', function () {
+  var s = E.newState(1); s.legacy.rec.fleming = 1; s.legacy.team = ['fleming'];
+  for (var i = 0; i < 5000; i++) E.observe(s);
+  var lucky = s.log.filter(function (e) { return e.k === 'luck'; }).length;
+  assert.strictEqual(lucky, 1, 'no play time passed, so at most one');
+});
+test('freezer fails without an alarm, not with one', function () {
+  var s = E.newState(1); s.bld.coldstore = 1; s.res.celllines = 100; s.lab.freezeT = 1;
+  E.tick(s, 2); assert.ok(s.res.celllines < 70);
+  var t = E.newState(1); t.bld.coldstore = 1; t.bld.alarm = 1; t.res.celllines = 100; t.lab.freezeT = 1;
+  E.tick(t, 2); assert.strictEqual(t.res.celllines, 100);
+  assert.ok(E.buildingUnlocked(t, E.building('alarm')) === false, 'needs HeLa first');
+  t.tech.hela = 1; assert.ok(E.buildingUnlocked(t, E.building('alarm')));
+  assert.ok(E.buildingMaxed(t, E.building('alarm')));
+});
+test('grant call: accept pays knowledge, may buff coin', function () {
+  var s = E.newState(1); to(s, 1); s.lab.grantT = 1; s.res.knowledge = 1000; s.res.coin = 1; E.tick(s, 2);
+  var op = E.ops(s).filter(function (o) { return o.k === 'grant'; })[0]; assert.ok(op);
+  assert.ok(E.opAccept(s, op.id)); assert.strictEqual(E.ops(s).length, 0);
+});
+test('grant call expires', function () {
+  var s = E.newState(1); to(s, 1); s.lab.grantT = 1; s.res.coin = 1; E.tick(s, 2); assert.strictEqual(E.ops(s).length, 1);
+  E.tick(s, 200); E.tick(s, 1); assert.strictEqual(E.ops(s).filter(function (o) { return o.k === 'grant'; }).length, 0);
+});
+test('Reviewer 2 can come back for more', function () {
+  var rounds = 0;
+  for (var seed = 1; seed < 60; seed++) {
+    var s = E.newState(seed); s.res.knowledge = 1e9; s.res.coin = 1e9;
+    s.lab.ops.push({ id: 99, k: 'review', round: 1, cost: { knowledge: 1 }, exp: 1e9 });
+    E.opAccept(s, 99);
+    if (E.ops(s).length) rounds++;
+  }
+  assert.ok(rounds > 5 && rounds < 45);
+});
+test('posters at milestones add citations', function () {
+  var s = E.newState(1); own(s, ['fabrica', 'printing', 'casebook', 'pare', 'glassmaking']); s.res.coin = 1;
+  E.tick(s, 1); assert.strictEqual(s.lab.pt, 1); assert.ok(s.lab.cites >= 1);
+});
+test('titles', function () {
+  var s = E.newState(1); assert.strictEqual(E.title(s), ''); s.legacy.pubs = 3; assert.strictEqual(E.title(s), 'Dr'); s.legacy.pubs = 8; assert.strictEqual(E.title(s), 'Professor');
+});
+test('legacy survives serialise and a malformed legacy is repaired', function () {
+  var s = E.newState(1); s.legacy.cites = 7; s.legacy.rec.curie = 1; s.legacy.team = ['curie', 'nobody'];
+  var t = E.deserialize(E.serialize(s)); assert.strictEqual(t.legacy.cites, 7); assert.deepStrictEqual(t.legacy.team, ['curie']);
+  var bad = JSON.parse(E.serialize(s)); bad.legacy = 'x'; bad.lab = [1];
+  var u = E.deserialize(JSON.stringify(bad)); assert.strictEqual(u.legacy.pubs, 0); assert.ok(Array.isArray(u.lab.ops));
+  var old = JSON.parse(E.serialize(s)); delete old.legacy; delete old.lab;
+  var w = E.deserialize(JSON.stringify(old)); assert.ok(w.legacy && w.lab);
+});
+test('winning counts toward the third slot', function () {
+  var s = E.newState(1); assert.strictEqual(E.slots(s), 2); s.legacy.wins = 1; assert.strictEqual(E.slots(s), 3);
+});
+test('publish can recruit with the citations it earns', function () {
+  var s = E.newState(1); to(s, 4); s.lab.cites = 10;
+  var c = E.citations(s).total;
+  assert.ok(c >= E.collab('fleming').cost);
+  assert.strictEqual(E.publish(s, ['fleming'], null, 2, []), null, 'not recruited');
+  var n2 = E.publish(s, ['fleming'], null, 2, ['fleming']);
+  assert.ok(n2 && n2.legacy.rec.fleming); assert.strictEqual(n2.legacy.cites, c - E.collab('fleming').cost);
+  var t = E.newState(1); to(t, 2);
+  assert.strictEqual(E.publish(t, [], null, 2, ['curie', 'franklin', 'mullis']), null, 'cannot overspend');
+});
+test('queue: one slot at first, more with eras and publications', function () {
+  var s = E.newState(1); assert.strictEqual(E.queueSlots(s), 1);
+  to(s, 4); assert.strictEqual(E.queueSlots(s), 3); s.legacy.pubs = 5; assert.strictEqual(E.queueSlots(s), 5);
+  to(s, 7); assert.strictEqual(E.queueSlots(s), 6);
+});
+test('queue buys in order when affordable, and drops what cannot be bought', function () {
+  var s = E.newState(1); E.noGate = true;
+  assert.ok(E.enqueue(s, 'b', 'patron'));
+  assert.strictEqual(E.enqueue(s, 'b', 'study'), false, 'only one slot');
+  s.res.coin = 1; E.tick(s, 1); assert.ok(!s.bld.patron, 'cannot afford yet');
+  s.res.notes = 60; E.tick(s, 0.1); assert.strictEqual(s.bld.patron, 1); assert.strictEqual(s.queue.length, 0);
+  s.legacy.pubs = 2; to(s, 2);
+  s.tech.fabrica = 1; E.dirty(s);
+  assert.ok(E.enqueue(s, 't', 'printing'));
+  assert.strictEqual(E.enqueue(s, 't', 'printing'), false, 'no duplicates');
+  s.tech.printing = 1; E.tick(s, 0.1); assert.strictEqual(s.queue.length, 0, 'owned, so dropped');
+  E.noGate = false;
+});
+test('queue survives a save', function () {
+  var s = E.newState(1); s.queue = [{ k: 'b', id: 'patron' }, { k: 'x', id: 'nope' }];
+  var t = E.deserialize(E.serialize(s)); assert.deepStrictEqual(t.queue, [{ k: 'b', id: 'patron' }]);
+});
+console.log(n + ' tests passed');

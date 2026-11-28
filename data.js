@@ -175,6 +175,7 @@
     { id: 'mainframe', name: 'Computer centre', era: 4, req: 'computers', cost: { coin: 4e6 }, ratio: 1.3, cap: { compute: 2000, power: 3000 }, boost: { programmer: 0.2 }, text: 'Air-conditioned, raised floor, magnetic tape.' },
     { id: 'chemplant', name: 'Fine chemicals plant', era: 4, req: 'ccnsc', cost: { coin: 2e6 }, ratio: 1.3, out: { reagents: 4 }, 'in': { power: 2 }, cap: { reagents: 2000, tar: 1000 }, text: 'Reagents made from petroleum and bought by the drum instead of made by the flask.' },
     { id: 'coldstore', name: 'Cold store', era: 4, req: 'hela', cost: { coin: 1.5e6 }, ratio: 1.17, cap: { celllines: 400, enzymes: 400, compounds: 400, isotopes: 40, mice: 300, cells: 400, data: 3e4, reagents: 3000 }, text: 'Liquid-nitrogen dewars, minus-eighty freezers and a lead-lined safe.' },
+    { id: 'alarm', name: 'Freezer alarm', era: 4, req: 'hela', cost: { coin: 8e5 }, ratio: 1, max: 1, needAny: ['coldstore', 'biorepository', 'autostore'], text: 'A thermocouple, a dialler and a rota of people who will answer the phone at 3 a.m. Without it, a \u221280 freezer will fail sooner or later.' },
     // era 5
     { id: 'campus5', name: 'Science park', era: 5, req: 'ras', cost: { coin: 6e7, knowledge: 1e7 }, ratio: 1.25, house: 40, text: 'Spin-outs, incubators and shared equipment.' },
     { id: 'spinout', name: 'Biotech spin-out', era: 5, req: 'ras', cost: { knowledge: 4e7 }, ratio: 1.22, out: { coin: 3e4 }, text: 'Patents, venture capital and royalties.' },
