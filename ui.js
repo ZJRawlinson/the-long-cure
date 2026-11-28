@@ -479,7 +479,22 @@
       '<span class="cost" data-f="cost">' + costSkel(b.cost) + '</span></span>' +
       '<span class="row"><span class="sub" data-f="prod"></span> <span class="eta" data-f="eta"></span></span>' +
       '<span class="why" data-f="eff" hidden></span>' +
-      ' <span class="flav">' + esc(b.text) + '</span></button>';
+      ' <span class="flav">' + esc(b.text) + '</span></button>' + qBtn('b', b.id);
+  }
+  function qBtn(k, id) { return '<button type="button" class="q" data-act="queue" data-k="' + k + '" data-id="' + id + '" hidden>Queue</button>'; }
+  function collectQ(root) {
+    var o = {}, list = root.querySelectorAll('[data-act="queue"]');
+    for (var i = 0; i < list.length; i++) o[list[i].getAttribute('data-k') + '.' + list[i].getAttribute('data-id')] = list[i];
+    return o;
+  }
+  function paintQ(btn, k, id, affordable) { // show the queue button only for what cannot be bought now
+    if (!btn) return;
+    var at = E.queued(state, k, id), free = state.queue.length < E.queueSlots(state);
+    setHidden(btn, affordable && at < 0);
+    var n = 0; state.queue.forEach(function (q) { if (q.k === k && q.id === id) n++; });
+    var full = 'queue full (' + state.queue.length + '/' + E.queueSlots(state) + ')';
+    setText(btn, at >= 0 && k === 't' ? 'Queued \u2713' : n ? (free ? 'Queue another (' + n + ' queued)' : 'Queued \u00b7 ' + full) : free ? 'Queue' : 'Queue full (' + state.queue.length + '/' + E.queueSlots(state) + ')');
+    setDisabled(btn, !free || (k === 't' && at >= 0));
   }
   function bldProd(b, m, caps) {
     var parts = [], r, x = [], k = (m.b[b.id] || 1);
@@ -545,6 +560,7 @@
     for (i = 0; i < list.length; i++) { var bf = fields(list[i]); r.blds[list[i].getAttribute('data-id')] = { el: list[i], f: bf, p: partsOf(bf.cost) }; }
     list = root.querySelectorAll('[data-f="gnew"]');
     for (i = 0; i < list.length; i++) r.gnew.push(list[i]);
+    r.q = collectQ(root);
     return r;
   }
   function updateWork(F) {
@@ -583,6 +599,7 @@
       }
       setHtml(x.f.eff, eff); setHidden(x.f.eff, !eff);
       setDisabled(x.el, !ok);
+      paintQ(r.q['b.' + id], 'b', id, ok || maxed);
       setHidden(x.f['new'], state.seen['b.' + id]);
     }
     r.gnew.forEach(function (node) {
@@ -756,7 +773,7 @@
         (fx ? '<span class="sub">' + esc(fx) + '</span>' : '') +
         '<span class="who"><span class="mono">' + t.year + '</span>' + (tx.who ? ' \u00b7 ' + esc(tx.who) : '') + '</span>' +
         (tx.text ? ' <span class="flav">' + esc(tx.text) + '</span>' : '') +
-        ' <span class="why" data-f="why" hidden></span></button>');
+        ' <span class="why" data-f="why" hidden></span></button>' + qBtn('t', t.id));
     });
     if (rum.length) {
       h.push('<h2 class="sec">Rumours</h2><p class="note">Something is waiting to be noticed. Follow the hint.</p>');
@@ -786,6 +803,7 @@
     var rum = E.rumours(state);
     list = root.querySelectorAll('[data-rumour]');
     for (i = 0; i < list.length; i++) r.rum.push({ f: fields(list[i]), id: rum[+list[i].getAttribute('data-rumour')].id });
+    r.q = collectQ(root);
     return r;
   }
   function updateResearch(F) {
@@ -794,7 +812,7 @@
     for (var id in r.techs) {
       var t = E.tech(id), x = r.techs[id];
       if (!t) continue;
-      if (state.tech[id]) { setDisabled(x.el, true); setHidden(x.f.why, true); continue; }   // bought; list not rebuilt yet
+      if (state.tech[id]) { setDisabled(x.el, true); setHidden(x.f.why, true); if (refs.research.q['t.' + id]) setHidden(refs.research.q['t.' + id], true); continue; }   // bought; list not rebuilt yet
       var cost = E.techCost(t, state), blocked = E.techBlocked(state, t), ok = E.canAfford(state, cost), why = '';
       var painted = paintCost(x.p, cost);
       if (blocked) why = blocked + '.';
@@ -802,6 +820,7 @@
       setText(x.f.why, why);
       setHidden(x.f.why, !why);
       setDisabled(x.el, !!blocked || !ok);
+      paintQ(refs.research.q['t.' + id], 't', id, ok && !blocked);
       setHidden(x.f['new'], state.seen['t.' + id]);
     }
     r.rum.forEach(function (x) { setHidden(x.f['new'], state.seen['r.' + x.id]); });
@@ -1077,7 +1096,8 @@
       h.push('</ul>');
     } else h.push('<p>' + (g.pubs ? 'Nobody this run.' : 'Nobody yet. Publish a run to earn citations, and spend them on famous collaborators who stay with you from run to run.') + '</p>');
     h.push('<p class="note">' + g.pubs + ' ' + plural(g.pubs, 'publication', 'publications') + ' · ' + E.fmtInt(g.cites) + ' ' + plural(g.cites, 'citation', 'citations') + ' banked' +
-      (E.title(state) ? ' · ' + esc(E.title(state)) : '') + '</p>');
+      (E.title(state) ? ' · ' + esc(E.title(state)) : '') + ' · queue: ' + E.queueSlots(state) + ' ' + plural(E.queueSlots(state), 'slot', 'slots') + '</p>' +
+      '<p class="note">The queue grows by one slot on reaching ' + joinAnd(E.QUEUE_ERAS.map(function (e) { return D.ERAS[e].name; })) + ', and at your ' + E.QUEUE_PUBS.map(function (n) { return n === 2 ? '2nd' : n + 'th'; }).join(' and ') + ' publication.</p>');
     h.push('<h2>Publication</h2>');
     var c = E.citations(state);
     if (E.canPublish(state)) {
@@ -1133,11 +1153,21 @@
   // ── requests: grant calls and Reviewer 2, and money from a grant while it lasts
   var OP_BTNS = { grant: ['Submit', 'Let it pass'], review: ['Do the experiment', 'Rebut'] };
   var OP_HEAD = { grant: 'Grant deadline', review: 'Peer review' };
+  function qName(q) { var x = q.k === 't' ? E.tech(q.id) : E.building(q.id); return x ? x.name : q.id; }
   function noticesSig() {
-    return E.ops(state).map(function (o) { return o.id; }).join(',') + '|' + state.lab.buffs.length;
+    return E.ops(state).map(function (o) { return o.id; }).join(',') + '|' + state.lab.buffs.length + '|' +
+      state.queue.map(function (q) { return q.k + q.id; }).join(',') + '/' + E.queueSlots(state);
   }
   function buildNotices() {
     var h = [];
+    if (state.queue.length) {
+      h.push('<div class="notice queue"><p><b>Queue ' + state.queue.length + '/' + E.queueSlots(state) + '.</b> Bought in order, as soon as each can be afforded.</p><ol>');
+      state.queue.forEach(function (q, i) {
+        h.push('<li><span class="q-n">' + (i + 1) + '.</span> ' + esc(qName(q)) + ' <span class="left" data-f="q' + i + '"></span>' +
+          '<button type="button" class="q-x" data-act="unqueue" data-i="' + i + '" aria-label="Remove from queue">\u00d7</button></li>');
+      });
+      h.push('</ol></div>');
+    }
     E.ops(state).forEach(function (o) {
       var b = OP_BTNS[o.k] || ['Accept', 'Decline'];
       h.push('<div class="notice k-' + esc(o.k) + '" data-op="' + o.id + '"><p><b>' + esc(OP_HEAD[o.k] || 'Request') + (o.round > 1 ? ', round ' + o.round : '') + '.</b> ' + esc(o.text) +
@@ -1159,8 +1189,16 @@
       list = el.notices.querySelectorAll('[data-buff]');
       for (i = 0; i < list.length; i++) refs.notices.buffs.push(fields(list[i]));
     }
-    setHidden(el.notices, !sig.replace(/[|0]/g, ''));
+    setHidden(el.notices, !E.ops(state).length && !state.lab.buffs.length && !state.queue.length);
     var r = refs.notices; if (!r) return;
+    if (state.queue.length) {
+      var rates = E.rates(state, 0), qf = fields(el.notices.querySelector('.notice.queue') || el.notices);
+      state.queue.forEach(function (q, i) {
+        var cost = q.k === 't' ? E.techCost(E.tech(q.id), state) : E.buildingCost(state, E.building(q.id)), sec = eta(cost, rates);
+        var over = E.costParts(state, cost).some(function (p) { return p.overCap; });
+        setText(qf['q' + i], i > 0 ? 'waiting its turn' : E.canAfford(state, cost) ? 'now' : over ? 'needs storage' : sec === Infinity ? 'not at current rates' : etaText(sec));
+      });
+    }
     E.ops(state).forEach(function (o) {
       var x = r.ops[o.id]; if (!x) return;
       paintCost(x.p, o.cost);
@@ -1344,7 +1382,17 @@
   }
   /* Engine.takeFound returns every technology acquired since the last call, bought ones included; only chance
      discoveries (t.auto) are announced here, since purchases are announced where they are made. */
+  function announceQueued() {
+    E.takeQueued(state).forEach(function (x) {
+      var t = E.tech(x.id); if (!t) return;
+      delete state.seen['t.' + x.id];
+      if (t.big || x.opened != null) announce(t, x.opened, false);
+      else toast({ k: 'news', t: 'From the queue: ' + t.name + '.' });
+      if (x.opened != null) lastEra = state.era;
+    });
+  }
   function announceFound() {
+    announceQueued();
     var ids = E.takeFound(state), era = lastEra;
     ids.forEach(function (id) {
       var t = E.tech(id);
@@ -1625,6 +1673,8 @@
       if (h) { if (E.startTrial(state, id, +b.getAttribute('data-k') || 0)) state.seen['h.' + id] = 1; }
     }
     else if (act === 'stop') E.stopTrial(state, id);
+    else if (act === 'queue') { if (E.enqueue(state, b.getAttribute('data-k'), id)) toast({ k: 'news', t: 'Queued: ' + qName(state.queue[state.queue.length - 1]) + '. It will be bought as soon as you can afford it.' }); }
+    else if (act === 'unqueue') E.dequeue(state, +b.getAttribute('data-i'));
     else if (act === 'op-yes') E.opAccept(state, +id);
     else if (act === 'op-no') E.opDecline(state, +id);
     else if (act === 'pub-open') openPublish();

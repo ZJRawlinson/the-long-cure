@@ -1,6 +1,7 @@
 /* The Long Cure — a greedy headless player, for balance checks. Not clever: it buys what it can afford, keeps staff
    busy, runs trials and answers requests. Useful for comparing runs (with and without a collaborator), not for absolute
    play times; a person plays better early on and worse overnight.
+   Times reported are wall-clock: time online plus time away (--offline is the share of each day spent away).
    Usage: node tools/bot.js [--team curie,fleming] [--mullis glass] [--days 20] [--clicks 1] [--seed 7] [--offline 0.5] [--quiet] */
 'use strict';
 var E = require('../engine.js'), D = E.data;
@@ -108,13 +109,13 @@ function play(o) {
   legacy.team = o.team.slice(); legacy.mullis = o.mullis;
   if (o.team.indexOf('mendel') >= 0) legacy.mendel = D.TECHS.filter(function (t) { return t.era === 0 && t.opens == null; }).map(function (t) { return t.id; });
   var s = E.newState(o.seed * 7919, legacy);
-  var dt = 5, end = o.days * 86400, eraAt = [0], next = 0, lastEra = 0, decide = 0, online = 0;
+  var dt = 5, end = o.days * 86400, eraAt = [0], next = 0, lastEra = 0, decide = 0, online = 0, wall = 0;
   while (s.played < end && !s.won) {
     // a crude day: online for a stretch, then away (credited by E.offline, as when the app is closed)
-    if (o.offline > 0 && online > 4 * 3600) { E.offline(s, 4 * 3600 * o.offline / (1 - o.offline)); online = 0; }
+    if (o.offline > 0 && online > 4 * 3600) { var away = 4 * 3600 * o.offline / (1 - o.offline); E.offline(s, away); wall += away; online = 0; }
     var clicks = Math.round(o.clicks * dt * (s.era === 0 ? 1 : 0.3));
     for (var c = 0; c < clicks; c++) E.observe(s);
-    E.tick(s, dt); online += dt;
+    E.tick(s, dt); online += dt; wall += dt;
     if (s.played >= decide) {
       decide = s.played + 20;
       var need = needs(s);
@@ -125,10 +126,10 @@ function play(o) {
       runTrials(s);
       answer(s);
     }
-    if (s.era !== lastEra) { for (var e = lastEra + 1; e <= s.era; e++) eraAt[e] = s.played; lastEra = s.era; }
+    if (s.era !== lastEra) { for (var e = lastEra + 1; e <= s.era; e++) eraAt[e] = wall; lastEra = s.era; }
     if (!o.quiet && s.played >= next) { next += 86400; }
   }
-  return { s: s, eraAt: eraAt, won: s.won, played: s.played, surv: E.survival(s).overall, approved: E.approvedCount(s), cites: E.citations(s).total };
+  return { s: s, eraAt: eraAt, won: s.won, played: wall, game: s.played, surv: E.survival(s).overall, approved: E.approvedCount(s), cites: E.citations(s).total };
 }
 
 if (require.main === module) {

@@ -42,7 +42,7 @@ test('Franklin grudge halves the lone rival and waives the credit penalty', func
   s.legacy.team = ['franklin', 'watson']; E.dirty(s);
   assert.strictEqual(E.grudge(s), 'watson'); assert.strictEqual(E.citations(s).credit, 1);
   assert.ok(Math.abs(E.mods(s).j.molbio - 1.3) < 1e-9);
-  s.legacy.rec.crick = 1; s.legacy.team = ['watson', 'crick']; E.dirty(s); assert.ok(Math.abs(E.mods(s).j.molbio - 2) < 1e-9);
+  s.legacy.rec.crick = 1; s.legacy.team = ['watson', 'crick']; E.dirty(s); assert.ok(Math.abs(E.mods(s).j.molbio - 2.4) < 1e-9);
   s.legacy.team = ['watson']; E.dirty(s); assert.ok(Math.abs(E.mods(s).j.molbio - 1.6) < 1e-9);
 });
 test('Franklin doubles imaging bonuses', function () {
@@ -58,7 +58,7 @@ test('Tu Youyou scales old remedies with era', function () {
 });
 test('Mullis amplifies one material and taxes the rest', function () {
   var s = E.newState(1); s.legacy.rec.mullis = 1; s.legacy.team = ['mullis']; s.legacy.mullis = 'glass'; to(s, 4); E.dirty(s);
-  var m = E.mods(s); assert.strictEqual(m.r.glass, 8); assert.ok(!m.r.fuel); assert.ok(Math.abs(m.r.knowledge - 0.9) < 1e-9);
+  var m = E.mods(s); assert.strictEqual(m.r.glass, 8); assert.ok(!m.r.fuel); assert.ok(Math.abs(m.r.knowledge - 0.95) < 1e-9);
 });
 test('Curie credits a decaying offline bonus', function () {
   var s = E.newState(1); assert.strictEqual(E.curieBonus(s, 3600), 0);
@@ -138,5 +138,27 @@ test('publish can recruit with the citations it earns', function () {
   assert.ok(n2 && n2.legacy.rec.fleming); assert.strictEqual(n2.legacy.cites, c - E.collab('fleming').cost);
   var t = E.newState(1); to(t, 2);
   assert.strictEqual(E.publish(t, [], null, 2, ['curie', 'franklin', 'mullis']), null, 'cannot overspend');
+});
+test('queue: one slot at first, more with eras and publications', function () {
+  var s = E.newState(1); assert.strictEqual(E.queueSlots(s), 1);
+  to(s, 4); assert.strictEqual(E.queueSlots(s), 3); s.legacy.pubs = 5; assert.strictEqual(E.queueSlots(s), 5);
+  to(s, 7); assert.strictEqual(E.queueSlots(s), 6);
+});
+test('queue buys in order when affordable, and drops what cannot be bought', function () {
+  var s = E.newState(1); E.noGate = true;
+  assert.ok(E.enqueue(s, 'b', 'patron'));
+  assert.strictEqual(E.enqueue(s, 'b', 'study'), false, 'only one slot');
+  s.res.coin = 1; E.tick(s, 1); assert.ok(!s.bld.patron, 'cannot afford yet');
+  s.res.notes = 60; E.tick(s, 0.1); assert.strictEqual(s.bld.patron, 1); assert.strictEqual(s.queue.length, 0);
+  s.legacy.pubs = 2; to(s, 2);
+  s.tech.fabrica = 1; E.dirty(s);
+  assert.ok(E.enqueue(s, 't', 'printing'));
+  assert.strictEqual(E.enqueue(s, 't', 'printing'), false, 'no duplicates');
+  s.tech.printing = 1; E.tick(s, 0.1); assert.strictEqual(s.queue.length, 0, 'owned, so dropped');
+  E.noGate = false;
+});
+test('queue survives a save', function () {
+  var s = E.newState(1); s.queue = [{ k: 'b', id: 'patron' }, { k: 'x', id: 'nope' }];
+  var t = E.deserialize(E.serialize(s)); assert.deepStrictEqual(t.queue, [{ k: 'b', id: 'patron' }]);
 });
 console.log(n + ' tests passed');

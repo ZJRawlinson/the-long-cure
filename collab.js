@@ -21,8 +21,8 @@
     flemingP: 0.03,           // Alexander Fleming: chance of serendipity per action…
     flemingCool: 60,          // …at most once per this many seconds of play
     flemingKnow: 120,         // …worth this many seconds of knowledge production
-    mullisTax: 0.9,           // Kary Mullis: knowledge and income
-    pairBoost: 1.25           // Watson and Crick together: both their jobs, again
+    mullisTax: 0.95,           // Kary Mullis: knowledge and income
+    pairBoost: 1.5            // Watson and Crick together: both their jobs, again
   };
 
   /* Techs that count as imaging or structure work (Rosalind Franklin). */
@@ -60,17 +60,17 @@
       bio: 'Found artemisinin in 1972 after reading a fourth-century recipe: sweet wormwood steeped in cold water. Nobel Prize, 2015.' },
     { id: 'mullis', name: 'Kary Mullis', life: '1944–2019', cost: 100, perk: 'mullis', pick: true,
       short: 'One material of your choice is amplified exponentially, at a cost to knowledge and income.',
-      text: 'Your chosen material is produced ×2, doubling again every second era (×16 at the Frontier). The thermocyclers take the bench space and the budget: knowledge and income are 10% lower.',
+      text: 'Your chosen material is produced ×2, doubling again every second era (×16 at the Frontier). The thermocyclers take the bench space and the budget: knowledge and income are 5% lower.',
       bio: 'Thought of the polymerase chain reaction on a night drive in California in 1983. Nobel Prize, 1993.' },
     { id: 'watson', name: 'James Watson', life: '1928–2025', cost: 45, perk: 'watson', rival: ['franklin'],
       fx: [['j', 'molbio', 1.6], ['j', 'genomicist', 1.3]],
       short: 'Molecular biologists ×1.6, genomicists ×1.3.',
-      text: 'Taken with Crick, the double helix costs no knowledge, both their bonuses grow by a quarter, and Franklin will not join you.',
+      text: 'Taken with Crick, the double helix costs no knowledge, both their bonuses grow by half, and Franklin will not join you.',
       bio: 'Proposed the double helix with Crick in Cambridge in 1953, partly from Franklin\u2019s data, shown to him without her knowledge.' },
     { id: 'crick', name: 'Francis Crick', life: '1916–2004', cost: 45, perk: 'crick', rival: ['franklin'],
-      fx: [['j', 'bioinformatician', 2], ['j', 'philosopher', 1.5], ['j', 'professor', 1.3]],
-      short: 'Bioinformaticians ×2, natural philosophers ×1.5, professors ×1.3.',
-      text: 'Taken with Watson, the double helix costs no knowledge, both their bonuses grow by a quarter, and Franklin will not join you.',
+      fx: [['j', 'bioinformatician', 2], ['j', 'philosopher', 1.5], ['j', 'professor', 1.3], ['r', 'data', 1.3]],
+      short: 'Bioinformaticians ×2, natural philosophers ×1.5, professors ×1.3, data ×1.3.',
+      text: 'Taken with Watson, the double helix costs no knowledge, both their bonuses grow by half, and Franklin will not join you.',
       bio: 'Proposed the double helix with Watson in 1953, then the central dogma (1958) and, with Brenner, the triplet code (1961).' }
   ];
 

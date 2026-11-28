@@ -380,6 +380,14 @@ textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 .notice.buff { border-style: dashed; color: var(--muted); }
 .notice button { min-height: 40px; padding: 6px 10px; font-size: 14px; }
 
+/* the queue */
+button.q { display: block; width: 100%; min-height: 34px; margin-top: -1px; padding: 4px 10px; font-size: 13px; text-align: right; border-style: dashed; color: var(--muted); }
+.notice.queue ol { margin-top: 4px; }
+.notice.queue li { display: flex; align-items: center; gap: 6px; font-size: 14px; padding: 1px 0; }
+.notice.queue .q-n { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.notice.queue .left { margin-left: auto; }
+.notice.queue .q-x { min-height: 32px; min-width: 36px; padding: 0 8px; text-align: center; }
+
 /* publishing and collaborators (modal) */
 .collab-list > * + * { margin-top: 8px; }
 .collab { border: 1px solid var(--rule); padding: 8px 10px; }

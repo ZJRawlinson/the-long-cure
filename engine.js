@@ -56,7 +56,7 @@
   E.newState = function (now, legacy) {
     var s = { v: SAVE_VERSION, t: now || 0, played: 0, era: 0, res: {}, bld: {}, tech: {}, ther: {}, seen: {}, rev: {},
       made: {}, jobs: {}, vis: {}, pop: 0, popT: 0, log: [], ev: {}, nextEv: 300, seed: ((now || 1) >>> 0) || 1, clicks: 0,
-      won: false, wonAt: 0, startedAt: now || 0, legacy: legacy || E.newLegacy(), lab: newLab() };
+      won: false, wonAt: 0, startedAt: now || 0, legacy: legacy || E.newLegacy(), lab: newLab(), queue: [] };
     D.RES.forEach(function (r) { s.res[r.id] = 0; });
     E.log(s, 'era', D.ERAS[0].intro);
     startRun(s);
@@ -69,6 +69,7 @@
     var f = E.newState(s.t); f.log = [];
     for (var k in s) f[k] = s[k];
     f.legacy = cleanLegacy(s.legacy); f.lab = cleanLab(s.lab);
+    f.queue = Array.isArray(s.queue) ? s.queue.filter(function (q) { return q && (q.k === 't' ? idx.tech[q.id] : q.k === 'b' ? idx.bld[q.id] : false); }).map(function (q) { return { k: q.k, id: q.id }; }) : [];
     if (!s.vis || typeof s.vis !== 'object') { // saves from before first-sight rules: keep what the player has already seen
       s.vis = {};
       for (var vb in s.seen || {}) if (/^[bct]\./.test(vb)) s.vis[vb] = 1;
@@ -579,6 +580,7 @@
     advanceTrials(s, dt);
     E.checkDiscoveries(s);
     labTick(s, dt);
+    E.runQueue(s);
     s.nextEv -= dt;
     if (s.nextEv <= 0) { fireEvent(s); s.nextEv = 240 + rnd(s) * 300; }
     s.played += dt;
@@ -696,6 +698,46 @@
     E.log(n, 'pub', 'Publication ' + g.pubs + ' is out: ' + c.total + ' citations. A new notebook, page one.');
     return n;
   };
+
+  // ── the queue: discoveries and institutions bought, in order, as soon as they can be afforded
+  E.QUEUE_ERAS = [2, 4, 6];        // +1 slot on reaching each of these eras
+  E.QUEUE_PUBS = [2, 5];           // +1 slot at each of these numbers of publications
+  E.queueSlots = function (s) {
+    var n = 1;
+    E.QUEUE_ERAS.forEach(function (e) { if (s.era >= e) n++; });
+    E.QUEUE_PUBS.forEach(function (p) { if (s.legacy.pubs >= p) n++; });
+    return n;
+  };
+  function queueValid(s, q) {
+    if (q.k === 't') { var t = idx.tech[q.id]; return !!t && !s.tech[q.id] && E.techState(s, t) === 'open'; }
+    var b = idx.bld[q.id]; return !!b && E.buildingVisible(s, b) && !E.buildingMaxed(s, b);
+  }
+  E.queued = function (s, k, id) { for (var i = 0; i < s.queue.length; i++) if (s.queue[i].k === k && s.queue[i].id === id) return i; return -1; };
+  E.enqueue = function (s, k, id) {
+    var q = { k: k, id: id };
+    if (s.queue.length >= E.queueSlots(s) || (k === 't' && E.queued(s, k, id) >= 0) || !queueValid(s, q)) return false;
+    s.queue.push(q); return true;
+  };
+  E.dequeue = function (s, i) { if (i >= 0 && i < s.queue.length) { s.queue.splice(i, 1); return true; } return false; };
+  /* Buys the first item it can; an item that can no longer be bought (already owned, maxed) is dropped. Items behind
+     an unaffordable one wait their turn: the queue keeps its order, so it is a plan, not a shopping list. */
+  E.runQueue = function (s) {
+    var guard = 0;
+    while (s.queue.length && guard++ < 20) {
+      var q = s.queue[0];
+      if (!queueValid(s, q)) { s.queue.shift(); continue; }
+      if (q.k === 't') {
+        var t = idx.tech[q.id], eraBefore = s.era;
+        if (E.techBlocked(s, t) || !E.canAfford(s, E.techCost(t, s))) return;
+        E.buyTech(s, q.id); s.queue.shift();
+        (s._qbought = s._qbought || []).push({ id: q.id, opened: s.era !== eraBefore ? s.era : null });
+      } else {
+        if (!E.buyBuilding(s, q.id)) return;
+        s.queue.shift();
+      }
+    }
+  };
+  E.takeQueued = function (s) { var f = s._qbought || []; s._qbought = []; return f; };
 
   // ── lab life: grants, Reviewer 2, freezers, jumping genes, serendipity and posters
   function pick(s, list) { return list[Math.floor(rnd(s) * list.length) % list.length]; }
