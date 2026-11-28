@@ -11,7 +11,7 @@
   t('institutes', "Rockefeller Institute, New York, 1901; ICRF, London, 1902",
     "Incorporated on 14 June 1901 as the first American institute devoted solely to medical research, with Simon Flexner as director. In London the Royal Colleges of Physicians and Surgeons founded a cancer research fund the following year.");
   t('radioactivity', "Henri Becquerel, 1896; Marie and Pierre Curie, Paris, 1898",
-    "Uranium salts fogged a photographic plate. The Curies, with Gustave Bémont, announced polonium in July 1898 and radium in December; by 1902 tonnes of pitchblende residue had yielded one decigram of radium chloride.");
+    "Uranium salts fogged a photographic plate. The Curies announced polonium in July 1898 and, with Gustave Bémont, radium in December; by 1902 tonnes of pitchblende residue had yielded one decigram of radium chloride.");
   t('xray_therapy', "Thor Stenbeck and Tage Sjögren, Stockholm, 1899",
     "From 4 July 1899 a woman of 49 with a basal-cell carcinoma of the nose had 99 exposures; she was shown healed that December and, still well, in 1928. Emil Grubbé’s claim to have treated a Chicago patient in January 1896 first appeared in 1933, without records.");
   t('beatson', "George Thomas Beatson, Glasgow Cancer Hospital, 1895–96",
@@ -21,7 +21,7 @@
   t('transfusion', "Karl Landsteiner, Vienna, 1901",
     "Mixing serum and red cells from himself and five colleagues, he found three patterns of clumping, groups A, B and C, the last later renamed O. Decastello and Sturli added AB in 1902. Nobel Prize, 1930.");
   t('radium_therapy', "Goldberg and London, St Petersburg; Margaret Cleaves, New York, 1903",
-    "Two basal-cell carcinomas of the face were treated successfully with radium in St Petersburg, and in October a sealed glass tube of radium bromide was applied to an advanced cervical cancer in New York. Danlos in Paris had treated lupus with it in 1901.");
+    "Two basal-cell carcinomas of the face were treated successfully with radium in St Petersburg, and in September a sealed glass tube of radium bromide was applied to an advanced cervical cancer in New York. Danlos in Paris had treated lupus with it in 1901.");
   t('boveri', "Theodor Boveri, Würzburg, 1902 and 1914",
     "From sea-urchin eggs fertilised by two sperm he argued, in a 64-page monograph of 1914, that a tumour arises from a single cell with an abnormal set of chromosomes. He also predicted chromosomes that inhibit cell division.");
   t('tissue_culture', "Ross Granville Harrison, Johns Hopkins, Baltimore, 1907",
@@ -61,7 +61,7 @@
   h('xray', "Early tubes, at about 100 kilovolts, cured superficial skin cancers but could not reach deep tumours without severe burns to the skin above them.");
   h('oophorectomy', "In 1900 Stanley Boyd collected 54 cases and found that about a third of the women benefited, for one to two years.");
   h('radium', "From Stockholm’s Radiumhemmet, Heyman reported in 1924 that 20% of 505 women treated with radium for cervical cancer were free of symptoms at five years.");
-  h('fraction', "Of 142 inoperable or recurrent cancers of the larynx that Coutard irradiated in Paris between 1921 and 1932, 39 (27%) were free of symptoms at five years.");
+  h('fraction', "Of 142 cancers of the larynx and pharynx that Coutard irradiated in Paris between 1920 and 1926, 39 (27%) were free of symptoms at five years.");
   h('smear', "In Britain, smear screening is estimated to prevent up to 5,000 deaths a year from an epidemic that would otherwise have killed about one in 65 women born since 1950.");
   h('thoracic', "Graham’s first pneumonectomy patient lived almost thirty years and outlived him, and Cushing brought operative mortality for brain tumours below 10%.");
   h('adt', "Fifteen of the first 21 men castrated for advanced prostate cancer improved, but only four survived beyond twelve years.");
@@ -115,7 +115,7 @@
   t('reverse_transcriptase', "Howard Temin and Satoshi Mizutani; David Baltimore, 1970",
     "Temin proposed in 1964 that RNA tumour viruses copy themselves into DNA, against the accepted flow from DNA to RNA, and was not generally believed. Two papers in Nature on 27 June 1970 described the enzyme. Nobel Prize, 1975.");
   t('cancer_act', "United States Congress; Richard Nixon, 23 December 1971",
-    "Passed after a campaign led by Mary Lasker, it provided $1.59 billion over three years, made the director of the National Cancer Institute a presidential appointee and authorised the first 15 cancer centres.");
+    "Passed after a campaign led by Mary Lasker, it provided $1.59 billion over three years, made the director of the National Cancer Institute a presidential appointee and authorised 15 new cancer centres.");
   t('two_hit', "Alfred Knudson, M. D. Anderson Hospital, Houston, 1971",
     "From 48 cases of retinoblastoma, by curve-fitting without a computer, he inferred that the tumour requires two mutational events, the first of which may be inherited. The gene was cloned fifteen years later, in 1986.");
   t('recombinant', "Stanley Cohen and Herbert Boyer, Stanford and San Francisco, 1973",
