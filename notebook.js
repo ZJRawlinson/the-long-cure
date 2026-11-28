@@ -1,5 +1,5 @@
 /* The Long Cure — the notebook. The Ledger tab is your own record of the work, and its medium changes as the centuries do:
-   a scruffy paper lab book, then a bound laboratory notebook with dated, signed and countersigned pages, then an electronic
+   a paper lab book, then a bound laboratory notebook with dated, signed and countersigned pages, then an electronic
    lab notebook. This file is presentation only (no DOM): it names the medium and rewrites journal entries in its voice.
    Entries are chosen by a hash of their text, so the same entry always reads the same way. */
 (function (root) {
@@ -22,7 +22,7 @@
 
   /* What is said when the notebook changes. */
   N.CHANGE = {
-    bound: { title: 'A bound notebook', body: 'The loose sheets, the coffee rings and the crossings-out go into a box. From now on the work goes into a bound book with numbered pages: every entry dated and signed, every page countersigned, nothing torn out.' },
+    bound: { title: 'A bound notebook', body: 'The loose sheets go into a box. From now on the work goes into a bound book with numbered pages: every entry dated and signed, every page countersigned, nothing torn out.' },
     eln: { title: 'An electronic notebook', body: 'Notebooks 1 to 212 are scanned and the originals sent to the archive. The new one lives on a server. It saves itself, keeps every version, and has fields you are not allowed to leave empty.' }
   };
 
@@ -43,19 +43,19 @@
   /* Templates. {name} the subject, {n} patients, {k} entry number, {p} page, {v} version, {s:x} x struck through. */
   var T = {
     scrawl: {
-      tech: ['{name}?? works. I think.', 'tried {name}. promising!!', '{s:nonsense} {name}. write up properly later', '{name}. ask about this (who??)', '{name}. finally.', '{name} — {s:wrong} right this time'],
-      big: ['!!! {name} !!!', '{name}. everything changes. (again.)'],
-      trial: ['{name}: {n} pts. better?? hard to say', '{name} again, {n} pts. seems ok', '{name}. {s:3} {s:4} {n} pts. good'],
-      fail: ['{name}: nothing. {s:promising}', '{name}. no difference. why??'],
-      approval: ['{name} WORKS. (I think.)', '{name}: using it now. tell everyone'],
-      luck: ['left it out overnight. LOOK at this!!', 'mess on the bench. interesting mess'],
-      jump: ['counted twice? no — there really are more', 'more of these than yesterday??'],
-      grant: ['money!! (or not)', 'begging letter sent'],
-      review: ['reviewer 2 again. ugh.', 'one more experiment. ONE MORE.'],
-      freezer: ['everything melted. {s:backup} no backup'],
-      poster: ['read it out loud. nobody threw anything', 'they clapped? (politely)'],
-      pub: ['new book. page 1.'],
-      news: ['heard: {name}'],
+      tech: ['{name}. Noted.', 'Observed: {name}.', '{name}. To be written up in full.'],
+      big: ['{name}. A turning point.'],
+      trial: ['{name}: tried on {n} patients; improvement seen.', 'Treated {n} patients with {name}; outcome better than before.'],
+      fail: ['{name}: tried on {n} patients; no improvement.'],
+      approval: ['{name}: now in regular use.'],
+      luck: ['An unexpected result. Recorded, to be repeated.'],
+      jump: ['One more than the inventory records.'],
+      grant: ['Letter received regarding funds.'],
+      review: ['A reader asks for one further experiment.'],
+      freezer: ['Stores lost to a failure of the cold room.'],
+      poster: ['Results read before a meeting.'],
+      pub: ['A new book begun.'],
+      news: ['Heard: {name}.'],
       era: ['{name}']
     },
     bound: {
@@ -107,7 +107,7 @@
     var name = subject(e), n = (String(e.t).match(/(\d[\d,]*) patients/) || [])[1] || '?';
     var esc = ctx.esc, k = md === 'eln' ? String(10000 + i).slice(-4) : (i + 1) + ((h >>> 3) % 4 === 0 ? 'b' : '');
     var out = esc(tpl).replace(/\{s:([^}]*)\}/g, function (m, x) { return '<s>' + x + '</s>'; })
-      .replace('{name}', esc(md === 'scrawl' && kind !== 'news' && kind !== 'era' ? name.toLowerCase() : name)).replace('{n}', esc(n))
+      .replace('{name}', esc(name)).replace('{n}', esc(n))
       .replace('{k}', k).replace('{p}', String(Math.floor(i / 3) + 1)).replace(/\{v\}/g, String(ctx.v)).replace('{y}', String(e.y || ''))
       .replace('{c}', esc(ctx.code || '0001'));
     return { date: N.date(e.y || '', e.t, md), html: out, k: e.k, md: md };

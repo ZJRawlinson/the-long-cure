@@ -314,8 +314,8 @@ textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 .noscript { padding: 24px; }
 
 /* ── the notebook (Ledger tab): lab book (eras 0–2), bound notebook (3–5), electronic lab notebook (6–7) */
-:root { --hand: "Bradley Hand", "Segoe Print", "Noteworthy", "Chalkboard SE", "Comic Neue", "Patrick Hand", cursive; --stain: rgba(120, 72, 30, 0.16); --rulez: rgba(80, 110, 160, 0.18); }
-@media (prefers-color-scheme: dark) { :root { --stain: rgba(220, 160, 100, 0.12); --rulez: rgba(140, 170, 220, 0.12); } }
+:root { --rulez: rgba(80, 110, 160, 0.18); }
+@media (prefers-color-scheme: dark) { :root { --rulez: rgba(140, 170, 220, 0.12); } }
 .nb { position: relative; }
 .nb-head { font-size: 13px; color: var(--muted); border-bottom: 1px solid var(--rule); padding-bottom: 4px; margin-bottom: 6px; }
 .nb-head .nb-date { float: right; }
@@ -330,28 +330,8 @@ textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 .collabs li::before { content: "– "; color: var(--muted); }
 .pubs li { font-size: 13px; color: var(--muted); }
 
-/* lab book: handwriting, ink, stains, crossings-out */
-.nb-scrawl { padding: 2px 2px 8px; overflow: hidden; }
-.nb-scrawl .nb-head, .nb-scrawl h2, .nb-scrawl .theory, .nb-scrawl .nb-t { font-family: var(--hand); }
-.nb-scrawl h2 { text-transform: none; letter-spacing: 0; font-size: 17px; color: var(--ink); font-weight: 400; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-.nb-scrawl .nb-head { font-size: 15px; border-bottom: 0; }
-.nb-scrawl .nb-entries li:nth-child(odd) { transform: rotate(-0.4deg); }
-.nb-scrawl .nb-entries li:nth-child(even) { transform: rotate(0.3deg); padding-left: 6px; }
-.nb-scrawl .nb-t { font-size: 16px; }
-.nb-entries li.m-scrawl .nb-t { font-family: var(--hand); font-size: 16px; }
-.nb-entries li.m-bound .nb-t { font-family: var(--serif); font-size: 14px; }
-.nb-eln .nb-entries li.m-scrawl, .nb-eln .nb-entries li.m-bound { opacity: 0.8; }
-.nb-eln .nb-entries li.m-scrawl .nb-d::after, .nb-eln .nb-entries li.m-bound .nb-d::after { content: " [scan]"; }
-.nb-scrawl s { text-decoration-style: wavy; text-decoration-color: var(--ink); }
-.nb-scrawl::before { /* an ink blot */
-  content: ""; position: absolute; top: 46px; right: 14%; width: 9px; height: 7px; border-radius: 50% 40% 55% 45%;
-  background: var(--ink); opacity: 0.55; box-shadow: 7px 4px 0 -2px var(--ink), -4px 6px 0 -3px var(--ink); pointer-events: none;
-}
-.nb-scrawl.coffee::after { /* and, once there are coffee houses, a coffee ring */
-  content: ""; position: absolute; top: 120px; right: -30px; width: 128px; height: 124px; border-radius: 50%;
-  background: radial-gradient(circle, transparent 57%, var(--stain) 60%, transparent 63%, transparent 66%, var(--stain) 69%, transparent 72%);
-  transform: rotate(18deg); pointer-events: none;
-}
+/* lab book: plain, in the game's own type; superseded theories are struck through */
+.nb-scrawl { padding: 2px 0 8px; }
 
 /* bound notebook: feint ruled, margin line, numbered and signed */
 .nb-bound {
@@ -389,7 +369,6 @@ ul.nhs li { padding: 6px 0; border-bottom: 1px solid var(--rule); font-size: 15p
 ul.nhs li:last-child { border-bottom: 0; }
 .donate { border: 1px solid var(--accent); padding: 4px 10px 10px; margin-top: 18px; }
 .donate h2 { margin-top: 6px !important; }
-.nb-scrawl .donate h2 { text-decoration: none; }
 
 /* the queue */
 button.q { display: block; width: 100%; min-height: 34px; margin-top: -1px; padding: 4px 10px; font-size: 13px; text-align: right; border-style: dashed; color: var(--muted); }

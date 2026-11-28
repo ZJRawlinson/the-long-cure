@@ -106,5 +106,8 @@
   ev(5, 2000, "2000: Auditors in Johannesburg find that Werner Bezwoda’s results favouring high-dose chemotherapy with stem-cell rescue for breast cancer do not match his records. He admits misconduct. Randomised trials show no survival gain.");
   ev(5, 2002, "2002: The Women’s Health Initiative stops its trial of oestrogen plus progestin in 16,608 postmenopausal women after 5.2 years: invasive breast cancer was 26% more frequent on the hormones and overall harms exceeded benefits.");
 
+  t("radioimmuno", "Yttrium-90 ibritumomab tiuxetan (Zevalin), FDA, 19 February 2002",
+    "An antibody against CD20 carried a radioactive atom to lymphoma cells, irradiating them and their neighbours. The first radiolabelled antibody approved for cancer, it made 80% of relapsed lymphomas respond, against 56% with rituximab alone.");
+  h("rit", "Few patients ever received it: each dose needed a haematologist and a nuclear-medicine department to work together, and its rival, iodine-131 tositumomab, was withdrawn in 2014 for want of use.");
   if (typeof module === 'object' && module.exports) module.exports = X;
 })(typeof globalThis !== 'undefined' ? globalThis : (typeof self !== 'undefined' ? self : this));

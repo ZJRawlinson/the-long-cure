@@ -203,6 +203,7 @@
   T('hallmarks', 5, 2000, 'The hallmarks of cancer', 18, { data: 8e5 }, ['rb'], [['r', 'knowledge', 1.3]],
     { ledger: 'hallmarks', theory: 'Cancer is a disease of the genome: a handful of acquired capabilities (Hanahan & Weinberg).' });
   T('hgp', 5, 2001, 'The human genome', 20, { compute: 1.5e5, enzymes: 6000 }, ['pcr'], [['r', 'knowledge', 1.2]], { big: true });
+  T('radioimmuno', 5, 2002, 'Radiolabelled antibodies', 20, { biologics: 6, isotopes: 60 }, ['rituximab'], []);
   T('imatinib', 5, 2001, 'A kinase inhibitor', 22, { compounds: 2e4, compute: 6e4 }, ['philadelphia', 'hts_tech'], []);
   T('angiogenesis', 5, 2004, 'Anti-angiogenesis', 23, { biologics: 6 }, ['humanised'], []);
   T('egfr', 5, 2004, 'EGFR mutations', 25, { seq: 80 }, ['hgp'], [['bio']],
@@ -262,6 +263,7 @@
   T('rop', 7, 2031, 'Recombinant overlapping peptides', 5, { compounds: 8e4, biologics: 2000 }, [], [], { spec: true });
   T('flash', 7, 2032, 'FLASH radiotherapy', 9, { power: 8000, compute: 1e6 }, [], [], { spec: true });
   T('hydrogel', 7, 2032, 'Tumour-responsive hydrogels', 7, { compounds: 1e5, designs: 150 }, ['ai_design'], [], { spec: true });
+  T('alpha_conj', 7, 2033, 'Alpha-emitting antibody conjugates', 11, { biologics: 3000, isotopes: 6000 }, ['radioligand', 'radioimmuno'], [], { spec: true });
   T('in_vivo', 7, 2034, 'In vivo CAR-T', 14, { vectors: 720, mrna: 2900 }, ['allogeneic', 'lnp'], [['craft', 'dose', 0.3]], { spec: true });
   T('bbb', 7, 2035, 'Crossing the blood–brain barrier', 18, { doses: 2700, designs: 420 }, ['armoured'], [], { spec: true });
   T('detection', 7, 2036, 'Universal early detection', 22, { seq: 48000 }, ['liquid_biopsy', 'atlas'], [], { spec: true });

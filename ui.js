@@ -1020,7 +1020,7 @@
       if (t.auto) chance++;
     });
     var yr = E.year(state), ttl = E.title(state), pages = 1 + Math.floor(state.log.length / 3);
-    if (md === 'scrawl') h.push('<p class="nb-head">' + (ttl ? esc(ttl) + '’s lab book' : 'lab book') + ' — private — <s>do not</s> please return if found</p>');
+    if (md === 'scrawl') h.push('<p class="nb-head">Lab book</p>');
     else if (md === 'bound') h.push('<p class="nb-head">Laboratory notebook No. ' + (state.era * 3 + 1 + (state.legacy.pubs || 0)) + ' · p. ' + pages + '<span class="nb-date">' + esc(NB.date(yr, 'page' + pages, 'bound')) + '</span></p>');
     else {
       var req = elnRequired();
@@ -1079,7 +1079,7 @@
     h.push('<div class="donate"><h2>The real work</h2><p>The last ward has not been built yet. Research like this is paid for, mostly, by people who give.</p>' +
       '<p><a class="ext" href="' + esc(D.DONATE.url) + '" target="_blank" rel="noopener noreferrer">Donate to ' + esc(D.DONATE.name) + ' \u2197</a></p></div>');
     h.push('<p class="foot">‘Deaths averted’ is a game abstraction, not an epidemiological estimate.</p>');
-    var cls = 'ledger nb nb-' + md + (md === 'scrawl' && (state.era >= 1 || state.bld.coffeehouse) ? ' coffee' : '');
+    var cls = 'ledger nb nb-' + md;
     return '<div class="' + cls + '">' + h.join('') + '</div>';
   }
   function showNhs(id) {
