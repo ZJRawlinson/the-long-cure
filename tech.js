@@ -54,7 +54,7 @@
     { rv: { made: { lens: 12 } }, hint: 'A draper in Delft melts tiny beads of glass and sees creatures in rainwater.' });
   T('ramazzini', 1, 1700, 'Diseases of workers', 5, { cases: 40, journals: 1 }, ['hospital'], [['b', 'lectures', 1.5]], { cause: 'Occupation and way of life (Ramazzini)' });
   T('lymph_theory', 1, 1700, 'The lymph theory', 5, { journals: 1 }, ['lymphatics'], [['r', 'knowledge', 1.2]],
-    { theory: 'Cancer is fermenting, degenerating lymph. (Wrong, but it displaced black bile.)' });
+    { theory: 'Cancer is fermenting, degenerating lymph (Stahl and Hoffmann).' });
   T('lind', 1, 1747, 'The comparative trial', 8, { patients: 25, cases: 50 }, ['hospital'], [['sigma', 0.75]],
     { rv: { res: { cases: 40 } }, hint: 'A naval surgeon gives each pair of sick sailors a different remedy, and compares.' });
   T('morgagni', 1, 1761, 'Pathological anatomy', 12, { specimens: 50, cases: 80, journals: 2 }, ['hospital'], [['j', 'surgeon', 1.5]],
@@ -219,7 +219,7 @@
     { big: true, opens: 6, needApproved: 36 });
 
   // ───────── Era 6 · Immunity (2010–2025)
-  T('htlv', 4, 1980, 'A human retrovirus', 7, { cells: 300, data: 2000 }, ['reverse_transcriptase'], [['r', 'data', 1.2]], { cause: 'Human T-cell leukaemia virus HTLV-1 (Poiesz, Gallo)', theory: 'Some human cancers are caused by viruses. The fault may be an infection, not only a broken cell.',
+  T('htlv', 4, 1980, 'A human retrovirus', 7, { cells: 300, data: 2000 }, ['reverse_transcriptase'], [['r', 'data', 1.2]], { cause: 'Human T-cell leukaemia virus HTLV-1 (Poiesz, Gallo)', theory: 'Some human cancers are caused by viruses (Gallo; Hinuma and Yoshida).',
     rv: { res: { cells: 200 } }, hint: 'In a lymphocyte culture from a patient with a rare skin lymphoma, a particle that looks like a tumour virus of mice turns up. Is it in every such patient?' });
   T('pd1', 6, 2014, 'PD-1 blockade', 1, { biologics: 1400 }, [], []);
   T('oncolytic', 6, 2015, 'Oncolytic viruses', 9, { vectors: 300, biologics: 900 }, ['pd1'], [['j', 'vectorlab', 1.3]], { big: true });

@@ -342,6 +342,11 @@ textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 .nb-entries li { padding: 3px 0; font-size: 14px; line-height: 1.4; overflow-wrap: anywhere; }
 .nb-entries .nb-d { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-right: 0.4em; white-space: nowrap; }
 .nb .theory.old { font-size: 14px; color: var(--muted); }
+button.more-tog { min-height: 32px; padding: 2px 0; border: 0; background: transparent; font-size: 14px; color: var(--muted); text-align: left; }
+button.more-tog:active:not(:disabled) { background: transparent; color: var(--accent); }
+ul.theory-old { list-style: none; padding: 0; margin: 2px 0 0; }
+ul.theory-old li { font-size: 14px; color: var(--muted); padding: 3px 0; }
+ul.theory-old .yr { font-family: var(--mono); font-size: 12px; margin-right: 4px; }
 .nb s { text-decoration-thickness: 1.5px; }
 .nb-sign { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; margin-top: 18px; font-size: 13px; color: var(--muted); }
 .nb-sign span { border-top: 1px solid var(--muted); padding-top: 2px; min-width: 40%; }
