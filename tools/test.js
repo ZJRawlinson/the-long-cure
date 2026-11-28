@@ -204,4 +204,9 @@ test('philosophy-of-science honours and insights', function () {
   var n0 = E.trialInfo(t, h).sizes[1].n; t.insight.lakatos = 1; E.dirty(t);
   assert.ok(E.trialInfo(t, h).sizes[1].n < n0, 'Lakatos shrinks trials after failures');
 });
+test('Sagan: a speculative therapy proven with Large trials only', function () {
+  var s = E.newState(1); s.ther.rapidvax = { ph: 2, st: 2, fails: 0, got: 0, n: 0, eu: 0, sz: 2, allLarge: true }; E.tick(s, 0.1); assert.ok(s.legacy.honours.sagan);
+  var t = E.newState(1); t.ther.rapidvax = { ph: 2, st: 2, fails: 0, got: 0, n: 0, eu: 0, sz: 2, allLarge: false }; E.tick(t, 0.1); assert.ok(!t.legacy.honours.sagan);
+  var u = E.newState(1); u.seen.candle = 1; E.tick(u, 0.1); assert.ok(u.legacy.honours.candle);
+});
 console.log(n + ' tests passed');

@@ -202,6 +202,9 @@
       for (var id in s.ther) if (s.ther[id].st === 2 && (s.ther[id].fails || 0) >= 3) return true; return false; } },
     { id: 'feyerabend', hidden: true, name: 'Against Method', text: 'Publish a run with a therapy in practice without ever choosing a trial larger than Small. (Paul Feyerabend, 1975: anything goes.)', test: function (s, E, c) {
       return !!(c && c.pub && !s.lab.bigTrial && E.approvedCount(s) >= 1); } },
+    { id: 'sagan', name: 'Extraordinary Evidence', text: 'Put a speculative therapy into practice using only Large trials. (Carl Sagan, Cosmos, 1980: extraordinary claims require extraordinary evidence.)', test: function (s, E) {
+      for (var id in s.ther) { var h = E.therapy(id); if (h && h.spec && s.ther[id].st === 2 && s.ther[id].allLarge === true) return true; } return false; } },
+    { id: 'candle', hidden: true, name: 'A Candle in the Dark', text: 'Keep the candle lit: play between midnight and five in the morning. (Carl Sagan, The Demon-Haunted World: Science as a Candle in the Dark, 1995.)', test: function (s) { return !!s.seen.candle; } },
     { id: 'ioannidis', hidden: true, name: 'Why Most Published Research Findings Are False', text: 'See five trial stages fail in a row. (John Ioannidis, 2005.)', test: function (s) { return (s.lab.failMax || 0) >= 5; } }
   ];
   D.HONOUR_CITES = 10;

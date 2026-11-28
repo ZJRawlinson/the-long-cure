@@ -1191,6 +1191,7 @@
   }
   var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   function onThisDay() { // a dated moment from the game's history whose day and month are today's
+    var hr = new Date().getHours(); if (hr < 5 && !state.seen.candle) state.seen.candle = 1;   // a candle in the dark (honour)
     var now = new Date(), key = now.getFullYear() + '-' + (now.getMonth() + 1) + '-' + now.getDate();
     if (state.seen.otd === key) return;
     state.seen.otd = key;
