@@ -1155,7 +1155,7 @@
     var g = state.legacy, h = ['<h2>Honours</h2><p class="note">' + E.honourCount(state) + ' of ' + D.HONOURS.length + ', each worth ' + D.HONOUR_CITES + ' citations.</p><ul class="honours">'];
     D.HONOURS.forEach(function (x) { if (g.honours[x.id]) h.push('<li class="got"><b>' + esc(x.name) + '</b> \u2014 ' + esc(x.text) + '</li>'); });
     var left = D.HONOURS.length - E.honourCount(state);
-    if (left) h.push('<li class="hid"><span class="note">' + left + ' more to find, some of them hidden. The wiki lists them.</span></li>');
+    if (left) h.push('<li class="hid"><span class="note">' + left + ' more to find, some of them hidden.</span></li>');
     h.push('</ul>');
     return h.join('');
   }
