@@ -655,6 +655,12 @@
     var tot = (m.jb[j.id] || 1) - 1;
     return 'Boosted by ' + out.join(', ') + (tot > 0 ? '. Now +' + Math.round(tot * 100) + '%.' : '.');
   }
+  function jobLineage(j) { // 'Becomes …' / 'Was …': the jobs that evolve into one another
+    var parts = [], prev = E.jobFrom(j.id), nx = j.next && E.job(j.next);
+    if (prev) parts.push('Formerly ' + esc(prev.name.toLowerCase()) + '.');
+    if (nx) parts.push('The work will change with the times.');
+    return parts.length ? '<div class="note">' + parts.join(' ') + '</div>' : '';
+  }
   function jobHtml(j) {
     function btn(n) {
       return '<button type="button" class="step" data-act="assign" data-id="' + j.id + '" data-n="' + n + '" aria-label="' +
@@ -665,7 +671,7 @@
       '<div class="sub" data-f="io"></div>' +
       '<div class="why" data-f="eff" hidden></div>' +
       '<div class="boost" data-f="boost" hidden></div>' +
-      '<div class="flav">' + esc(j.text) + '</div>' +
+      '<div class="flav">' + esc(j.text) + '</div>' + jobLineage(j) +
       '<div class="ctl">' + btn(-10) + btn(-1) + btn(1) + btn(10) + '</div></div>';
   }
   function staffGroups() {
