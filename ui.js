@@ -151,15 +151,14 @@
     return o;
   }
   function paintParts(parts, items) { // items: [{r, need, short, over, cap}]
-    var out = { short: [], over: [] };
+    var out = { short: [], over: [], caps: {} };
     items.forEach(function (p) {
       var node = parts[p.r]; if (!node) return;
       var cls = 'cp rc-' + p.r + (p.over ? ' over' : p.short ? ' short' : '');
-      var txt = fmtRes(p.r, p.need) + ' ' + lc(p.r) +
-        (p.over ? ' (exceeds storage: holds ' + E.fmt(p.cap) + ')' : '');
+      var txt = fmtRes(p.r, p.need) + ' ' + lc(p.r);   // over storage: marked by style; the line below says how much fits
       setText(node, txt);
       if (node.className !== cls) node.className = cls;
-      if (p.over) out.over.push(p.r); else if (p.short) out.short.push(p.r);
+      if (p.over) { out.over.push(p.r); out.caps[p.r] = p.cap; } else if (p.short) out.short.push(p.r);
     });
     return out;
   }
@@ -185,7 +184,7 @@
   }
   function etaText(sec) { return sec === Infinity ? '' : 'in ' + E.fmtTime(Math.max(1, Math.ceil(sec))); }
   function whyShort(cost, rates, painted) {
-    if (painted.over.length) return 'Build more storage for ' + joinAnd(painted.over.map(lc)) + '.';
+    if (painted.over.length) return 'Storage holds only ' + joinAnd(painted.over.map(function (r) { return E.fmt(painted.caps[r]) + ' ' + lc(r); })) + '.';
     var w = eta(cost, rates);
     return w === Infinity ? 'No income of ' + joinAnd(painted.short.map(lc)) + ' yet.' : 'Affordable ' + etaText(w) + '.';
   }

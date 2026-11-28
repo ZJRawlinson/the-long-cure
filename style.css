@@ -147,8 +147,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .cpw { white-space: nowrap; display: inline-block; }
 .cp { white-space: nowrap; }
 .cp.short { color: var(--warn); font-weight: 700; border-bottom: 1px dotted var(--warn); }
-.cp.over { color: var(--warn); font-weight: 700; font-style: italic; border-bottom: 1px dashed var(--warn); white-space: normal; }
-.cpw:has(.cp.over) { white-space: normal; display: inline; }
+.cp.over { color: var(--warn); font-weight: 700; border-bottom: 3px double var(--warn); }
 button:disabled .cp:not(.short):not(.over) { opacity: 0.85; }
 button:active:not(:disabled) .cp { border-color: currentColor; }
 
