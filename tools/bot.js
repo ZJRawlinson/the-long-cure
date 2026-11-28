@@ -112,7 +112,7 @@ function play(o) {
   var dt = 5, end = o.days * 86400, eraAt = [0], next = 0, lastEra = 0, decide = 0, online = 0, wall = 0;
   while (s.played < end && !s.won) {
     // a crude day: online for a stretch, then away (credited by E.offline, as when the app is closed)
-    if (o.offline > 0 && online > 4 * 3600) { var away = 4 * 3600 * o.offline / (1 - o.offline); E.offline(s, away); wall += away; online = 0; }
+    if (o.offline > 0 && online > 3600) { var away = 3600 * o.offline / (1 - o.offline); E.offline(s, away); wall += away; online = 0; }
     var clicks = Math.round(o.clicks * dt * (s.era === 0 ? 1 : 0.3));
     for (var c = 0; c < clicks; c++) E.observe(s);
     E.tick(s, dt); online += dt; wall += dt;
