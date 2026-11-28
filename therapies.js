@@ -84,6 +84,9 @@
   H('armouredcar', 7, 2030, 'Armoured CAR-T for solid tumours', 'armoured', 0.5, { solid: 0.50, uppergi: 0.60, hpb: 0.45, brain: 0.30 }, { spec: true });
   H('panras', 7, 2031, 'Pan-RAS inhibition', 'pan_ras', 0.7, { hpb: 0.60, bowel: 0.40, lung: 0.35 }, { spec: true });
   H('rapidvax', 7, 2033, 'Same-week personalised vaccines', 'rapid_proteomics', 1, { all: 0.55 }, { spec: true });
+  H('ropvax', 7, 2031, 'Survivin ROP vaccines', 'rop', 0.8, { lung: 0.08, gyn: 0.08, prostate: 0.06, other: 0.04 }, { spec: true });
+  H('flashrt', 7, 2032, 'FLASH radiotherapy', 'flash', 1, { brain: 0.15, child: 0.15, lung: 0.10, other: 0.08 }, { spec: true });
+  H('localgel', 7, 2033, 'pH-triggered local chemotherapy', 'hydrogel', 0.8, { uppergi: 0.10, hpb: 0.10, bowel: 0.06, gyn: 0.06 }, { spec: true });
   H('invivocar', 7, 2034, 'In vivo CAR-T', 'in_vivo', 1.2, { solid: 0.30, blood: 0.80, child: 0.80 }, { spec: true });
   H('gliomacar', 7, 2035, 'Locoregional CAR-T for glioma', 'bbb', 1.2, { brain: 0.85, child: 0.50 }, { spec: true });
   H('earlydetect', 7, 2036, 'Universal early detection', 'detection', 1.5, { all: 0.50 }, { spec: true });

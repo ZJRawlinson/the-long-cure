@@ -227,7 +227,8 @@
   T('parp', 6, 2014, 'PARP inhibitors', 6, { compounds: 96000 }, ['synthetic_lethality'], []);
   T('basket', 6, 2015, 'Basket and umbrella trials', 7, { seq: 8000 }, [], [['slot', 1], ['nmult', 0.8]]);
   T('signatures', 6, 2013, 'Mutational signatures', 8, { seq: 9600, compute: 8e5 }, ['tcga'], [['r', 'knowledge', 1.3]], { ledger: 'signatures' });
-  T('single_cell', 6, 2015, 'Single-cell sequencing', 9, { seq: 8000 }, [], []);
+  T('single_cell', 6, 2015, 'Single-cell transcriptomics', 9, { seq: 8000 }, [], []);
+  T('spatial', 6, 2018, 'Spatial proteomics', 19, { data: 2e7, compute: 1.6e6 }, ['single_cell'], [['r', 'data', 1.3], ['b', 'singlecell', 1.5]]);
   T('liquid_biopsy', 6, 2014, 'Circulating tumour DNA', 10, { seq: 13000 }, ['ngs'], [['nmult', 0.8]],
     { rv: { res: { seq: 4000 } }, hint: 'A pregnant woman’s routine screen picks up fragments of DNA that belong to neither her nor her baby.' });
   T('tki3', 6, 2018, 'Third-generation kinase inhibitors', 11, { compounds: 1.3e5 }, ['egfr'], []);
@@ -256,10 +257,14 @@
   T('pan_ras', 7, 2031, 'Pan-RAS inhibitors', 8, { compounds: 1.2e5, designs: 120 }, ['ai_design'], [], { spec: true });
   T('rapid_proteomics', 7, 2033, 'Rapid tumour antigen proteomics', 10, { designs: 300, data: 6e7 }, ['ai_design'], [['craft', 'mrna_batch', 0.5]], { spec: true, big: true,
     rv: { bld: { massspec: 10 } }, hint: 'Your mass-spectrometry suites now read a tumour’s displayed peptides in a day. Could it be done in an hour?' });
+  T('rop', 7, 2031, 'Recombinant overlapping peptides', 5, { compounds: 8e4, biologics: 2000 }, [], [], { spec: true });
+  T('flash', 7, 2032, 'FLASH radiotherapy', 9, { power: 8000, compute: 1e6 }, [], [], { spec: true });
+  T('hydrogel', 7, 2032, 'Tumour-responsive hydrogels', 7, { compounds: 1e5, designs: 150 }, ['ai_design'], [], { spec: true });
   T('in_vivo', 7, 2034, 'In vivo CAR-T', 14, { vectors: 720, mrna: 2900 }, ['allogeneic', 'lnp'], [['craft', 'dose', 0.3]], { spec: true });
   T('bbb', 7, 2035, 'Crossing the blood–brain barrier', 18, { doses: 2700, designs: 420 }, ['armoured'], [], { spec: true });
   T('detection', 7, 2036, 'Universal early detection', 22, { seq: 48000 }, ['liquid_biopsy', 'atlas'], [], { spec: true });
   T('interception', 7, 2038, 'Cancer interception', 26, { mrna: 11000, designs: 1100 }, ['detection', 'rapid_proteomics'], [], { spec: true });
+  T('sc_proteomics', 7, 2038, 'Single-cell proteomics', 15, { data: 4e7, compute: 2e6 }, ['spatial', 'immunopeptidomics'], [['r', 'data', 2], ['r', 'knowledge', 1.3]], { spec: true });
   T('cure', 7, 2040, 'The last ward', 60, { doses: 9000, designs: 2200 }, ['interception', 'in_vivo', 'bbb', 'pan_ras'], [], { spec: true, big: true, win: true, needAll: 0.95 });
 
   D.TECHS = L;
