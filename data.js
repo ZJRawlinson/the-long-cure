@@ -259,19 +259,19 @@
   /* Crafted resources. Unit cost = base * max(floor, (1 + made / k) ^ -b): each is very hard to make at first and gets
      easier with cumulative output (a learning curve, as in Wright's law), and further with process technologies. */
   D.CRAFTS = [
-    { id: 'lens', name: 'Grind a lens', out: 'lenses', req: 'lensgrinding', cost: { glass: 10, coin: 4 }, learn: { k: 6, b: 0.55, floor: 0.2 }, text: 'Hours with abrasive and a brass lap.' },
+    { id: 'lens', name: 'Grind a lens', out: 'lenses', req: 'lensgrinding', cost: { glass: 10 }, learn: { k: 6, b: 0.55, floor: 0.2 }, text: 'Hours with abrasive and a brass lap.' },
     { id: 'treatise', name: 'Write a treatise', out: 'treatises', req: 'printing', cost: { paper: 25, knowledge: 20 }, learn: { k: 20, b: 0.25, floor: 0.5 }, text: 'A bound argument, illustrated, in Latin.' },
-    { id: 'microscope', name: 'Build a microscope', out: 'microscopes', req: 'leeuwenhoek', cost: { lenses: 4, brass: 20, coin: 120 }, learn: { k: 4, b: 0.5, floor: 0.25 }, text: 'Lenses mounted in brass, focused by a screw.' },
+    { id: 'microscope', name: 'Build a microscope', out: 'microscopes', req: 'leeuwenhoek', cost: { lenses: 4, brass: 20 }, learn: { k: 4, b: 0.5, floor: 0.25 }, text: 'Lenses mounted in brass, focused by a screw.' },
     { id: 'journal', name: 'Publish a journal', out: 'journals', req: 'transactions', cost: { treatises: 2, cases: 25, paper: 60 }, learn: { k: 10, b: 0.3, floor: 0.4 }, text: 'A year of reports, printed, indexed and sold through the booksellers.' },
-    { id: 'section', name: 'Prepare a stained section', out: 'sections', req: 'staining', cost: { specimens: 2, dyes: 3, glass: 3, coin: 300 }, learn: { k: 15, b: 0.5, floor: 0.15 }, text: 'Fix, embed, cut, mount, stain.' },
-    { id: 'tube', name: 'Build an X-ray tube', out: 'tubes', req: 'electricity', cost: { glass: 40, brass: 30, power: 30, coin: 2000 }, learn: { k: 5, b: 0.45, floor: 0.2 }, text: 'An evacuated glass bulb with a cathode, a target and a high-voltage coil.' },
-    { id: 'radium', name: 'Extract radium', out: 'radium', req: 'radioactivity', cost: { ore: 400, reagents: 40, coin: 2e4 }, learn: { k: 3, b: 0.6, floor: 0.04 }, text: 'Tonnes of residue for a pinch of glowing salt.' },
-    { id: 'antibody', name: 'Raise a monoclonal antibody', out: 'antibodies', req: 'hybridoma', cost: { mice: 3, celllines: 6, reagents: 60, coin: 2e5 }, learn: { k: 6, b: 0.5, floor: 0.1 }, text: 'Immunise, fuse, screen, clone, and screen again.' },
-    { id: 'biologic', name: 'Manufacture a biologic batch', out: 'biologics', req: 'humanised', cost: { antibodies: 2, celllines: 20, reagents: 400, coin: 4e6 }, learn: { k: 8, b: 0.5, floor: 0.08 }, text: 'Weeks in a bioreactor, then chromatography and release testing.' },
-    { id: 'vector', name: 'Produce a vector batch', out: 'vectors', req: 'car_t', cost: { celllines: 200, enzymes: 80, reagents: 3000, coin: 1.5e7 }, learn: { k: 15, b: 0.6, floor: 0.2 }, text: 'Transfect producer cells, harvest, purify, titre, test for replication-competent virus.' },
-    { id: 'dose', name: 'Manufacture a CAR-T dose', out: 'doses', req: 'car_t', cost: { vectors: 1, biologics: 2, patients: 1, coin: 8e6 }, learn: { k: 20, b: 0.5, floor: 0.25 }, text: 'Collect, activate, transduce, expand, freeze, ship.' },
-    { id: 'mrna_batch', name: 'Make an mRNA batch', out: 'mrna', req: 'modified_mrna', cost: { enzymes: 40, reagents: 600, coin: 2e7 }, learn: { k: 20, b: 0.5, floor: 0.25 }, text: 'Transcribe, cap, purify, formulate in lipid nanoparticles.' },
-    { id: 'design', name: 'Design a protein', out: 'designs', req: 'ai_design', cost: { compute: 1e5, data: 1e5, coin: 3e8 }, learn: { k: 15, b: 0.55, floor: 0.25 }, text: 'Generate, filter, synthesise, test.' }
+    { id: 'section', name: 'Prepare a stained section', out: 'sections', req: 'staining', cost: { specimens: 2, dyes: 3, glass: 3 }, learn: { k: 15, b: 0.5, floor: 0.15 }, text: 'Fix, embed, cut, mount, stain.' },
+    { id: 'tube', name: 'Build an X-ray tube', out: 'tubes', req: 'electricity', cost: { glass: 40, brass: 30, power: 30 }, learn: { k: 5, b: 0.45, floor: 0.2 }, text: 'An evacuated glass bulb with a cathode, a target and a high-voltage coil.' },
+    { id: 'radium', name: 'Extract radium', out: 'radium', req: 'radioactivity', cost: { ore: 400, reagents: 40 }, learn: { k: 3, b: 0.6, floor: 0.04 }, text: 'Tonnes of residue for a pinch of glowing salt.' },
+    { id: 'antibody', name: 'Raise a monoclonal antibody', out: 'antibodies', req: 'hybridoma', cost: { mice: 3, celllines: 6, reagents: 60 }, learn: { k: 6, b: 0.5, floor: 0.1 }, text: 'Immunise, fuse, screen, clone, and screen again.' },
+    { id: 'biologic', name: 'Manufacture a biologic batch', out: 'biologics', req: 'humanised', cost: { antibodies: 2, celllines: 20, reagents: 400 }, learn: { k: 8, b: 0.5, floor: 0.08 }, text: 'Weeks in a bioreactor, then chromatography and release testing.' },
+    { id: 'vector', name: 'Produce a vector batch', out: 'vectors', req: 'car_t', cost: { celllines: 200, enzymes: 80, reagents: 3000 }, learn: { k: 15, b: 0.6, floor: 0.2 }, text: 'Transfect producer cells, harvest, purify, titre, test for replication-competent virus.' },
+    { id: 'dose', name: 'Manufacture a CAR-T dose', out: 'doses', req: 'car_t', cost: { vectors: 1, biologics: 2, patients: 1 }, learn: { k: 20, b: 0.5, floor: 0.25 }, text: 'Collect, activate, transduce, expand, freeze, ship.' },
+    { id: 'mrna_batch', name: 'Make an mRNA batch', out: 'mrna', req: 'modified_mrna', cost: { enzymes: 40, reagents: 600 }, learn: { k: 20, b: 0.5, floor: 0.25 }, text: 'Transcribe, cap, purify, formulate in lipid nanoparticles.' },
+    { id: 'design', name: 'Design a protein', out: 'designs', req: 'ai_design', cost: { compute: 1e5, data: 1e5 }, learn: { k: 15, b: 0.55, floor: 0.25 }, text: 'Generate, filter, synthesise, test.' }
   ];
 
   /* Clinical trials. A trial enrols patients one by one from the Patients pool and pays a per-patient cost; nothing happens by
