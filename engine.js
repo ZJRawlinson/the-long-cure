@@ -107,7 +107,7 @@
     }
     f.pop = 0; f.jobs = {}; f.made = {}; f.rev = {};
     for (var t in f.tech) f.rev[t] = 1;
-    E.log(f, 'era', 'This save comes from an earlier version. Your discoveries and therapies are kept; staff, storage and trials now work differently.');
+    E.log(f, 'era', 'This save comes from an earlier version. Your discoveries and therapies are kept; workers, storage and trials now work differently.');
   }
   function rnd(s) { // mulberry32; state lives in the save, so outcomes are reproducible
     s.seed = (s.seed + 0x6D2B79F5) >>> 0;
@@ -1069,7 +1069,7 @@
       else if (k === 'craft') out.push(idx.res[idx.craft[f[1]].out].name + ' cost ' + Math.round((1 - f[2]) * 100) + '% less to make');
       else if (k === 'click') out.push('Observing ×' + f[1]);
       else if (k === 'clickKn') out.push('Observing also yields knowledge');
-      else if (k === 'pop') out.push('Staff arrive ×' + f[1] + ' faster');
+      else if (k === 'pop') out.push('Workers arrive ×' + f[1] + ' faster');
       else if (k === 'house') out.push('Housing ×' + f[1]);
       else if (k === 'sigma') out.push('Trials ' + Math.round((1 - f[1]) * 100) + '% less noisy');
       else if (k === 'enrol') out.push('Enrolment ×' + f[1]);

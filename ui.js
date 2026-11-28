@@ -8,7 +8,7 @@
   var VERSION = '2.1';
   var SAVE_KEY = 'longcure.save.v1';   // unchanged on purpose: existing saves are found and migrated by Engine.deserialize
   var TABS = [
-    { id: 'work', name: 'Work' }, { id: 'staff', name: 'Staff' }, { id: 'research', name: 'Research' },
+    { id: 'work', name: 'Work' }, { id: 'staff', name: 'Workers' }, { id: 'research', name: 'Research' },
     { id: 'clinic', name: 'Clinic' }, { id: 'ledger', name: 'Ledger' }, { id: 'journal', name: 'Journal' }
   ];
   var LEDGER_LINES = {
@@ -502,7 +502,7 @@
     x = [];
     for (r in (b.cap || {})) if (caps[r] !== Infinity) x.push('+' + E.fmt(b.cap[r] * (m.cap[r] || 1)) + ' ' + rn(r));
     if (x.length) parts.push('stores ' + x.join(', '));
-    if (b.house) parts.push('houses ' + E.fmt(b.house * m.house) + ' ' + plural(b.house * m.house, 'member', 'members') + ' of staff');
+    if (b.house) parts.push('houses ' + E.fmt(b.house * m.house) + ' ' + plural(b.house * m.house, 'worker', 'workers'));
     x = [];
     for (var j in (b.boost || {})) { var job = E.job(j); if (job) x.push(esc(job.name) + ' +' + Math.round(b.boost[j] * 100) + '%'); }
     if (x.length) parts.push('boosts ' + x.join(', '));
@@ -689,7 +689,7 @@
   }
   function buildStaff() {
     var h = [], g = staffGroups(), any = false;
-    h.push('<p class="staffline">Staff <span class="mono" data-f="pop"></span> / housing <span class="mono" data-f="house"></span> \u00b7 idle <span class="mono" data-f="idle"></span></p>');
+    h.push('<p class="staffline">Workers <span class="mono" data-f="pop"></span> / housing <span class="mono" data-f="house"></span> \u00b7 idle <span class="mono" data-f="idle"></span></p>');
     h.push('<p class="note" data-f="arrive"></p>');
     h.push('<p class="note">A job whose inputs run short slows down, and so does everything that depends on what it makes.</p>');
     JOB_KINDS.forEach(function (k) {
@@ -1094,7 +1094,7 @@
     }
     if (E.canPublish(state) || state.legacy.pubs > 0) h.push(legacyHtml());
     else if (E.honourCount(state)) h.push(honoursHtml());
-    h.push('<h2>Institution</h2><p>Staff: <span>' + Math.floor(state.pop) + '</span> (housing ' + E.housing(state) + ', idle ' + E.idle(state) + ')</p>' +
+    h.push('<h2>Institution</h2><p>Workers: <span>' + Math.floor(state.pop) + '</span> (housing ' + E.housing(state) + ', idle ' + E.idle(state) + ')</p>' +
       '<p>Patients cured: <span>' + E.fmtInt(Math.floor(state.res.cured || 0)) + '</span></p><p>Discoveries by chance: <span>' + chance + '</span></p>' +
       '<p>Time played: <span data-f="played"></span></p><p>Observations made by hand: <span data-f="clicks"></span></p>');
     if (md === 'bound') h.push('<p class="nb-sign"><span>Signed: <i>(you)</i></span><span>Countersigned: <i>' + esc(signer()) + '</i></span></p>');
@@ -1306,7 +1306,7 @@
     var rows = [['Furthest era: ' + D.ERAS[state.era].name, 3 * state.era * state.era], ['Therapies in practice', 1.5 * E.approvedCount(state)],
       ['Deaths averted (' + pct(sv) + ')', 250 * sv * sv], ['Posters, papers and reviews', c.bonus - Math.floor(state.res.anomalies || 0) * D.ANOMALY.cites], ['Unspent anomalies (' + E.fmtInt(state.res.anomalies || 0) + ')', Math.floor(state.res.anomalies || 0) * D.ANOMALY.cites]];
     if (state.won) rows.push(['The last ward', 150]);
-    h.push('<p>Publishing ends this run. The institution, its staff, its stores and its discoveries stay behind in ' + E.year(state) + '; you begin again in 1543 with a new notebook. What you keep is your name: citations, collaborators and your title.</p>');
+    h.push('<p>Publishing ends this run. The institution, its workers, its stores and its discoveries stay behind in ' + E.year(state) + '; you begin again in 1543 with a new notebook. What you keep is your name: citations, collaborators and your title.</p>');
     h.push('<table class="gain"><tbody>');
     rows.forEach(function (r) { if (r[1] > 0) h.push('<tr><td>' + esc(r[0]) + '</td><td>+' + E.fmt(r[1]) + '</td></tr>'); });
     if (c.credit < 1) h.push('<tr><td>Rosalind Franklin’s share of the credit</td><td>×' + c.credit + '</td></tr>');
