@@ -124,7 +124,7 @@
     { id: 'burner', name: 'Charcoal burner', era: 0, req: null, out: { fuel: 0.5 }, 'in': { coin: 0.02 }, text: 'Stacks wood under turf and lets it smoulder for days.' },
     { id: 'scholar', name: 'Scholar', era: 0, req: 'fabrica', out: { knowledge: 0.12 }, 'in': { coin: 0.05, notes: 0.25 }, text: 'Reads Galen against the opened body and writes down where they disagree.' },
     { id: 'prosector', name: 'Prosector', era: 0, req: 'fabrica', out: { specimens: 0.015 }, 'in': { coin: 0.04 }, text: 'Prepares the bodies of the executed for the anatomy lesson.' },
-    { id: 'demonstrator', name: 'Demonstrator of anatomy', era: 0, req: 'fabrica', out: { knowledge: 0.16, notes: 0.15 }, 'in': { coin: 0.04, specimens: 0.008 }, text: 'Cuts and shows while the lecturer reads from Galen. Since Vesalius, the professor does it himself.' },
+    { id: 'demonstrator', name: 'Demonstrator of anatomy', era: 0, req: 'circulation', out: { knowledge: 0.16, notes: 0.15 }, 'in': { coin: 0.04, specimens: 0.008 }, text: 'Cuts and shows while the lecturer reads from Galen. Since Vesalius, the professor does it himself.' },
     { id: 'barber', name: 'Barber-surgeon', era: 0, req: 'pare', out: { coin: 0.1, notes: 0.4 }, 'in': { coin: 0.02, patients: 0.01 }, text: 'Bleeds, sets bones, dresses wounds and lances abscesses for a fee, and notes what he sees.' },
     { id: 'glassmaker', name: 'Glassmaker', era: 0, req: 'glassmaking', out: { glass: 0.1 }, 'in': { coin: 0.03, fuel: 0.4 }, text: 'Feeds the furnace and pulls clear glass from crushed pebbles and plant ash.' },
     { id: 'grinder', name: 'Lens grinder', era: 0, req: 'lensgrinding', craft: 'lens', rate: 0.01, 'in': { coin: 0.04 }, text: 'Grinds discs of glass against a brass lap. The first ones are mostly scrap.' },
@@ -161,7 +161,7 @@
      boost = {job: fraction} added to that job's output per building. */
   D.BUILDINGS = [
     // era 0
-    { id: 'lodgings', name: 'Lodgings', era: 0, req: null, cost: { coin: 10, notes: 6 }, ratio: 1.3, house: 1, text: 'A room above a shop for one more pair of hands.' },
+    { id: 'lodgings', name: 'Lodgings', era: 0, req: null, cost: { coin: 10, notes: 6 }, ratio: 1.3, house: 2, text: 'Rooms above a shop for two more pairs of hands.' },
     { id: 'patron', name: 'Patron', era: 0, req: null, cost: { notes: 20 }, ratio: 1.22, out: { coin: 0.1 }, text: 'A dedication on the title page; a purse in return.' },
     { id: 'strongbox', name: 'Strongbox', era: 0, req: null, cost: { coin: 40 }, ratio: 1.18, cap: { coin: 160 }, text: 'Iron-bound, two locks, kept under the bed.' },
     { id: 'study', name: 'Study', era: 0, req: null, cost: { coin: 25 }, ratio: 1.22, cap: { notes: 50, knowledge: 30, coin: 60 }, text: 'Shelves, a lockable chest and a table by the window.' },
