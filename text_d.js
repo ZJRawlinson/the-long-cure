@@ -33,7 +33,7 @@
   t("single_cell", "E. Macosko, S. McCarroll; A. Klein, M. Kirschner; Cell, May 2015",
     "Two methods sealed single cells in nanolitre droplets with barcodes, so thousands could be sequenced at once; Drop-seq read 44,808 mouse retinal cells. In 2016 sequencing 4,645 single cells from 19 melanoma patients told cancer, immune and stromal cells apart.");
   t("liquid_biopsy", "Y. M. D. Lo, 1997; C. Bettegowda, L. Diaz et al., Johns Hopkins, 2014",
-    "Tumours shed DNA into the blood, as fetuses do into the mother’s. In 640 patients it was found in over 75% with advanced pancreatic, ovarian, colorectal, bladder or breast cancer, but in under half with brain, kidney, prostate or thyroid cancer.");
+    "Tumours shed DNA into the blood, as foetuses do into the mother’s. In 640 patients it was found in over 75% with advanced pancreatic, ovarian, colorectal, bladder or breast cancer, but in under half with brain, kidney, prostate or thyroid cancer.");
   t("tki3", "AstraZeneca; J.-C. Soria et al., FLAURA trial, 2018",
     "Osimertinib binds EGFR irreversibly and also blocks the T790M resistance mutation. In 556 untreated patients with EGFR-mutant lung cancer it raised median progression-free survival from 10.2 months on gefitinib or erlotinib to 18.9 months.");
   t("cdk46", "R. Finn, D. Slamon et al., PALOMA-1; FDA, 3 February 2015",
