@@ -64,10 +64,8 @@
   function rep(ch, n) { var s = ''; while (n-- > 0) s += ch; return s; }
   function bar(frac, n) {
     frac = Math.max(0, Math.min(1, frac || 0));
-    var k = Math.round(frac * n);
-    if (frac > 0 && k === 0) k = 1;
-    if (frac < 1 && k === n) k = n - 1;
-    return rep('\u2588', k) + rep('\u2591', n - k);
+    // drawn, not typed: block characters come from fallback fonts on iOS and leave seams
+    return '<span class="bar-in" style="width:' + (0.6 * n).toFixed(1) + 'em"><span class="bar-fill" style="width:' + (frac * 100).toFixed(1) + '%"></span></span>';
   }
   function pct(frac) { var p = frac * 100; return (p > 0 && p < 10 ? p.toFixed(1) : String(Math.round(p))) + '%'; }
   function fields(root) {
@@ -978,7 +976,7 @@
         var left = Math.max(0, info.n - info.got), tf = F.trials[id] || { rate: 0, max: info.enrolRate, lim: '', noPatients: false, inflow: 0 };
         var ppR = paintParts(x.pp, supplyItems(info, left));
         setHtml(f.ppnote, supplyNote(info, left, ppR, 'enrolment is complete')); setHidden(f.ppnote, !ppR.short.length);
-        setText(f.bar, bar(info.got / info.n, 20));
+        setHtml(f.bar, bar(info.got / info.n, 20));
         setHtml(f.enr, '<span class="cp">enrolled ' + E.fmtInt(Math.floor(info.got + 1e-9)) + ' / ' + E.fmtInt(info.n) + '</span>');
         setText(f.rate, 'Enrolling ' + fmtSmall(tf.rate) + ' patients/s (' + sizeLabel(info, st) + (info.isPhase1 ? '' : ' size') + ')' +
           (tf.rate > 1e-12 ? ' \u00b7 about ' + E.fmtTime(Math.max(1, Math.ceil(left / tf.rate))) + ' left' : ''));
