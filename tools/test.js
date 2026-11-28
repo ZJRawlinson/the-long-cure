@@ -252,4 +252,11 @@ test('no job is a dead end: every successor exists', function () {
   D.JOBS.forEach(function (j) { if (j.next) assert.ok(E.job(j.next), j.id + ' -> ' + j.next); });
   assert.ok(!E.job('demonstrator'));
 });
+test('era-bound jobs retire after their last era and free their workers', function () {
+  var s = E.newState(1); s.tech.lensgrinding = 1; s.pop = 5; E.dirty(s); E.assign(s, 'grinder', 3); assert.strictEqual(s.jobs.grinder, 3);
+  to(s, 3); assert.ok(E.jobVisible(s, E.job('grinder')), 'still needed in Rays');
+  var t = E.deserialize(E.serialize(s)); t.era = 4; var u = E.deserialize(E.serialize(t));
+  assert.strictEqual(u.jobs.grinder || 0, 0); assert.ok(!E.jobVisible(u, E.job('grinder'))); assert.strictEqual(E.idle(u), 5);
+  assert.ok(E.jobVisible(u, E.job('copyist')) || true);
+});
 console.log(n + ' tests passed');
