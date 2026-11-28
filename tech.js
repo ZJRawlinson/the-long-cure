@@ -276,6 +276,16 @@
   T('sc_proteomics', 7, 2038, 'Single-cell proteomics', 15, { data: 4e7, compute: 2e6 }, ['spatial', 'immunopeptidomics'], [['r', 'data', 2], ['r', 'knowledge', 1.3]], { spec: true });
   T('cure', 7, 2040, 'The last ward', 60, { doses: 9000, designs: 2200 }, ['interception', 'in_vivo', 'bbb', 'pan_ras'], [], { spec: true, big: true, win: true, needAll: 0.95 });
 
+  /* Discoveries that build on a treatment already in practice: they wait until it is approved. */
+  var NEED_THER = {
+    hunter: ['knife'], antisepsis: ['ether'], billroth: ['surgery'], halsted: ['surgery'],
+    fractionation: ['xray'], huggins: ['oophorectomy'], modern_surgery: ['gastrectomy', 'mastectomy'], congo_ore: ['radium'],
+    farber: ['mustine'], megavoltage: ['fraction'], combo: ['antifolate', 'antimet'], adjuvant: ['combochemo', 'mastectomy'], tamoxifen: ['oophorectomy'],
+    protocols: ['combochemo'], radioimmuno: ['cd20'], stupp: ['thoracic', 'megavolt'], hpv_vaccine: ['smear'],
+    car_t: ['transplant'], pd1: ['ctla4'], tki3: ['egfrtki'], adc: ['herceptin']
+  };
+  L.forEach(function (t) { if (NEED_THER[t.id]) t.needTher = NEED_THER[t.id]; });
+
   D.TECHS = L;
   if (typeof module === 'object' && module.exports) module.exports = L;
 })(typeof globalThis !== 'undefined' ? globalThis : (typeof self !== 'undefined' ? self : this));

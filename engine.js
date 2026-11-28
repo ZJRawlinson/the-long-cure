@@ -391,6 +391,10 @@
   E.availableTechs = function (s) { return D.TECHS.filter(function (t) { return E.techState(s, t) === 'open'; }); };
   E.rumours = function (s) { return D.TECHS.filter(function (t) { return E.techState(s, t) === 'rumour'; }); };
   E.techBlocked = function (s, t) {
+    if (t.needTher) {
+      var miss = t.needTher.filter(function (id) { return !(s.ther[id] && s.ther[id].st === 2); });
+      if (miss.length) return 'Needs ' + miss.map(function (id) { return idx.ther[id] ? idx.ther[id].name : id; }).join(' and ') + ' in practice';
+    }
     if (t.needApproved && E.approvedCount(s) < t.needApproved) return 'Needs ' + t.needApproved + ' therapies in practice (you have ' + E.approvedCount(s) + ')';
     if (t.needAll) {
       var sv = E.survival(s), low = [];

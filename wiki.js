@@ -199,6 +199,7 @@
         var cond = [];
         if (t.rv) cond.push('revealed by ' + rvText(t.rv) + (t.hint ? '<span class="who">Hint: “' + esc(t.hint) + '”</span>' : ''));
         if (t.needApproved) cond.push(t.needApproved + ' therapies in practice');
+        if (t.needTher) cond.push(t.needTher.map(function (id) { var h = D.THERAPIES.filter(function (x) { return x.id === id; })[0]; return h ? esc(h.name) : id; }).join(' and ') + ' in practice');
         if (t.needAll) cond.push('every tumour group past ' + pct(t.needAll));
         return row('Discoveries-' + t.id, [num(t.year), '<b>' + esc(t.name) + '</b>' + tags + (tx.who ? '<span class="who">' + esc(tx.who) + '</span>' : '') + (tx.text ? '<span class="small">' + esc(tx.text) + '</span>' : ''),
           t.auto ? '<span class="small">free</span>' : costHtml(E.techCost(t)), (req || '—') + (cond.length ? cond.map(function (c) { return '<span class="who">' + c + '</span>'; }).join('') : ''), esc(E.effectText(t)) || '—', esc((D.REFS || {})[t.id] || '—')]);
