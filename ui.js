@@ -1691,8 +1691,8 @@
     else if (act === 'stop') E.stopTrial(state, id);
     else if (act === 'queue') {
       var qk = b.getAttribute('data-k'), qi = E.queued(state, qk, id);
-      if (qi >= 0) { E.dequeue(state, qi); toast({ k: 'news', t: 'Removed from the queue: ' + qName({ k: qk, id: id }) + '.' }); }
-      else if (E.enqueue(state, qk, id)) toast({ k: 'news', t: 'Queued: ' + qName(state.queue[state.queue.length - 1]) + '. It will be bought as soon as you can afford it. Tap it again to remove it.' });
+      if (qi >= 0) E.dequeue(state, qi);
+      else E.enqueue(state, qk, id);
     }
     else if (act === 'unqueue') E.dequeue(state, +b.getAttribute('data-i'));
     else if (act === 'nhs') showNhs(id);
