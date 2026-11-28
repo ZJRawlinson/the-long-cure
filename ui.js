@@ -1424,7 +1424,7 @@
     el.toast.textContent = (e.k === 'news' && e.y ? e.y + '. ' : '') + t;
     el.toast.hidden = false;
     if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { el.toast.hidden = true; toastTimer = null; }, 6000);
+    toastTimer = setTimeout(function () { el.toast.hidden = true; toastTimer = null; }, Math.min(15000, 4000 + 50 * el.toast.textContent.length));   // time to read it
   }
 
   // ── modals (queued; one at a time)
