@@ -197,7 +197,7 @@
   T('microarray_tech', 5, 1995, 'Expression microarrays', 13, { enzymes: 4000, compute: 5e4 }, ['pcr'], [['j', 'genomicist', 1.5], ['r', 'data', 1.3]]);
   T('survivin', 5, 1997, 'Survivin', 13.5, { antibodies: 8, enzymes: 3000 }, ['pcr'], [['r', 'data', 1.15]]);
   T('rituximab', 5, 1997, 'Anti-CD20 antibody', 14, { biologics: 3 }, ['humanised'], []);
-  T('trastuzumab', 5, 1998, 'Anti-HER2 antibody', 15, { biologics: 3 }, ['her2', 'humanised'], []);
+  T('trastuzumab', 5, 1998, 'Anti-HER2 antibody: trastuzumab', 15, { biologics: 3 }, ['her2', 'humanised'], []);
   T('protocols', 5, 1990, 'Risk-adapted protocols', 16, { patients: 5e4, data: 5e5 }, ['combo'], [['nmult', 0.9]]);
   T('taxanes', 5, 1992, 'Taxanes and aromatase inhibitors', 17, { compounds: 1e4 }, ['natural_products'], []);
   T('hallmarks', 5, 2000, 'The hallmarks of cancer', 18, { data: 8e5 }, ['rb'], [['r', 'knowledge', 1.3]],
