@@ -390,7 +390,7 @@
       var amt = state.res[r.id] || 0, cap = caps[r.id], rt = rates[r.id] || 0, zero = Math.abs(rt) < 1e-9;
       var full = cap !== Infinity && cap > 0 && amt >= cap - 1e-9;
       setText(row.amt, fmtRes(r.id, amt));
-      if (r.crafted || E.craftFor(r.id)) setText(row.cap, 'made ' + E.fmtInt(madeOf(r.id)));
+      if (r.crafted || E.craftFor(r.id)) setText(row.cap, '');   // made things have no storage limit; the count made is on the Work tab
       else setText(row.cap, cap === Infinity ? '' : '/ ' + E.fmt(cap) + (full ? ' full' : ''));
       setClass(row.cap, 'full', full);
       setClass(row.tr, 'is-full', full);
