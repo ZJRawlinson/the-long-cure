@@ -166,6 +166,8 @@ button:active:not(:disabled) .cp { border-color: currentColor; }
 .craft-row .item .row { display: block; }
 .craft-row .item .cost { display: block; padding-left: 0; margin: 2px 0 0; text-align: left; }
 .craft-row .x10:not(:disabled) { color: var(--ink); }
+/* the pair shares a border: when one can be made but not ten, keep the frame whole and dim only the ×10 */
+.craft-row .item:not(:disabled) + .x10:disabled { border-color: var(--ink); }
 
 .group > * + * { margin-top: 8px; }
 .group + .group { margin-top: 14px; }
