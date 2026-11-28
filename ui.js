@@ -1028,6 +1028,7 @@
     if (E.title(state) === 'Professor') return 'yourself, as PI';
     return c ? c.name : 'the PI';
   }
+  var openTheories = false;
   function ledgerHtml() {
     var h = [], causes = [], lines = [], has = {}, sv = E.survival(state), chance = 0, md = NB.medium(state.era);
     D.TECHS.forEach(function (t) {
@@ -1046,15 +1047,15 @@
       if (req) h.push('<div class="nb-req"><p><b>Required field missing:</b> ' + esc(req) + ' <span class="req">*</span><br>This page cannot be signed until all required fields are complete.</p>' +
         '<div class="btns"><button type="button" data-act="eln-fill">Fill in ' + esc(req.toLowerCase()) + '</button></div></div>');
     }
-    // theory, with what it replaced struck through
-    var th = theoryHistory();
-    h.push('<h2>Prevailing theory</h2>');
-    th.forEach(function (x, i) {
-      var cur = i === th.length - 1;
-      if (cur) h.push('<p class="theory">' + esc(x.text) + '</p>');
-      else if (md === 'eln') h.push('<p class="theory old">v' + (i + 1) + ' (archived): ' + esc(x.text) + '</p>');
-      else h.push('<p class="theory old"><s>' + esc(x.text) + '</s>' + (md === 'bound' ? ' <span class="note">superseded ' + x.year + '</span>' : '') + '</p>');
-    });
+    // the prevailing theory; the ones it replaced behind a tap
+    var th = theoryHistory(), now = th[th.length - 1], old = th.slice(0, -1);
+    h.push('<h2>Prevailing theory</h2><p class="theory">' + esc(now.text) + '</p>');
+    if (old.length) {
+      h.push('<button type="button" class="more-tog" data-act="theories" aria-expanded="' + openTheories + '">Earlier theories (' + old.length + ') ' + (openTheories ? '\u25be' : '\u25b8') + '</button>');
+      if (openTheories) h.push('<ul class="theory-old">' + old.slice().reverse().map(function (x, i) {
+        return '<li><span class="yr">' + (x.year < 1000 ? 'c. ' : '') + x.year + '\u2013' + th[old.length - i].year + '</span> ' + esc(x.text) + '</li>';
+      }).join('') + '</ul>');
+    }
     if (state.tech.bills) {
       h.push('<h2>The count</h2>');
       h.push('<p>Of every 100 cancer deaths, ' + Math.round(sv.overall * 100) + ' are now averted.</p>' +
@@ -1788,6 +1789,7 @@
     else if (act === 'unqueue') E.dequeue(state, +b.getAttribute('data-i'));
     else if (act === 'nhs') showNhs(id);
     else if (act === 'endow') E.endow(state, id);
+    else if (act === 'theories') { openTheories = !openTheories; sigs.ledger = null; }
     else if (act === 'jinfo') { openJobs[id] = !openJobs[id]; b.setAttribute('aria-expanded', openJobs[id] ? 'true' : 'false'); }
     else if (act === 'insight') E.buyInsight(state, id);
     else if (act === 'op-yes') E.opAccept(state, +id);
