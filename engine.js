@@ -261,6 +261,8 @@
     for (var r in c.cost) o[r] = c.cost[r] * f;
     return o;
   };
+  E.HAND = 1.5;   // made by hand, an item costs half as much again as what a worker at the bench spends on it
+  E.handCost = function (s, c) { var o = E.craftCost(s, c); for (var r in o) o[r] *= E.HAND; return o; };
   E.craftUnlocked = function (s, c) { return !c.req || !!s.tech[c.req]; };
   E.craftVisible = function (s, c) {
     if (!E.craftUnlocked(s, c)) return false;
@@ -270,7 +272,7 @@
     var c = idx.craft[id]; if (!c || !E.craftVisible(s, c)) return 0;
     var done = 0; times = times || 1;
     while (done < times) {
-      var cost = E.craftCost(s, c); if (!E.canAfford(s, cost)) break;
+      var cost = E.handCost(s, c); if (!E.canAfford(s, cost)) break;
       pay(s, cost); s.res[c.out] += 1; s.made[id] = (s.made[id] || 0) + 1; s.seen[c.out] = 1; done++;
     }
     if (done) serendipity(s);
