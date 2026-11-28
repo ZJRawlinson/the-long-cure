@@ -35,7 +35,7 @@
     { id: 'brass', name: 'Brass', era: 1, cap: 40, hue: 40 },
     { id: 'cases', name: 'Case records', era: 1, cap: 60, hue: 310 },
     { id: 'microscopes', name: 'Microscopes', era: 1, cap: null, hue: 200, crafted: true },
-    { id: 'journals', name: 'Journal volumes', era: 1, cap: null, hue: 285, crafted: true },
+    { id: 'journals', name: 'Journals', era: 1, cap: null, hue: 285, crafted: true },
     // era 2
     { id: 'coal', name: 'Coal', era: 2, cap: 150, hue: 28 },
     { id: 'tar', name: 'Coal tar', era: 2, cap: 60, hue: 15 },
@@ -259,7 +259,7 @@
     { id: 'lens', name: 'Grind a lens', out: 'lenses', req: 'lensgrinding', cost: { glass: 10, coin: 4 }, learn: { k: 6, b: 0.55, floor: 0.2 }, text: 'Hours with abrasive and a brass lap.' },
     { id: 'treatise', name: 'Write a treatise', out: 'treatises', req: 'printing', cost: { paper: 25, knowledge: 20 }, learn: { k: 20, b: 0.25, floor: 0.5 }, text: 'A bound argument, illustrated, in Latin.' },
     { id: 'microscope', name: 'Build a microscope', out: 'microscopes', req: 'leeuwenhoek', cost: { lenses: 4, brass: 20, coin: 120 }, learn: { k: 4, b: 0.5, floor: 0.25 }, text: 'Lenses mounted in brass, focused by a screw.' },
-    { id: 'journal', name: 'Publish a volume', out: 'journals', req: 'transactions', cost: { treatises: 2, cases: 25, paper: 60 }, learn: { k: 10, b: 0.3, floor: 0.4 }, text: 'A year of reports, printed, indexed and sold through the booksellers.' },
+    { id: 'journal', name: 'Publish a journal', out: 'journals', req: 'transactions', cost: { treatises: 2, cases: 25, paper: 60 }, learn: { k: 10, b: 0.3, floor: 0.4 }, text: 'A year of reports, printed, indexed and sold through the booksellers.' },
     { id: 'section', name: 'Prepare a stained section', out: 'sections', req: 'staining', cost: { specimens: 2, dyes: 3, glass: 3, coin: 300 }, learn: { k: 15, b: 0.5, floor: 0.15 }, text: 'Fix, embed, cut, mount, stain.' },
     { id: 'tube', name: 'Build an X-ray tube', out: 'tubes', req: 'electricity', cost: { glass: 40, brass: 30, power: 30, coin: 2000 }, learn: { k: 5, b: 0.45, floor: 0.2 }, text: 'An evacuated glass bulb with a cathode, a target and a high-voltage coil.' },
     { id: 'radium', name: 'Extract radium', out: 'radium', req: 'radioactivity', cost: { ore: 400, reagents: 40, coin: 2e4 }, learn: { k: 3, b: 0.6, floor: 0.04 }, text: 'Tonnes of residue for a pinch of glowing salt.' },
