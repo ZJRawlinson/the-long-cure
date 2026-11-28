@@ -54,6 +54,7 @@
   H('atrato', 5, 1988, 'All-trans retinoic acid and arsenic trioxide', 'atra', 0.7, { blood: 0.03 });
   H('polypectomy', 5, 1993, 'Colonoscopic polypectomy screening', 'colonoscopy', 1, { bowel: 0.30 });
   H('cd20', 5, 1997, 'Rituximab', 'rituximab', 1, { blood: 0.12 });
+  H('rit', 5, 2002, 'Radioimmunotherapy for lymphoma', 'radioimmuno', 0.6, { blood: 0.03 });
   H('herceptin', 5, 1998, 'Trastuzumab', 'trastuzumab', 1, { breast: 0.10, uppergi: 0.01 });
   H('riskadapted', 5, 1990, 'Risk-adapted paediatric protocols', 'protocols', 1, { child: 0.45, blood: 0.05 });
   H('taxane', 5, 1994, 'Taxanes and aromatase inhibitors', 'taxanes', 1.2, { breast: 0.10, gyn: 0.05, prostate: 0.03, lung: 0.02 });
@@ -88,6 +89,7 @@
   H('ropvax', 7, 2031, 'Survivin ROP vaccines', 'rop', 0.8, { lung: 0.08, gyn: 0.08, prostate: 0.06, other: 0.04 }, { spec: true });
   H('flashrt', 7, 2032, 'FLASH radiotherapy', 'flash', 1, { brain: 0.15, child: 0.15, lung: 0.10, other: 0.08 }, { spec: true });
   H('localgel', 7, 2033, 'pH-triggered local chemotherapy', 'hydrogel', 0.8, { uppergi: 0.10, hpb: 0.10, bowel: 0.06, gyn: 0.06 }, { spec: true });
+  H('alphaconj', 7, 2033, 'Actinium-225 antibody conjugates', 'alpha_conj', 1, { blood: 0.15, prostate: 0.10, other: 0.06 }, { spec: true });
   H('invivocar', 7, 2034, 'In vivo CAR-T', 'in_vivo', 1.2, { solid: 0.30, blood: 0.80, child: 0.80 }, { spec: true });
   H('gliomacar', 7, 2035, 'Locoregional CAR-T for glioma', 'bbb', 1.2, { brain: 0.85, child: 0.50 }, { spec: true });
   H('earlydetect', 7, 2036, 'Universal early detection', 'detection', 1.5, { all: 0.50 }, { spec: true });

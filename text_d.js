@@ -146,5 +146,8 @@
   t("metabolomics", "L. Dang et al., Agios, Nature, 2009; ivosidenib, FDA, 20 July 2018",
     "Measuring every small molecule in a sample showed that tumours with a mutant IDH1 gene make 2-hydroxyglutarate, which healthy cells barely make. It jams the enzymes that keep DNA and histones properly marked, so the cells never finish maturing: an oncometabolite.");
   h("idhi", "Ivosidenib, which blocks mutant IDH1, was approved for acute myeloid leukaemia in 2018 and bile-duct cancer in 2021. Vorasidenib, which reaches the brain, followed in August 2024 for grade 2 IDH-mutant gliomas, after a trial of 331 patients.");
+  t("alpha_conj", "Projected; builds on actinium-225 lintuzumab in leukaemia, phase 1, 2018\u20132025",
+    "Actinium-225 gives off alpha particles, which travel only a few cells and break both strands of DNA. Joined to an antibody against CD33, it was tolerable in the first 18 patients with relapsed leukaemia; with salvage chemotherapy, 21 patients lived a median 12 months. Projected here: an alpha emitter delivered to any tumour an antibody can find.");
+  h("alphaconj", "Projected. The emitters are scarce: actinium-225 is made from ageing stocks of thorium and in a few accelerators, and supply, not chemistry, has limited its trials.");
   if (typeof module === 'object' && module.exports) module.exports = X;
 })(typeof globalThis !== 'undefined' ? globalThis : (typeof self !== 'undefined' ? self : this));
