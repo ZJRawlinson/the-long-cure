@@ -216,7 +216,7 @@
   T('tcga', 5, 2006, 'The Cancer Genome Atlas', 34, { seq: 1500 }, ['ngs'], [['r', 'knowledge', 1.3]]);
   T('sipuleucel', 5, 2010, 'A therapeutic cancer vaccine', 36, { celllines: 4e4 }, ['checkpoints_found'], []);
   T('checkpoint', 5, 2011, 'Checkpoint blockade', 70, { biologics: 20, data: 4e6 }, ['checkpoints_found', 'humanised'], [['r', 'knowledge', 1.5], ['capAll', 2]],
-    { big: true, opens: 6, needApproved: 30 });
+    { big: true, opens: 6, needApproved: 36 });
 
   // ───────── Era 6 · Immunity (2010–2025)
   T('htlv', 4, 1980, 'A human retrovirus', 7, { cells: 300, data: 2000 }, ['reverse_transcriptase'], [['r', 'data', 1.2]], { cause: 'Human T-cell leukaemia virus HTLV-1 (Poiesz, Gallo)', theory: 'Some human cancers are caused by viruses. The fault may be an infection, not only a broken cell.',
