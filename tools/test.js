@@ -16,7 +16,7 @@ test('cannot publish before era 2', function () {
 test('publish banks citations and starts a fresh run', function () {
   var s = E.newState(1); to(s, 2); s.lab.cites = 4;
   var c = E.citations(s).total, n2 = E.publish(s, [], null, 2);
-  assert.ok(c >= 24); assert.strictEqual(n2.legacy.cites, c); assert.strictEqual(n2.legacy.pubs, 1);
+  assert.strictEqual(c, 3 * 4 + 4); assert.strictEqual(n2.legacy.cites, c); assert.strictEqual(n2.legacy.pubs, 1);
   assert.strictEqual(n2.era, 0); assert.strictEqual(n2.played, 0); assert.strictEqual(n2.lab.cites, 0);
 });
 test('recruit spends citations; team limited to slots', function () {
@@ -42,22 +42,23 @@ test('Franklin grudge halves the lone rival and waives the credit penalty', func
   s.legacy.team = ['franklin', 'watson']; E.dirty(s);
   assert.strictEqual(E.grudge(s), 'watson'); assert.strictEqual(E.citations(s).credit, 1);
   assert.ok(Math.abs(E.mods(s).j.molbio - 1.3) < 1e-9);
+  s.legacy.rec.crick = 1; s.legacy.team = ['watson', 'crick']; E.dirty(s); assert.ok(Math.abs(E.mods(s).j.molbio - 2) < 1e-9);
   s.legacy.team = ['watson']; E.dirty(s); assert.ok(Math.abs(E.mods(s).j.molbio - 1.6) < 1e-9);
 });
 test('Franklin doubles imaging bonuses', function () {
   var s = E.newState(1); own(s, ['xrays']);
   var base = E.mods(s).r.knowledge;
   s.legacy.rec.franklin = 1; s.legacy.team = ['franklin']; E.dirty(s);
-  assert.ok(Math.abs(E.mods(s).r.knowledge / base - 2 / 1.5) < 1e-9);
+  assert.ok(Math.abs(E.mods(s).r.knowledge / base - 2.5 / 1.5) < 1e-9);
 });
 test('Tu Youyou scales old remedies with era', function () {
   var s = E.newState(1); own(s, ['circulation']); to(s, 5);
   s.legacy.rec.tu = 1; s.legacy.team = ['tu']; E.dirty(s);
-  assert.ok(Math.abs(E.mods(s).r.knowledge - (1 + 0.25 * 2)) < 1e-9);
+  assert.ok(Math.abs(E.mods(s).r.knowledge - (1 + 0.25 * (1 + 0.15 * 5))) < 1e-9);
 });
 test('Mullis amplifies one material and taxes the rest', function () {
   var s = E.newState(1); s.legacy.rec.mullis = 1; s.legacy.team = ['mullis']; s.legacy.mullis = 'glass'; to(s, 4); E.dirty(s);
-  var m = E.mods(s); assert.strictEqual(m.r.glass, 8); assert.ok(Math.abs(m.r.fuel - 0.9) < 1e-9);
+  var m = E.mods(s); assert.strictEqual(m.r.glass, 8); assert.ok(!m.r.fuel); assert.ok(Math.abs(m.r.knowledge - 0.9) < 1e-9);
 });
 test('Curie credits a decaying offline bonus', function () {
   var s = E.newState(1); assert.strictEqual(E.curieBonus(s, 3600), 0);
@@ -129,7 +130,7 @@ test('winning counts toward the third slot', function () {
   var s = E.newState(1); assert.strictEqual(E.slots(s), 2); s.legacy.wins = 1; assert.strictEqual(E.slots(s), 3);
 });
 test('publish can recruit with the citations it earns', function () {
-  var s = E.newState(1); to(s, 4); s.lab.cites = 30;
+  var s = E.newState(1); to(s, 4); s.lab.cites = 10;
   var c = E.citations(s).total;
   assert.ok(c >= E.collab('fleming').cost);
   assert.strictEqual(E.publish(s, ['fleming'], null, 2, []), null, 'not recruited');

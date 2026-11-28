@@ -1110,6 +1110,16 @@
     }
     if (r.saved) setText(r.saved, savedAt ? 'Last saved ' + new Date(savedAt).toLocaleTimeString() : '');
   }
+  function checkPublish() { // the first time a run could be written up, say what publishing is for
+    if (state.seen.pub_hint || !E.canPublish(state)) return;
+    state.seen.pub_hint = 1;
+    if (state.legacy.pubs > 0) return;
+    flags.ledger = true;
+    showModal({ kind: 'notice', kicker: 'The ' + NB.tabName(state.era), title: 'Worth writing up', body:
+      '<p>There is enough here for a paper. Publishing, from the ' + esc(NB.tabName(state.era)) + ', ends this run and earns citations; the further a run gets, the more it earns, and faster.</p>' +
+      '<p>Citations recruit collaborators \u2014 Marie Curie, Rosalind Franklin, Barbara McClintock and others \u2014 who stay with you from run to run. Only two can come along at a time, so choose.</p>' +
+      '<p class="note">There is no hurry. You can keep going and publish later.</p>' });
+  }
   function checkMedium() { // the notebook changes with the era; say so once
     var md = NB.medium(state.era), was = state.seen.nb;
     if (md === 'eln' && state.seen.eln_at == null) state.seen.eln_at = state.played;
@@ -1175,9 +1185,10 @@
   function pubOwned(id) { return !!state.legacy.rec[id] || pubm.rec.indexOf(id) >= 0; }
   function pubHtml() {
     var c = E.citations(state), g = state.legacy, h = [], slots = E.slots(state), avail = pubAvail(), team = pubm.team;
-    var rows = [['Furthest era: ' + D.ERAS[state.era].name, 10 * state.era], ['Therapies in practice', 1.5 * E.approvedCount(state)],
-      ['Deaths averted', 60 * E.survival(state).overall], ['Posters, papers and reviews', c.bonus]];
-    if (state.won) rows.push(['The last ward', 50]);
+    var sv = E.survival(state).overall;
+    var rows = [['Furthest era: ' + D.ERAS[state.era].name, 3 * state.era * state.era], ['Therapies in practice', 1.5 * E.approvedCount(state)],
+      ['Deaths averted (' + pct(sv) + ')', 250 * sv * sv], ['Posters, papers and reviews', c.bonus]];
+    if (state.won) rows.push(['The last ward', 150]);
     h.push('<p>Publishing ends this run. The institution, its staff, its stores and its discoveries stay behind in ' + E.year(state) + '; you begin again in 1543 with a new notebook. What you keep is your name: citations, collaborators and your title.</p>');
     h.push('<table class="gain"><tbody>');
     rows.forEach(function (r) { if (r[1] > 0) h.push('<tr><td>' + esc(r[0]) + '</td><td>+' + E.fmt(r[1]) + '</td></tr>'); });
@@ -1411,6 +1422,7 @@
     else h.push('<p class="note err" id="m-resetmsg">There is no undo. ' + esc(E.fmtTime(state.played)) + ' of play will be gone.</p>' +
       '<div class="btns"><button type="button" data-act="m-reset">Yes, erase everything</button><button type="button" data-act="m-reset-no">Cancel</button></div>');
     h.push('</div><div class="menu-sec"><h3>About</h3>' +
+      '<p>Collaborators are real scientists; their perks are game mechanics loosely inspired by their work, not claims about how they worked. Reviewer 2, the grants and the freezer are affectionate fiction.</p>' +
       '<p>Everything before \u2018The Frontier\u2019 is drawn from the historical record. The Frontier is speculation. How much each therapy helps, and the count of deaths averted, are game numbers chosen so that a full game ends near 98%; they are not clinical estimates. This is a game, not medical advice.</p>' +
       '<p class="note" id="m-version" data-act="m-ver">The Long Cure, version ' + VERSION + '</p>' +
       (m.devMsg ? '<p class="note" id="m-devmsg">' + esc(m.devMsg) + '</p>' : '') + '</div>');
@@ -1516,6 +1528,7 @@
     processLog();
     watchPop();
     checkMedium();
+    checkPublish();
     updateHeader();
     updateNotices();
     updateResources(F);

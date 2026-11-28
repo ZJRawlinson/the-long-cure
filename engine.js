@@ -169,12 +169,13 @@
       if (tu > 1 && t.era <= 1) a *= tu;
       apply(t.fx, a !== 1 ? boost(a) : null);
     }
+    var pair = E.pair(s);
     team.forEach(function (cid) {
       var c = idx.collab[cid]; if (!c || !c.fx) return;
-      apply(c.fx, grudge === cid ? boost(0.5) : null);
+      apply(c.fx, grudge === cid ? boost(0.5) : pair ? function (v) { return v * L.pairBoost; } : null);
     });
     if (has(team, 'mullis') && s.legacy.mullis && idx.res[s.legacy.mullis]) {
-      D.RES.forEach(function (r) { if (r.id !== s.legacy.mullis) mul(m.r, r.id, L.mullisOther); });
+      mul(m.r, 'knowledge', L.mullisTax); mul(m.r, 'coin', L.mullisTax);
       mul(m.r, s.legacy.mullis, E.mullisAmp(s));
     }
     (s.lab.buffs || []).forEach(function (b) { if (b.until > s.played) mul(m.r, b.r, b.m); });
@@ -657,10 +658,11 @@
     return t;
   };
   E.canPublish = function (s) { return s.era >= D.LEGACY.publishEra || s.won; };
-  /* Citations a publication of this run would earn. */
+  /* Citations a publication of this run would earn. Superlinear in progress, so that a long run earns more per hour than
+     repeated short ones (checked with tools/bot.js: about 6 an hour for a run written up in The Cell, 16 for a win). */
   E.citations = function (s) {
     var sv = E.survival(s).overall, n = E.approvedCount(s);
-    var base = 10 * s.era + 1.5 * n + 60 * sv + (s.won ? 50 : 0), bonus = s.lab.cites || 0;
+    var base = 3 * s.era * s.era + 1.5 * n + 250 * sv * sv + (s.won ? 150 : 0), bonus = s.lab.cites || 0;
     var credit = E.hasCollab(s, 'franklin') && !E.grudge(s) ? D.LEGACY.franklinCredit : 1;
     return { base: base, bonus: bonus, credit: credit, total: Math.round((base + bonus) * credit) };
   };
@@ -707,7 +709,7 @@
     if (!E.hasCollab(s, 'fleming') || s.played - s.lab.flemT < D.LEGACY.flemingCool) return;
     if (rnd(s) >= D.LEGACY.flemingP) return;
     s.lab.flemT = s.played;
-    addKnow(s, 60);
+    addKnow(s, D.LEGACY.flemingKnow);
     var line = 'Serendipity. ' + pick(s, D.LAB.serendipity), rum = E.rumours(s);
     if (rum.length && rnd(s) < 0.4) { var t = rum[Math.floor(rnd(s) * rum.length)]; s.rev[t.id] = 1; line += ' It points straight at ' + t.name.toLowerCase() + '.'; }
     E.log(s, 'luck', line);
@@ -794,7 +796,9 @@
       L.jumpT -= dt;
       if (L.jumpT <= 0) {
         var J = D.LEGACY.jumpEvery; L.jumpT = J[0] + rnd(s) * (J[1] - J[0]);
-        var own = D.BUILDINGS.filter(function (b) { return s.bld[b.id] > 0 && b.max == null; });
+        var own = D.BUILDINGS.filter(function (b) { return s.bld[b.id] > 0 && b.max == null; }), top = 0;
+        own.forEach(function (b) { if (b.era > top) top = b.era; });
+        own = own.filter(function (b) { return b.era === top; });   // the newest kind: a copy worth having
         if (own.length) {
           var b = own[Math.floor(rnd(s) * own.length)];
           s.bld[b.id]++; dirty(s);
