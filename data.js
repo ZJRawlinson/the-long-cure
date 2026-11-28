@@ -119,7 +119,7 @@
     { id: 'professor', name: 'Professor', era: 2, req: 'university', out: { knowledge: 6 }, 'in': { coin: 3, notes: 0.5 }, text: 'Lectures, runs a laboratory and trains the next generation.' },
     { id: 'miner', name: 'Collier', era: 2, req: 'coal_gas', out: { coal: 0.6 }, 'in': { coin: 1 }, text: 'Cuts coal underground for the gasworks and the boilers.' },
     { id: 'chemist', name: 'Organic chemist', era: 2, req: 'organic_chem', out: { reagents: 0.05, knowledge: 3 }, 'in': { coin: 4, tar: 0.08, glass: 0.05 }, text: 'Distils and purifies. Breaks a great deal of glassware.' },
-    { id: 'distiller', name: 'Tar distiller', era: 2, req: 'aniline', out: { tar: 0.12 }, 'in': { coin: 2, coal: 0.4 }, text: 'Heats coal in closed retorts for its tar alone, and sells the coke.' },
+    { id: 'distiller', name: 'Tar distiller', era: 2, req: 'aniline', out: { tar: 0.12 }, 'in': { coin: 2, coal: 0.4 }, text: 'Buys the gasworks\u2019 tar by the barrel and distils it into naphtha, benzene, creosote and pitch.' },
     { id: 'histologist', name: 'Histologist', era: 2, req: 'staining', craft: 'section', rate: 0.006, 'in': { coin: 5 }, text: 'Fixes, embeds, cuts and stains tissue thinner than paper.' },
     { id: 'electrician', name: 'Electrician', era: 2, req: 'electricity', craft: 'tube', rate: 0.002, 'in': { coin: 8 }, text: 'Blows and pumps evacuated tubes and wires the coils that drive them.' },
     { id: 'radiochemist', name: 'Radiochemist', era: 3, req: 'radioactivity', craft: 'radium', rate: 0.0008, 'in': { coin: 40 }, text: 'Dissolves, precipitates and recrystallises tonnes of ore residue, by hand, for years.' },
