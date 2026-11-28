@@ -145,7 +145,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 /* resource names and cost parts */
 .rn { font-weight: 600; }
 .cpw { white-space: nowrap; display: inline-block; }
-.cp { white-space: nowrap; }
+.cp { white-space: nowrap; display: inline-block; line-height: 1.25; }   /* its underline stays inside its own box, so it repaints with it */
 .cp.short { color: var(--warn); font-weight: 700; border-bottom: 1px dotted var(--warn); }
 .cp.over { color: var(--warn); font-weight: 700; border-bottom: 3px double var(--warn); }
 button:disabled .cp:not(.short):not(.over) { opacity: 0.85; }
