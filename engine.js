@@ -496,6 +496,7 @@
     pay(s, info.setup);
     st.st = 1; st.got = 0; st.n = info.sizes[k].n; st.p = info.sizes[k].p; st.sz = info.isPhase1 ? st.sz : k;
     if (!info.isPhase1 && k > 0) s.lab.bigTrial = 1;
+    if (!info.isPhase1) st.allLarge = (st.allLarge !== false) && k === 2;   // every sized stage run Large (Sagan)
     s.lab.maxRunning = Math.max(s.lab.maxRunning || 0, E.runningTrials(s));
     return true;
   };
