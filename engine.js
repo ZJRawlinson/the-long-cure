@@ -180,6 +180,10 @@
       mul(m.r, s.legacy.mullis, E.mullisAmp(s));
     }
     (s.lab.buffs || []).forEach(function (b) { if (b.until > s.played) mul(m.r, b.r, b.m); });
+    var en = (s.legacy && s.legacy.endow) || {};
+    if (en.chair) mul(m.r, 'knowledge', Math.pow(1.05, en.chair));
+    if (en.fellowship) m.nmult *= Math.pow(0.96, en.fellowship);
+    if (en.almshouse) m.pop *= Math.pow(1.1, en.almshouse);
     for (var bid in s.bld) {
       var b = idx.bld[bid], n = s.bld[bid]; if (!b || !n || !b.boost) continue;
       for (var jid in b.boost) m.jb[jid] = (m.jb[jid] || 1) + n * b.boost[jid];
@@ -419,6 +423,7 @@
   E.observe = function (s) {
     var m = E.mods(s), caps = E.caps(s);
     s.res.notes = Math.min(caps.notes, s.res.notes + m.click); s.clicks++; s.seen.notes = 1;
+    if (s.clicks === 1543) E.checkHonours(s);
     serendipity(s);
     if (m.clickKn > 0) s.res.knowledge = Math.min(caps.knowledge, s.res.knowledge + m.clickKn * Math.max(1, E.rates(s, 0).knowledge));
     return m.click;
@@ -581,12 +586,13 @@
     E.checkDiscoveries(s);
     labTick(s, dt);
     E.runQueue(s);
+    E.checkHonours(s);
     s.nextEv -= dt;
     if (s.nextEv <= 0) { fireEvent(s); s.nextEv = 240 + rnd(s) * 300; }
     s.played += dt;
   };
   E.offline = function (s, seconds) {
-    var secs = Math.max(0, Math.min(seconds, E.OFFLINE_CAP)), bonus = E.curieBonus(s, secs);
+    var cap = E.offlineCap(s), secs = Math.max(0, Math.min(seconds, cap)), bonus = E.curieBonus(s, secs);
     secs += bonus;
     var before = {}, last = s.log[s.log.length - 1], r;
     for (r in s.res) before[r] = s.res[r];
@@ -595,12 +601,12 @@
     var gained = {};
     for (r in s.res) if (s.res[r] - before[r] > 0) gained[r] = s.res[r] - before[r];
     var at = last ? s.log.indexOf(last) : -1;
-    return { seconds: secs - bonus, bonus: bonus, capped: seconds > E.OFFLINE_CAP, gained: gained, entries: s.log.slice(at + 1) };
+    return { seconds: secs - bonus, bonus: bonus, capped: seconds > cap, cap: cap, gained: gained, entries: s.log.slice(at + 1) };
   };
 
   // ── legacy: publication, citations and collaborators. The legacy object travels from run to run inside the save.
   E.newLegacy = function () {
-    return { pubs: 0, wins: 0, cites: 0, earned: 0, rec: {}, team: [], mullis: null, mendel: [], bestEra: 0, bestSurv: 0, history: [] };
+    return { pubs: 0, wins: 0, cites: 0, earned: 0, rec: {}, team: [], mullis: null, mendel: [], bestEra: 0, bestSurv: 0, history: [], honours: {}, endow: {} };
   };
   function cleanLegacy(g) {
     var f = E.newLegacy();
@@ -613,10 +619,12 @@
     if (typeof g.mullis === 'string' && D.MULLIS_RES.indexOf(g.mullis) >= 0) f.mullis = g.mullis;
     if (Array.isArray(g.mendel)) g.mendel.forEach(function (id) { var t = idx.tech[id]; if (t && t.era === 0 && t.opens == null && f.mendel.indexOf(id) < 0) f.mendel.push(id); });
     if (Array.isArray(g.history)) f.history = g.history.filter(function (h) { return h && typeof h === 'object'; }).slice(-50);
+    if (g.honours && typeof g.honours === 'object') (D.HONOURS || []).forEach(function (h) { if (g.honours[h.id]) f.honours[h.id] = 1; });
+    if (g.endow && typeof g.endow === 'object') (D.ENDOW || []).forEach(function (e) { var v = Math.floor(+g.endow[e.id] || 0); if (v > 0) f.endow[e.id] = Math.min(e.max, v); });
     return f;
   }
   function newLab() {
-    return { cites: 0, pt: 0, ph: 0, ops: [], buffs: [], opN: 0, grantT: 600, freezeT: 2400, jumpT: 900, flemT: -1e9, revT: 0 };
+    return { cites: 0, pt: 0, ph: 0, ops: [], buffs: [], opN: 0, grantT: 600, freezeT: 2400, jumpT: 900, flemT: -1e9, revT: 0, freezes: 0, maxRound: 0 };
   }
   function cleanLab(l) {
     var f = newLab();
@@ -686,9 +694,10 @@
     team = (team || []).filter(function (x, i, a) { return a.indexOf(x) === i; });
     if (!E.teamOk(team, { rec: rec }, E.slots(s))) return null;
     g.pubs++; g.cites += c.total - spend; g.earned += c.total; g.rec = rec;
+    E.checkHonours(s, { pub: true });
     g.bestEra = Math.max(g.bestEra, s.era); g.bestSurv = Math.max(g.bestSurv, E.survival(s).overall);
     D.TECHS.forEach(function (t) { if (s.tech[t.id] && t.era === 0 && t.opens == null && g.mendel.indexOf(t.id) < 0) g.mendel.push(t.id); });
-    g.history.push({ n: g.pubs, era: s.era, year: E.year(s), cites: c.total, surv: E.survival(s).overall, played: s.played, team: E.team(s).slice() });
+    g.history.push({ n: g.pubs, era: s.era, year: E.year(s), cites: c.total, surv: E.survival(s).overall, played: s.played, won: !!s.won, wonAt: s.wonAt || 0, team: E.team(s).slice() });
     if (g.history.length > 50) g.history.splice(0, g.history.length - 50);
     g.team = team;
     if (mullisRes && D.MULLIS_RES.indexOf(mullisRes) >= 0) g.mullis = mullisRes;
@@ -739,6 +748,41 @@
   };
   E.takeQueued = function (s) { var f = s._qbought || []; s._qbought = []; return f; };
 
+  // ── honours, endowments and records
+  E.honourCount = function (s) { var n = 0; for (var id in s.legacy.honours) n++; return n; };
+  E.checkHonours = function (s, ctx) {
+    var g = s.legacy, got = [];
+    (D.HONOURS || []).forEach(function (h) {
+      if (g.honours[h.id]) return;
+      var ok = false; try { ok = !!h.test(s, E, ctx || {}); } catch (e) { ok = false; }
+      if (!ok) return;
+      g.honours[h.id] = 1; g.cites += D.HONOUR_CITES; g.earned += D.HONOUR_CITES; got.push(h);
+      E.log(s, 'honour', 'Honour: ' + h.name + '. ' + h.text + ' +' + D.HONOUR_CITES + ' citations.');
+    });
+    return got;
+  };
+  E.endowLevel = function (s, id) { return (s.legacy.endow && s.legacy.endow[id]) || 0; };
+  E.endowCost = function (s, id) {
+    var e = null; (D.ENDOW || []).forEach(function (x) { if (x.id === id) e = x; });
+    if (!e || E.endowLevel(s, id) >= e.max) return null;
+    return Math.round(e.base * Math.pow(e.grow, E.endowLevel(s, id)));
+  };
+  E.endow = function (s, id) {
+    var c = E.endowCost(s, id); if (c == null || s.legacy.cites < c) return false;
+    s.legacy.cites -= c; s.legacy.endow[id] = E.endowLevel(s, id) + 1; dirty(s);
+    return true;
+  };
+  E.offlineCap = function (s) { return E.OFFLINE_CAP + 4 * 3600 * E.endowLevel(s, 'bequest'); };
+  E.records = function (s) {
+    var h = s.legacy.history, r = { runs: h.length, fastest: null, best: null, furthest: null };
+    h.forEach(function (x) {
+      if (x.won && (r.fastest == null || (x.wonAt || x.played) < r.fastest)) r.fastest = x.wonAt || x.played;
+      if (r.best == null || x.cites > r.best.cites) r.best = x;
+      if (r.furthest == null || x.year > r.furthest) r.furthest = x.year;
+    });
+    return r;
+  };
+
   // ── lab life: grants, Reviewer 2, freezers, jumping genes, serendipity and posters
   function pick(s, list) { return list[Math.floor(rnd(s) * list.length) % list.length]; }
   function addKnow(s, seconds) {
@@ -786,6 +830,7 @@
         addOp(s, { k: 'review', round: o.round + 1, text: pick(s, D.LAB.reviewAgain), cost: reviewCost(s, o.round + 1), exp: s.played + 300 });
       } else {
         var gain = 2 + o.round * 2;
+        s.lab.maxRound = Math.max(s.lab.maxRound || 0, o.round);
         s.lab.cites += gain; addKnow(s, 30 * o.round);
         E.log(s, 'review', pick(s, D.LAB.reviewDone) + ' After ' + o.round + ' ' + (o.round === 1 ? 'round' : 'rounds') + ' of review: +' + gain + ' citations when you publish.');
       }
@@ -829,6 +874,7 @@
         else {
           var lost = [];
           COLD.forEach(function (r) { if (s.res[r] > 0) { s.res[r] *= 0.65; lost.push(idx.res[r].name.toLowerCase()); } });
+          if (lost.length) s.lab.freezes = (s.lab.freezes || 0) + 1;
           if (lost.length) E.log(s, 'freezer', D.LAB.freezer + ' Lost: about a third of the ' + lost.join(', ') + '. A freezer alarm would have caught it.');
         }
       }

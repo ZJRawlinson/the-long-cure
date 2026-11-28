@@ -127,5 +127,43 @@
     posterTher: [1, 3, 6, 10, 15, 22, 30, 40, 50]
   };
 
+  /* Honours: earned once, kept for good, each worth a few citations. Hidden ones show as ??? until earned.
+     test(s, E, ctx): ctx.pub is true while a run is being published (s is the run that is ending). */
+  D.HONOURS = [
+    { id: 'practice', name: 'In practice', text: 'Put a first therapy into practice.', test: function (s, E) { return E.approvedCount(s) >= 1; } },
+    { id: 'count', name: 'The Bills of Mortality', text: 'Begin to count the dead.', test: function (s) { return !!s.tech.bills; } },
+    { id: 'cell', name: 'Omnis cellula e cellula', text: 'Learn that every cell comes from a cell.', test: function (s) { return !!s.tech.virchow; } },
+    { id: 'rays', name: 'Through the flesh', text: 'Discover X-rays.', test: function (s) { return !!s.tech.xrays; } },
+    { id: 'helix', name: 'A structure for DNA', text: 'Discover the double helix.', test: function (s) { return !!s.tech.double_helix; } },
+    { id: 'genome', name: 'Every letter', text: 'Read the human genome.', test: function (s) { return !!s.tech.hgp; } },
+    { id: 'evidence', name: 'Evidence-based', text: 'Adopt ten therapies proven in landmark trials.', test: function (s, E) {
+      var n = 0; for (var id in s.ther) { var h = E.therapy(id); if (s.ther[id].st === 2 && h && h.trial) n++; } return n >= 10; } },
+    { id: 'fifty', name: 'Fifty in practice', text: 'Have fifty therapies in practice at once.', test: function (s, E) { return E.approvedCount(s) >= 50; } },
+    { id: 'ninety', name: 'Nine in ten', text: 'Avert nine in ten cancer deaths.', test: function (s, E) { return E.survival(s).overall >= 0.9; } },
+    { id: 'ward', name: 'The last ward', text: 'Win the game.', test: function (s) { return !!s.won; } },
+    { id: 'print', name: 'In print', text: 'Publish a run.', test: function (s) { return s.legacy.pubs >= 1; } },
+    { id: 'prolific', name: 'Prolific', text: 'Publish five runs.', test: function (s) { return s.legacy.pubs >= 5; } },
+    { id: 'college', name: 'The invisible college', text: 'Recruit every collaborator.', test: function (s) {
+      for (var i = 0; i < D.COLLABS.length; i++) if (!s.legacy.rec[D.COLLABS[i].id]) return false; return true; } },
+    // hidden
+    { id: 'fabrica', hidden: true, name: 'De humani corporis fabrica', text: 'Make exactly 1,543 observations by hand in one run.', test: function (s) { return s.clicks === 1543; } },
+    { id: 'prepared', hidden: true, name: 'The prepared mind', text: 'Make every discovery that can only come by chance, in one run. (\u2018Chance favours only the prepared mind\u2019: Pasteur, 1854.)', test: function (s, E) {
+      return D.TECHS.every(function (t) { return !t.auto || s.tech[t.id]; }); } },
+    { id: 'photo51', hidden: true, name: 'Photograph 51', text: 'Publish with Rosalind Franklin and only one of Watson and Crick.', test: function (s, E, c) { return !!(c && c.pub && E.grudge(s)); } },
+    { id: 'pair', hidden: true, name: 'A structure for deoxyribose nucleic acid', text: 'Publish with Watson and Crick together.', test: function (s, E, c) { return !!(c && c.pub && E.pair(s)); } },
+    { id: 'revisions', hidden: true, name: 'Minor revisions', text: 'Satisfy Reviewer 2 after four rounds.', test: function (s) { return (s.lab.maxRound || 0) >= 4; } },
+    { id: 'freezer', hidden: true, name: 'Lessons in refrigeration', text: 'Lose stock to three freezer failures in one run.', test: function (s) { return (s.lab.freezes || 0) >= 3; } },
+    { id: 'alone', hidden: true, name: 'Single author', text: 'Win with no collaborators.', test: function (s, E) { return !!s.won && E.team(s).length === 0; } }
+  ];
+  D.HONOUR_CITES = 3;
+
+  /* Endowments: permanent upgrades bought with banked citations, kept from run to run. */
+  D.ENDOW = [
+    { id: 'chair', name: 'Endowed chair', text: 'Knowledge +5% per level.', max: 10, base: 30, grow: 1.45 },
+    { id: 'fellowship', name: 'Travelling fellowship', text: 'Trials need 4% fewer patients per level.', max: 5, base: 40, grow: 1.6 },
+    { id: 'almshouse', name: 'Almshouses', text: 'Staff arrive 10% faster per level.', max: 5, base: 25, grow: 1.5 },
+    { id: 'bequest', name: 'Bequest', text: 'Time away: four more hours credited per level.', max: 6, base: 20, grow: 1.5 }
+  ];
+
   if (typeof module === 'object' && module.exports) module.exports = D.COLLABS;
 })(typeof globalThis !== 'undefined' ? globalThis : (typeof self !== 'undefined' ? self : this));
