@@ -800,7 +800,7 @@
         owned.forEach(function (t) {
           var tx = E.techText(t.id);
           h.push('<li><span class="y">' + t.year + '</span><span class="t">' + esc(t.name) + (t.auto ? '<span class="tag chance">by chance</span>' : '') +
-            (tx.who ? '<small>' + esc(tx.who) + '</small>' : '') + '</span></li>');
+            (tx.who ? '<small>' + esc(tx.who) + '</small>' : '') + (D.REFS && D.REFS[t.id] ? '<small>First published in: ' + esc(D.REFS[t.id]) + '.</small>' : '') + '</span></li>');
         });
         h.push('</ol>');
       }
@@ -1448,6 +1448,7 @@
     if (tx.who) h.push('<p class="m-who">' + esc(tx.who) + '</p>');
     if (tx.text) h.push('<p>' + esc(tx.text) + '</p>');
     if (fx) h.push('<p class="m-fx">' + esc(fx) + '</p>');
+    if (D.REFS && D.REFS[t.id]) h.push('<p class="note">First published in: ' + esc(D.REFS[t.id]) + '.</p>');
     if (opened != null) {
       var e = D.ERAS[opened];
       h.push('<div class="m-era"><p class="note">A new era</p><h4>' + esc(e.name) +

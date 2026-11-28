@@ -1,0 +1,68 @@
+/* The Long Cure — where each discovery was first published. Shown when a discovery is announced and in the wiki.
+   Only venues the author is confident of are listed; others are left out rather than guessed. Before 1665 most work was
+   printed as books, so those entries name the book. From 1665 the Royal Society's Philosophical Transactions is the first
+   journal, and later entries name the journal itself. */
+(function (root) {
+  'use strict';
+  var D = root.GameData = root.GameData || {};
+  D.REFS = {
+    fabrica: 'De humani corporis fabrica (book), Basel, 1543',
+    circulation: 'De motu cordis (book), Frankfurt, 1628',
+    lymphatics: 'De lactibus sive lacteis venis (book), Milan, 1627',
+    micrographia: 'Micrographia (book), London, 1665',
+    transactions: 'Philosophical Transactions of the Royal Society, from 1665',
+    leeuwenhoek: 'Philosophical Transactions of the Royal Society, from 1677',
+    bills: 'Natural and Political Observations upon the Bills of Mortality (book), London, 1662',
+    lind: 'A Treatise of the Scurvy (book), Edinburgh, 1753',
+    morgagni: 'De sedibus et causis morborum (book), Venice, 1761',
+    vaccination: 'An Inquiry into the Causes and Effects of the Variolae Vaccinae (book), London, 1798',
+    cell_theory: 'Müllers Archiv für Anatomie und Physiologie, 1838',
+    mendel: 'Verhandlungen des naturforschenden Vereines in Brünn, 1866',
+    germ_theory: 'Berliner klinische Wochenschrift, 1882',
+    antisepsis: 'The Lancet, 1867',
+    xrays: 'Sitzungsberichte der Würzburger Physik.-medic. Gesellschaft, 1895',
+    radioactivity: 'Comptes rendus de l’Académie des sciences, 1896 and 1898',
+    beatson: 'The Lancet, 1896',
+    rous: 'Journal of Experimental Medicine, 1911',
+    tissue_culture: 'Journal of Experimental Zoology, 1907',
+    transfusion: 'Wiener klinische Wochenschrift, 1901',
+    muller_x: 'Science, 1927',
+    penicillin: 'British Journal of Experimental Pathology, 1929',
+    warburg: 'Biochemische Zeitschrift, 1924',
+    avery: 'Journal of Experimental Medicine, 1944',
+    double_helix: 'Nature, 1953',
+    mrna: 'Nature, 1961',
+    philadelphia: 'Science, 1960',
+    cisplatin: 'Nature, 1965',
+    reverse_transcriptase: 'Nature, 1970',
+    two_hit: 'Proceedings of the National Academy of Sciences, 1971',
+    recombinant: 'Proceedings of the National Academy of Sciences, 1973',
+    hybridoma: 'Nature, 1975',
+    sanger: 'Proceedings of the National Academy of Sciences, 1977; Nature, 1977',
+    p53: 'Nature, 1979',
+    hpylori: 'The Lancet, 1984',
+    humanised: 'Nature, 1986',
+    rb: 'Nature, 1986',
+    her2: 'Science, 1987',
+    atra: 'Blood, 1988',
+    single_cell: 'Nature Methods, 2009',
+    microarray_tech: 'Science, 1995',
+    modified_mrna: 'Immunity, 2005',
+    hgp: 'Nature and Science, 2001',
+    imatinib: 'New England Journal of Medicine, 2001',
+    egfr: 'New England Journal of Medicine, 2004',
+    synthetic_lethality: 'Nature, 2005',
+    stupp: 'New England Journal of Medicine, 2005',
+    tcga: 'Nature, 2008',
+    checkpoint: 'New England Journal of Medicine, 2010',
+    pd1: 'New England Journal of Medicine, 2012',
+    ldct: 'New England Journal of Medicine, 2011',
+    deep_learning: 'Advances in Neural Information Processing Systems, 2012',
+    signatures: 'Nature, 2013',
+    liquid_biopsy: 'Science Translational Medicine, 2014',
+    spatial: 'Nature Methods, 2014; Cell, 2018; Nature Biotechnology, 2022',
+    tki3: 'New England Journal of Medicine, 2018',
+    car_nk: 'New England Journal of Medicine, 2020'
+  };
+  if (typeof module === 'object' && module.exports) module.exports = D.REFS;
+})(typeof globalThis !== 'undefined' ? globalThis : (typeof self !== 'undefined' ? self : this));

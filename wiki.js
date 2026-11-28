@@ -184,7 +184,7 @@
     var g = byEra(D.TECHS, function (t) { return t.era; }), h = [toc(Object.keys(g).map(function (e) { return ['Discoveries/era' + e, era(+e).name]; }))];
     Object.keys(g).forEach(function (e) {
       h.push('<h2 id="Discoveries-era' + e + '">' + esc(era(+e).name) + '</h2>');
-      h.push(table(['Year', 'Discovery', 'Costs', 'Requires', 'Effects'], g[e].slice().sort(function (a, b) { return a.year - b.year; }).map(function (t) {
+      h.push(table(['Year', 'Discovery', 'Costs', 'Requires', 'Effects', 'First published in'], g[e].slice().sort(function (a, b) { return a.year - b.year; }).map(function (t) {
         var tx = E.techText(t.id), tags = '';
         if (t.big) tags += '<span class="tag">major</span>';
         if (t.auto) tags += '<span class="tag">by chance</span>';
@@ -196,7 +196,7 @@
         if (t.needApproved) cond.push(t.needApproved + ' therapies in practice');
         if (t.needAll) cond.push('every tumour group past ' + pct(t.needAll));
         return row('Discoveries-' + t.id, [num(t.year), '<b>' + esc(t.name) + '</b>' + tags + (tx.who ? '<span class="who">' + esc(tx.who) + '</span>' : '') + (tx.text ? '<span class="small">' + esc(tx.text) + '</span>' : ''),
-          t.auto ? '<span class="small">free</span>' : costHtml(E.techCost(t)), (req || '—') + (cond.length ? cond.map(function (c) { return '<span class="who">' + c + '</span>'; }).join('') : ''), esc(E.effectText(t)) || '—']);
+          t.auto ? '<span class="small">free</span>' : costHtml(E.techCost(t)), (req || '—') + (cond.length ? cond.map(function (c) { return '<span class="who">' + c + '</span>'; }).join('') : ''), esc(E.effectText(t)) || '—', esc((D.REFS || {})[t.id] || '—')]);
       })));
     });
     return { title: 'Discoveries', sub: 'Costs shown are without collaborators. Watson and Crick together make the double helix cost no knowledge.', html: h.join('') };
