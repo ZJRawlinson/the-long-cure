@@ -120,7 +120,7 @@
      A job either converts `in` to `out`, or performs a craft (`craft`, crafts per second per worker). */
   D.JOBS = [
     { id: 'copyist', kind: 'research', name: 'Apprentice', era: 0, req: null, next: 'assistant', out: { notes: 0.6 }, 'in': {}, text: 'Fetches and carries, writes up your case notes and keeps the candle trimmed. Every trade starts this way.' },
-    { id: 'physician', kind: 'clinic', cure: true, name: 'Barber-surgeon', era: 0, req: null, next: 'doctor', out: { notes: 0.5, coin: 0.05 }, 'in': { patients: 0.004 }, text: 'Shaves, bleeds, sets bones and dresses wounds for a small fee, and tells you what he sees.' },
+    { id: 'physician', kind: 'clinic', cure: true, name: 'Barber-surgeon', era: 0, req: null, next: 'doctor', out: { coin: 0.1 }, 'in': { patients: 0.004 }, text: 'Shaves, bleeds, sets bones and dresses wounds, for a fee.' },
     { id: 'burner', kind: 'industry', name: 'Charcoal burner', era: 0, req: null, out: { fuel: 0.5 }, 'in': {}, text: 'Stacks wood under turf and lets it smoulder for days.' },
     { id: 'scholar', kind: 'research', name: 'Scholar', era: 0, req: 'fabrica', next: 'philosopher', out: { knowledge: 0.12 }, 'in': { notes: 0.25, specimens: 0.006 }, text: 'Reads Galen against the opened body and writes down where they disagree.' },
     { id: 'prosector', kind: 'research', name: 'Prosector', era: 0, req: 'fabrica', out: { specimens: 0.015 }, 'in': {}, text: 'Prepares the bodies of the executed for the anatomy lesson.' },
@@ -130,7 +130,7 @@
     { id: 'philosopher', kind: 'research', name: 'Natural philosopher', era: 1, req: 'royal_society', next: 'professor', out: { knowledge: 0.9 }, 'in': { notes: 1 }, text: 'Experiments, corresponds and publishes.' },
     { id: 'founder', kind: 'industry', until: 4, name: 'Brass founder', era: 1, req: 'micrographia', out: { brass: 0.08 }, 'in': { fuel: 0.8 }, text: 'Melts copper with zinc ore into a metal that can be turned and threaded.' },
     { id: 'instrument', kind: 'industry', until: 3, name: 'Instrument maker', era: 1, req: 'leeuwenhoek', craft: 'microscope', rate: 0.016, 'in': {}, text: 'Fits lenses into brass tubes that hold their focus.' },
-    { id: 'doctor', kind: 'clinic', cure: true, name: 'Physician', era: 1, req: 'lind', next: 'oncologist', out: { notes: 3, cases: 0.05 }, 'in': { patients: 0.03 }, text: 'University-trained and Latin-speaking. Walks the wards, examines each patient and writes up the history.' },
+    { id: 'doctor', kind: 'clinic', cure: true, name: 'Physician', era: 1, req: 'lind', next: 'oncologist', out: { cases: 0.08, coin: 0.5 }, 'in': { patients: 0.03 }, text: 'University-trained and Latin-speaking. Walks the wards, examines each patient, writes up the history and takes a fee from those who can pay.' },
     { id: 'surgeon', kind: 'clinic', cure: true, name: 'Hospital surgeon', era: 1, req: 'hospital', out: { cases: 0.05, knowledge: 0.2 }, 'in': { patients: 0.01 }, text: 'Treats what can be treated and writes up every case.' },
     { id: 'editor', kind: 'research', until: 3, name: 'Editor', era: 1, req: 'transactions', craft: 'journal', rate: 0.008, 'in': {}, text: 'Turns letters and case reports into a volume others can cite.' },
     { id: 'assistant', kind: 'research', name: 'Lab assistant', era: 2, req: 'university', next: 'gradstudent', out: { notes: 5 }, 'in': {}, text: 'Washes the glassware, sets up the apparatus and keeps the laboratory book. Faraday started this way, under Davy, in 1813.' },
