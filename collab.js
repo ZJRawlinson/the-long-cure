@@ -125,6 +125,7 @@
     venues: ['a public anatomy at Padua', 'a meeting of the Royal Society', 'a meeting of the Académie de Médecine',
       'the annual meeting of the American Association for Cancer Research', 'a meeting of the American Association for Cancer Research',
       'the annual meeting of ASCO', 'the ESMO congress', 'a virtual congress, from your kitchen'],
+    integrityCost: { predatory: 6, perish: 4, fudge: 15 },   // what accepting each costs in research integrity (shown on the notice)
     confOffer: ['The annual meeting is in a city with a good hotel. A session is open for a talk, if you can get there.', 'An invitation to speak at the congress: a hall of two thousand people, and a poster that nobody looks at.', 'A virtual congress has opened its sessions to anyone with a login. Attendance is free; the talk is not.'],
     confTalk: ['A lunchtime talk on the trial data draws a crowd, and two oncologists ask to share patients.', 'Your slide on the failed stage is the most discussed of the session.', 'Over coffee a company offers to fund the next stage, provided it is called a success.'],
     predatoryOffer: ['An email from a journal you have never heard of: \u2018Fast peer review. Publication in 48 hours. Article processing fee.\u2019', 'A journal with a name very like a famous one asks for your next paper, and a fee to publish it.'],

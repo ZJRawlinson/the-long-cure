@@ -1252,7 +1252,8 @@
       var b = OP_BTNS[o.k] || ['Accept', 'Decline'];
       h.push('<div class="notice k-' + esc(o.k) + '" data-op="' + o.id + '"><p><b>' + esc(OP_HEAD[o.k] || 'Request') + (o.round > 1 ? ', round ' + o.round : '') + '.</b> ' + esc(o.text) +
         ' <span class="left" data-f="left"></span></p><div class="btns"><button type="button" data-act="op-yes" data-id="' + o.id + '">' + esc(b[0]) +
-        ' <span class="cost" data-f="cost">' + costSkel(o.cost) + '</span></button><button type="button" data-act="op-no" data-id="' + o.id + '">' + esc(b[1]) + '</button></div></div>');
+        ' <span class="cost" data-f="cost">' + costSkel(o.cost) + '</span>' + (D.LAB.integrityCost[o.k] ? ' <span class="cost">\u2212' + D.LAB.integrityCost[o.k] + ' integrity</span>' : '') + '</button><button type="button" data-act="op-no" data-id="' + o.id + '">' + esc(b[1]) + '</button></div>' +
+        (o.k === 'fudge' ? '<p class="note">If it is found out when you publish, the paper is retracted and loses half its citations.</p>' : '') + '</div>');
     });
     state.lab.buffs.forEach(function (b, i) {
       h.push('<p class="notice buff" data-buff="' + i + '">Grant money: ' + esc(lc(b.r)) + ' income ×' + b.m + ' <span class="left" data-f="left"></span></p>');
