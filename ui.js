@@ -93,7 +93,7 @@
     return E.fmt(x);
   }
   function fmtRes(id, x) { return WHOLE[id] ? E.fmtInt(x) : E.fmt(x); }
-  function logText(t) { return String(t).replace(/\bphase (i{1,3})\b/g, function (m, r) { return 'phase ' + r.toUpperCase(); }); }
+  function logText(t) { return String(t).replace(/^\d{3,4}s?: /, '').replace(/\bphase (i{1,3})\b/g, function (m, r) { return 'phase ' + r.toUpperCase(); }); }
   function flowHtml(o, sign) { // {res: perSecond} -> ['+0.5 coal/s', ...]
     var out = [];
     for (var r in o) if (o[r] > 0) out.push(sign + fmtSmall(o[r]) + ' ' + rn(r) + '/s');
@@ -1418,13 +1418,26 @@
     });
     if (show) toast(show);
   }
-  function toast(e) {
-    var t = logText(e.t), cut = t.indexOf('. ');
-    if (cut > 0 && e.k !== 'news' && !LAB_KINDS[e.k]) t = t.slice(0, cut + 1);
-    el.toast.textContent = (e.k === 'news' && e.y ? e.y + '. ' : '') + t;
-    el.toast.hidden = false;
+  var toastFull = '', toastShort = '';
+  function toastHide(ms) {
     if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { el.toast.hidden = true; toastTimer = null; }, Math.min(15000, 4000 + 50 * el.toast.textContent.length));   // time to read it
+    toastTimer = setTimeout(function () { el.toast.hidden = true; toastTimer = null; }, ms);
+  }
+  function toast(e) { // the first sentence; tap to read the rest
+    var t = (e.k === 'news' && e.y ? e.y + '. ' : '') + logText(e.t), cut = t.indexOf('. ', e.k === 'news' && e.y ? String(e.y).length + 2 : 0);
+    toastFull = t; toastShort = cut > 0 && cut < t.length - 2 ? t.slice(0, cut + 1) : t;
+    var more = toastShort !== toastFull;
+    el.toast.textContent = toastShort + (more ? ' \u25b8' : '');
+    el.toast.setAttribute('data-act', 'toast'); el.toast.setAttribute('aria-expanded', 'false');
+    setClass(el.toast, 'more', more);
+    el.toast.hidden = false;
+    toastHide(Math.min(12000, 4000 + 50 * toastShort.length));
+  }
+  function toastToggle() {
+    var open = el.toast.getAttribute('aria-expanded') !== 'true';
+    if (!open) { el.toast.hidden = true; if (toastTimer) clearTimeout(toastTimer); toastTimer = null; return; }
+    el.toast.textContent = toastFull; el.toast.setAttribute('aria-expanded', 'true');
+    toastHide(Math.min(30000, 6000 + 60 * toastFull.length));
   }
 
   // ── modals (queued; one at a time)
@@ -1754,6 +1767,7 @@
     var b = t.closest('[data-act]');
     if (!b || b.disabled) return;
     var act = b.getAttribute('data-act'), id = b.getAttribute('data-id');
+    if (act === 'toast') { toastToggle(); return; }
     if (act === 'tab') { switchTab(id); return; }
     if (act === 'menu') openMenu();
     else if (act === 'modal-close') closeModal();

@@ -292,7 +292,7 @@ button:active:not(:disabled) .cp { border-color: currentColor; }
   max-width: calc(560px - 2 * var(--pad)); margin: 0 auto; padding: 6px 10px;
   background: var(--ink); color: var(--paper);
   font-size: 13px; line-height: 1.35; overflow-wrap: break-word;   /* grows to fit: never clipped */
-  pointer-events: none; z-index: 3;
+  z-index: 3; cursor: pointer; max-height: 45vh; overflow-y: auto;   /* tap: read the rest, tap again: close */
 }
 
 /* ── modal */
