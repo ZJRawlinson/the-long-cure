@@ -76,6 +76,27 @@
     { id: 'brain', name: 'Brain', w: 2 }, { id: 'child', name: 'Childhood cancers', w: 1 }, { id: 'other', name: 'Other sites', w: 10 }
   ];
 
+  /* Real-world help: NHS symptom pages for each tumour group (shown from the Ledger once groups are distinguished). */
+  var NHS = 'https://www.nhs.uk/conditions/';
+  D.NHS = {
+    breast: [['Breast cancer in women', 'breast-cancer-in-women/'], ['Breast cancer in men', 'breast-cancer-in-men/']],
+    prostate: [['Prostate cancer: symptoms', 'prostate-cancer/symptoms/']],
+    lung: [['Lung cancer: symptoms', 'lung-cancer/symptoms/']],
+    bowel: [['Bowel cancer: symptoms', 'bowel-cancer/symptoms/']],
+    blood: [['Acute lymphoblastic leukaemia', 'acute-lymphoblastic-leukaemia/symptoms/'], ['Acute myeloid leukaemia', 'acute-myeloid-leukaemia/symptoms/'],
+      ['Chronic lymphocytic leukaemia', 'chronic-lymphocytic-leukaemia/symptoms/'], ['Chronic myeloid leukaemia', 'chronic-myeloid-leukaemia/symptoms/'],
+      ['Hodgkin lymphoma', 'hodgkin-lymphoma/symptoms/'], ['Non-Hodgkin lymphoma', 'non-hodgkin-lymphoma/symptoms/'], ['Myeloma', 'myeloma/symptoms/']],
+    gyn: [['Womb (uterus) cancer', 'womb-cancer/'], ['Cervical cancer: symptoms', 'cervical-cancer/symptoms/'], ['Ovarian cancer: symptoms', 'ovarian-cancer/symptoms/']],
+    uppergi: [['Stomach cancer: symptoms', 'stomach-cancer/symptoms/'], ['Oesophageal cancer: symptoms', 'oesophageal-cancer/symptoms/']],
+    skin: [['Melanoma skin cancer: symptoms', 'melanoma-skin-cancer/symptoms/'], ['Non-melanoma skin cancer', 'non-melanoma-skin-cancer/']],
+    hpb: [['Pancreatic cancer: symptoms', 'pancreatic-cancer/symptoms/'], ['Liver cancer', 'liver-cancer/']],
+    brain: [['Brain tumours', 'brain-tumours/']],
+    child: [['Signs and symptoms of cancer', 'cancer/symptoms/'], ['Acute lymphoblastic leukaemia (the commonest childhood cancer)', 'acute-lymphoblastic-leukaemia/symptoms/']],
+    other: [['Signs and symptoms of cancer', 'cancer/symptoms/'], ['Cancer: all types, A to Z', 'cancer/']]
+  };
+  for (var nk in D.NHS) D.NHS[nk] = D.NHS[nk].map(function (x) { return { name: x[0], url: NHS + x[1] }; });
+  D.DONATE = { name: 'Cancer Research UK', url: 'https://www.cancerresearchuk.org/get-involved/donate' };
+
   /* Knowledge cost of a technology = w * ERA_SCALE[era]; other resources in t.x. tools/tune.js rescales per era. */
   D.ERA_SCALE = S.map(function (x) { return 30 * x; });
 

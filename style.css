@@ -61,7 +61,7 @@ ul, ol { list-style: none; }
   flex: none; position: -webkit-sticky; position: sticky; top: env(safe-area-inset-top, 0px); z-index: 3;
   background: var(--paper);
   border-bottom: 1px solid var(--ink);
-  padding: 4px max(var(--pad), env(safe-area-inset-right, 0px)) 8px max(var(--pad), env(safe-area-inset-left, 0px));
+  padding: 8px max(var(--pad), env(safe-area-inset-right, 0px)) 8px max(var(--pad), env(safe-area-inset-left, 0px));
 }
 .h-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 h1 { font-size: 20px; font-weight: 600; letter-spacing: 0.01em; min-width: 0; }
@@ -380,6 +380,16 @@ textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 .notice .left { font-family: var(--mono); font-size: 12px; color: var(--muted); white-space: nowrap; }
 .notice.buff { border-style: dashed; color: var(--muted); }
 .notice button { min-height: 40px; padding: 6px 10px; font-size: 14px; }
+
+/* real-world links: NHS symptom pages, donating */
+button.ty-link { border: 0; padding: 0; min-height: 0; font: inherit; text-align: left; text-decoration: underline dotted; text-underline-offset: 3px; color: inherit; }
+button.ty-link:active:not(:disabled) { background: transparent; color: var(--accent); }
+a.ext { color: var(--accent); text-underline-offset: 3px; overflow-wrap: anywhere; }
+ul.nhs li { padding: 6px 0; border-bottom: 1px solid var(--rule); font-size: 15px; }
+ul.nhs li:last-child { border-bottom: 0; }
+.donate { border: 1px solid var(--accent); padding: 4px 10px 10px; margin-top: 18px; }
+.donate h2 { margin-top: 6px !important; }
+.nb-scrawl .donate h2 { text-decoration: none; }
 
 /* the queue */
 button.q { display: block; width: 100%; min-height: 34px; margin-top: -1px; padding: 4px 10px; font-size: 13px; text-align: right; border-style: dashed; color: var(--muted); }
