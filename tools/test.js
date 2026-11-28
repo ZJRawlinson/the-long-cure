@@ -281,4 +281,12 @@ test('doctors cure a share of the patients they see, rising with treatments in p
   E.tick(s, 10); var some = (s.res.cured || 0) - none;
   assert.strictEqual(none, 0); assert.ok(some > 0, 'cured ' + some);
 });
+test('every treatment a discovery waits for exists and is reachable before it', function () {
+  D.TECHS.forEach(function (t) { (t.needTher || []).forEach(function (id) {
+    var h = D.THERAPIES.filter(function (x) { return x.id === id; })[0];
+    assert.ok(h, t.id + ' needs unknown therapy ' + id);
+    assert.ok(E.tech(h.req).era <= t.era, t.id + ' needs ' + id + ' from a later era');
+    assert.ok(h.req !== t.id, t.id + ' needs its own therapy');
+  }); });
+});
 console.log(n + ' tests passed');
