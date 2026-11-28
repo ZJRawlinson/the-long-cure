@@ -241,4 +241,15 @@ test('every hallmark tag names a real discovery or therapy', function () {
     h.ther.forEach(function (id) { assert.ok(E.therapy(id), 'therapy ' + id); });
   });
 });
+test('jobs evolve: workers move to the successor and the old job is retired', function () {
+  var s = E.newState(1); s.tech.fabrica = 1; s.pop = 6; E.dirty(s); E.assign(s, 'scholar', 4);
+  assert.ok(E.jobVisible(s, E.job('scholar')));
+  s.rev.royal_society = 1; s.tech.printing = 1; s.tech.lensgrinding = 1; s.tech.glassmaking = 1; s.tech.circulation = 1; s.tech.compound_microscope = 1; s.res.knowledge = 1e9; s.res.treatises = 99; s.res.lenses = 99; s.res.coin = 1e9; E.noGate = true;
+  assert.ok(E.buyTech(s, 'royal_society')); E.noGate = false;
+  assert.strictEqual(s.jobs.scholar, 0); assert.strictEqual(s.jobs.philosopher, 4); assert.ok(!E.jobVisible(s, E.job('scholar')));
+});
+test('no job is a dead end: every successor exists', function () {
+  D.JOBS.forEach(function (j) { if (j.next) assert.ok(E.job(j.next), j.id + ' -> ' + j.next); });
+  assert.ok(!E.job('demonstrator'));
+});
 console.log(n + ' tests passed');
