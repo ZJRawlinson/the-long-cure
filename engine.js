@@ -225,13 +225,21 @@
     }
   }
   /* A job with `next` evolves: once the next job is unlocked, its workers move across and the old job is retired. */
-  E.jobRetired = function (s, j) { var n = j.next && idx.job[j.next]; return !!(n && (!n.req || s.tech[n.req])); };
+  E.jobRetired = function (s, j) {   // evolved into its successor, or past its last era (`until`)
+    if (j.until != null && s.era > j.until) return true;
+    var n = j.next && idx.job[j.next]; return !!(n && (!n.req || s.tech[n.req]));
+  };
   E.jobVisible = function (s, j) { return (!j.req || !!s.tech[j.req]) && !E.jobRetired(s, j); };
   E.jobFrom = function (id) { for (var i = 0; i < D.JOBS.length; i++) if (D.JOBS[i].next === id) return D.JOBS[i]; return null; };
   function evolveJobs(s, quiet) {
     D.JOBS.forEach(function (j) {
       if (!E.jobRetired(s, j) || !(s.jobs[j.id] > 0)) return;
       var n = idx.job[j.next], k = s.jobs[j.id];
+      if (!n || (j.until != null && s.era > j.until)) {   // no longer needed: the workers are free for other work
+        s.jobs[j.id] = 0;
+        if (!quiet) E.log(s, 'tech', j.name + ' is no longer needed: ' + k + ' ' + (k === 1 ? 'worker is' : 'workers are') + ' free for other work.');
+        return;
+      }
       s.jobs[j.next] = (s.jobs[j.next] || 0) + k; s.jobs[j.id] = 0;
       if (!quiet) E.log(s, 'tech', 'Your ' + k + ' ' + j.name.toLowerCase() + (k === 1 ? '' : 's') + ' now work as ' + n.name.toLowerCase() + (k === 1 ? '' : 's') + '.');
     });
@@ -388,7 +396,7 @@
     var tx = E.techText(t.id);
     E.log(s, t.big || t.auto ? 'big' : 'tech', (t.auto ? 'Discovery: ' : '') + t.name + (tx.who ? ' — ' + tx.who : '') + (tx.text ? '. ' + tx.text : '.'), t.year);
     evolveJobs(s);
-    if (t.opens != null && t.opens > s.era) { s.era = t.opens; E.log(s, 'era', D.ERAS[s.era].name + ' (' + D.ERAS[s.era].span + '). ' + D.ERAS[s.era].intro, t.year); }
+    if (t.opens != null && t.opens > s.era) { s.era = t.opens; E.log(s, 'era', D.ERAS[s.era].name + ' (' + D.ERAS[s.era].span + '). ' + D.ERAS[s.era].intro, t.year); evolveJobs(s); }
     if (t.win && !s.won) { s.won = true; s.wonAt = s.played; s.legacy.wins++; }
     if (t.auto) (s._found = s._found || []).push(t.id);
   }

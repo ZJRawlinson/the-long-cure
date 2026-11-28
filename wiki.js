@@ -154,7 +154,7 @@
       h.push(table(['Job', 'Unlocked by', 'Each worker makes', 'Each worker uses', 'Wages'], g[e].map(function (j) {
         var ins = {}, wage = 0; for (var r in (j['in'] || {})) { if (r === 'coin') wage = j['in'][r]; else ins[r] = j['in'][r]; }
         var c = j.craft ? E.craftDef(j.craft) : null;
-        var prev = E.jobFrom(j.id), lineage = (prev ? '<span class="who">Evolves from ' + jobLink(prev.id) + '.</span>' : '') + (j.next ? '<span class="who">Evolves into ' + jobLink(j.next) + '.</span>' : '');
+        var prev = E.jobFrom(j.id), lineage = (prev ? '<span class="who">Evolves from ' + jobLink(prev.id) + '.</span>' : '') + (j.next ? '<span class="who">Evolves into ' + jobLink(j.next) + '.</span>' : '') + (j.until != null ? '<span class="who">No longer needed after ' + eraLink(j.until) + '.</span>' : '');
         return row('Staff-' + j.id, ['<b>' + esc(j.name) + '</b><span class="who">' + esc(j.text) + '</span>' + lineage, reqOf(j),
           c ? '<span class="mono">' + j.rate + '</span> ' + resLink(c.out) + '/s, paying its <a href="#Making/' + c.id + '">making cost</a>' : flowHtml(j.out),
           flowHtml(ins) || '—', num(fmt(wage) + '/s')]);
