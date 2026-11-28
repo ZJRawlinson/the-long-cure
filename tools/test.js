@@ -266,4 +266,12 @@ test('no job both costs and makes the same resource', function () {
     outs.forEach(function (r) { assert.ok(ins.indexOf(r) < 0, j.id + ' costs and makes ' + r); });
   });
 });
+test('a discovery appears once a third of each cost has ever been held, even if spent since', function () {
+  var s = E.newState(1); s.tech.fabrica = 1; E.dirty(s);
+  var t = E.tech('casebook'), c = E.techCost(t, s), caps = E.caps(s); s.rev.casebook = 1;
+  for (var r in c) s.res[r] = Math.min(c[r], caps[r]) * 0.34;
+  E.tick(s, 1);                                // records the peak
+  for (var r2 in c) s.res[r2] = 0;             // spent again
+  assert.strictEqual(E.techState(s, t), 'open');
+});
 console.log(n + ' tests passed');
