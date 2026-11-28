@@ -949,17 +949,8 @@
       if (gone.k === 'grant') E.log(s, 'grant', 'The grant deadline passed. There will be another call.');
     }
     var nb = L.buffs.length; L.buffs = L.buffs.filter(function (b) { return b.until > s.played; }); if (L.buffs.length !== nb) dirty(s);
-    // grant calls, from the age of learned societies onwards
-    if (s.era >= 1) {
-      L.grantT -= dt;
-      if (L.grantT <= 0) {
-        L.grantT = 900 + rnd(s) * 600;
-        if (!L.ops.some(function (o) { return o.k === 'grant'; })) {
-          var k = roundCost(Math.max(20, 90 * Math.max(0, E.rates(s, 0).knowledge)));
-          addOp(s, { k: 'grant', text: 'A funding call is open. Write the proposal before the deadline.', cost: { knowledge: k }, exp: s.played + 180 });
-        }
-      }
-    }
+    // grant calls were removed (Nov 2026); clear any left in older saves
+    if (L.ops.some(function (o) { return o.k === 'grant'; })) L.ops = L.ops.filter(function (o) { return o.k !== 'grant'; });
     // the −80 freezer
     if ((s.bld.coldstore || s.bld.biorepository || s.bld.autostore)) {
       L.freezeT -= dt;

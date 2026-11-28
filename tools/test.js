@@ -92,14 +92,10 @@ test('freezer fails without an alarm, not with one', function () {
   t.tech.hela = 1; assert.ok(E.buildingUnlocked(t, E.building('alarm')));
   assert.ok(E.buildingMaxed(t, E.building('alarm')));
 });
-test('grant call: accept pays knowledge, may buff coin', function () {
-  var s = E.newState(1); to(s, 1); s.lab.grantT = 1; s.res.knowledge = 1000; s.res.coin = 1; E.tick(s, 2);
-  var op = E.ops(s).filter(function (o) { return o.k === 'grant'; })[0]; assert.ok(op);
-  assert.ok(E.opAccept(s, op.id)); assert.strictEqual(E.ops(s).length, 0);
-});
-test('grant call expires', function () {
-  var s = E.newState(1); to(s, 1); s.lab.grantT = 1; s.res.coin = 1; E.tick(s, 2); assert.strictEqual(E.ops(s).length, 1);
-  E.tick(s, 200); E.tick(s, 1); assert.strictEqual(E.ops(s).filter(function (o) { return o.k === 'grant'; }).length, 0);
+test('no grant calls are offered, and old ones are cleared', function () {
+  var s = E.newState(1); to(s, 3); s.res.coin = 1; s.lab.ops.push({ id: 5, k: 'grant', cost: {}, exp: 1e9 });
+  for (var i = 0; i < 100; i++) E.tick(s, 60);
+  assert.strictEqual(E.ops(s).filter(function (o) { return o.k === 'grant'; }).length, 0);
 });
 test('Reviewer 2 can come back for more', function () {
   var rounds = 0;
