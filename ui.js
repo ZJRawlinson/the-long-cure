@@ -675,33 +675,33 @@
       '<div class="flav">' + esc(j.text) + '</div>' + jobLineage(j) +
       '<div class="ctl">' + btn(-10) + btn(10) + '</div></div></div>';
   }
-  function staffGroups() {
-    return eraGroups(D.JOBS.filter(function (j) { return E.jobVisible(state, j); }), function (j) { return j.req ? E.tech(j.req).era : j.era; });
+  var JOB_KINDS = [['industry', 'Industry', 'Materials and manufactured goods.'], ['research', 'Research', 'Observation, knowledge and the laboratory.'], ['clinic', 'Clinical', 'Patients seen, treated and recorded.']];
+  function staffGroups() { // by kind (industry, research, clinic), each oldest first
+    var by = {};
+    D.JOBS.forEach(function (j) { if (E.jobVisible(state, j)) (by[j.kind || 'research'] = by[j.kind || 'research'] || []).push(j); });
+    return by;
   }
+  function kindOpen(k) { return state.seen['fold_k_' + k] !== 2; }
   function staffSig() {
-    var g = staffGroups(), s = 'e' + state.era + '|cur:' + g.cur.map(function (j) { return j.id; }).join(',');
-    g.eras.forEach(function (e) { s += '|' + e + (foldOpen('fold_s', e) ? '+' : '-') + ':' + g.by[e].map(function (j) { return j.id; }).join(','); });
+    var g = staffGroups(), s = 'k';
+    JOB_KINDS.forEach(function (k) { s += '|' + k[0] + (kindOpen(k[0]) ? '+' : '-') + ':' + (g[k[0]] || []).map(function (j) { return j.id; }).join(','); });
     return s;
   }
   function buildStaff() {
-    var h = [], g = staffGroups();
+    var h = [], g = staffGroups(), any = false;
     h.push('<p class="staffline">Staff <span class="mono" data-f="pop"></span> / housing <span class="mono" data-f="house"></span> \u00b7 idle <span class="mono" data-f="idle"></span></p>');
     h.push('<p class="note" data-f="arrive"></p>');
     h.push('<p class="note">A job whose inputs run short slows down, and so does everything that depends on what it makes.</p>');
-    if (g.cur.length) {
-      h.push('<div class="group" data-era="' + state.era + '">');
-      if (g.eras.length) { var e0 = D.ERAS[state.era]; h.push('<h3 class="g-head">' + esc(e0.name) + '<span class="g-span">' + esc(e0.span) + '</span></h3>'); }
-      g.cur.forEach(function (j) { h.push(jobHtml(j)); });
-      h.push('</div>');
-    }
-    g.eras.forEach(function (era) {
-      var isOpen = foldOpen('fold_s', era);
-      h.push('<div class="group" data-era="' + era + '">' + foldHtml('fold_s', era, g.by[era].length, isOpen,
-        '<span class="g-work" data-f="gw" data-era="' + era + '"></span>'));
-      if (isOpen) g.by[era].forEach(function (j) { h.push(jobHtml(j)); });
+    JOB_KINDS.forEach(function (k) {
+      var list = g[k[0]] || [], open = kindOpen(k[0]);
+      if (!list.length) return;
+      any = true;
+      h.push('<div class="group" data-kind="' + k[0] + '"><h2 class="sec"><button type="button" class="sec-tog" data-act="fold" data-key="fold_k_' + k[0] + '" aria-expanded="' + open + '" title="' + esc(k[2]) + '">' +
+        esc(k[1]) + ' ' + (open ? '\u25be' : '\u25b8') + '<span class="g-work" data-f="gw" data-kind="' + k[0] + '"></span></button></h2>');
+      if (open) list.forEach(function (j) { h.push(jobHtml(j)); });
       h.push('</div>');
     });
-    if (!g.cur.length && !g.eras.length) h.push('<p class="note">No work to assign yet.</p>');
+    if (!any) h.push('<p class="note">No work to assign yet.</p>');
     return h.join('');
   }
   function collectStaff(root) {
@@ -748,8 +748,8 @@
       setHidden(x.f['new'], state.seen['j.' + id]);
     }
     r.gw.forEach(function (node) {
-      var era = +node.getAttribute('data-era'), w = 0;
-      D.JOBS.forEach(function (j) { if ((j.req ? E.tech(j.req).era : j.era) === era) w += state.jobs[j.id] || 0; });
+      var kind = node.getAttribute('data-kind'), w = 0;
+      D.JOBS.forEach(function (j) { if ((j.kind || 'research') === kind) w += state.jobs[j.id] || 0; });
       setText(node, w ? ' \u00b7 ' + w + ' at work' : '');
     });
   }
