@@ -44,7 +44,11 @@
 
   function bldEffects(b) {
     var p = [], x;
-    if (b.out) p.push('makes ' + flowHtml(b.out));
+    if (b.out) {
+      var made = {}, r0; for (r0 in b.out) if (r0 !== 'patients') made[r0] = b.out[r0];
+      if (b.out.patients) p.push('brings in ' + flowHtml({ patients: b.out.patients }));
+      if (Object.keys(made).length) p.push('makes ' + flowHtml(made));
+    }
     if (b['in']) p.push('uses ' + flowHtml(b['in']));
     if (b.cap) { x = []; for (var r in b.cap) x.push('+' + fmt(b.cap[r]) + ' ' + resLink(r)); p.push('stores ' + x.join(', ')); }
     if (b.house) p.push('houses ' + b.house + (b.house === 1 ? ' worker' : ' workers'));

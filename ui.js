@@ -495,7 +495,8 @@
   }
   function bldProd(b, m, caps) {
     var parts = [], r, x = [], k = (m.b[b.id] || 1);
-    for (r in (b.out || {})) x.push('+' + fmtSmall(b.out[r] * k * (m.r[r] || 1)) + ' ' + rn(r) + '/s');
+    for (r in (b.out || {})) if (r !== 'patients') x.push('+' + fmtSmall(b.out[r] * k * (m.r[r] || 1)) + ' ' + rn(r) + '/s');
+    if (b.out && b.out.patients) parts.push('brings in +' + fmtSmall(b.out.patients * k * (m.r.patients || 1)) + ' ' + rn('patients') + '/s');   // patients are not made
     if (x.length) parts.push('makes ' + x.join(', '));
     x = flowHtml(b['in'] || {}, '');
     if (x.length) parts.push('uses ' + x.join(', '));
