@@ -43,7 +43,7 @@
   t("microarray_tech", "Mark Schena, Patrick Brown et al., Stanford, 1995",
     "cDNAs printed by robot on glass and probed in two fluorescent colours measured 45 Arabidopsis genes at once. In 1999 expression patterns alone told myeloid from lymphoblastic leukaemia; in 2000, 8,102 genes sorted 65 breast tumour samples into subtypes.");
   t("survivin", "Ambrosini, Adida & Altieri, Yale, Nature Medicine, 1997",
-    "Found by screening a genomic library with an EPR-1 probe: a 142-residue inhibitor of apoptosis with one BIR domain, present in fetal tissue and the common cancers but undetectable in differentiated adult tissue. In 1998 it was found on the mitotic spindle.");
+    "Found by screening a genomic library with an EPR-1 probe: a 142-residue inhibitor of apoptosis with one BIR domain, present in foetal tissue and the common cancers but undetectable in differentiated adult tissue. In 1998 it was found on the mitotic spindle.");
   t("rituximab", "IDEC Pharmaceuticals, San Diego; FDA approval, 26 November 1997",
     "A chimeric antibody, mouse variable regions on human IgG1, aimed at CD20 on B cells: the first monoclonal antibody approved to treat cancer. In the pivotal trial 48% of 166 patients with relapsed low-grade lymphoma responded to four weekly infusions.");
   t("trastuzumab", "Genentech; D. Slamon et al.; FDA approval, 25 September 1998",
