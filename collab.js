@@ -156,6 +156,8 @@
     { id: 'abscopal', name: 'The abscopal effect', cost: 8, fx: [['r', 'knowledge', 1.25]], text: 'Named by R. H. Mole in 1953: treat one tumour, and another responds. Knowledge \u00d71.25.' },
     { id: 'regression', name: 'Spontaneous regression', cost: 10, fx: [['nmult', 0.8]], text: 'If some tumours retreat by themselves, smaller trials can tell the difference. Trials need 20% fewer patients.' },
     { id: 'paradigm', name: 'A paradigm shift', cost: 15, fx: [['slot', 1]], text: 'Enough anomalies and the old theory gives way. +1 concurrent trial.' },
+    { id: 'popper', name: 'Falsification', cost: 8, text: 'Karl Popper, 1934: a refutation teaches more than a confirmation. Failed trial stages give twice the knowledge.' },
+    { id: 'lakatos', name: 'Research programmes', cost: 12, text: 'Imre Lakatos, 1970: keep the hard core, adjust the belt. Each failed stage makes that therapy\u2019s next trial 10% smaller, down to half.' },
     { id: 'notebook', name: 'Write it up', cost: 1, repeat: true, text: 'One anomaly, written up: ten minutes\u2019 worth of knowledge at once.' }
   ];
 
@@ -186,7 +188,21 @@
     { id: 'revisions', hidden: true, name: 'Minor revisions', text: 'Satisfy Reviewer 2 after four rounds.', test: function (s) { return (s.lab.maxRound || 0) >= 4; } },
     { id: 'freezer', hidden: true, name: 'Lessons in refrigeration', text: 'Lose stock to three freezer failures in one run.', test: function (s) { return (s.lab.freezes || 0) >= 3; } },
     { id: 'alone', hidden: true, name: 'Single author', text: 'Win with no collaborators.', test: function (s, E) { return !!s.won && E.team(s).length === 0; } },
-    { id: 'kuhn', name: 'The structure of scientific revolutions', text: 'Bring about a paradigm shift with anomalies.', test: function (s) { return !!(s.insight && s.insight.paradigm); } }
+    { id: 'kuhn', name: 'The Structure of Scientific Revolutions', text: 'Bring about a paradigm shift with anomalies. (Thomas Kuhn, 1962: anomalies pile up until normal science gives way.)', test: function (s) { return !!(s.insight && s.insight.paradigm); } },
+    // the philosophy of science
+    { id: 'bacon', name: 'Novum Organum', text: 'Make 1,000 observations by hand in one run. (Francis Bacon, 1620: knowledge built up from observation.)', test: function (s) { return s.clicks >= 1000; } },
+    { id: 'bernard', name: 'Introduction to the Study of Experimental Medicine', text: 'Run three trials at once. (Claude Bernard, 1865: medicine made experimental.)', test: function (s) { return (s.lab.maxRunning || 0) >= 3; } },
+    { id: 'fleck', name: 'Genesis and Development of a Scientific Fact', text: 'See the prevailing theory of cancer change three times. (Ludwik Fleck, 1935: facts are made by thought collectives.)', test: function (s) {
+      return D.TECHS.filter(function (t) { return t.theory && s.tech[t.id]; }).length >= 3; } },
+    { id: 'popper', name: 'Conjectures and Refutations', text: 'See ten trial stages fail in one run. (Karl Popper, 1963: a theory is scientific if it can be refuted.)', test: function (s) { return (s.lab.fails || 0) >= 10; } },
+    { id: 'hill', name: 'Association or Causation?', text: 'Identify every known cause of cancer. (Austin Bradford Hill, 1965: nine viewpoints for judging cause.)', test: function (s) {
+      return D.TECHS.every(function (t) { return !t.cause || s.tech[t.id]; }); } },
+    { id: 'matthew', name: 'The Matthew Effect', text: 'Earn 1,000 citations from a single publication. (Robert Merton, 1968: to those who have, more is given.)', test: function (s, E, c) { return !!(c && c.pub && E.citations(s).total >= 1000); } },
+    { id: 'lakatos', name: 'A Progressive Research Programme', text: 'Bring a therapy into practice after it has failed three times. (Imre Lakatos, 1970: a programme survives refutation by growing.)', test: function (s) {
+      for (var id in s.ther) if (s.ther[id].st === 2 && (s.ther[id].fails || 0) >= 3) return true; return false; } },
+    { id: 'feyerabend', hidden: true, name: 'Against Method', text: 'Publish a run with a therapy in practice without ever choosing a trial larger than Small. (Paul Feyerabend, 1975: anything goes.)', test: function (s, E, c) {
+      return !!(c && c.pub && !s.lab.bigTrial && E.approvedCount(s) >= 1); } },
+    { id: 'ioannidis', hidden: true, name: 'Why Most Published Research Findings Are False', text: 'See five trial stages fail in a row. (John Ioannidis, 2005.)', test: function (s) { return (s.lab.failMax || 0) >= 5; } }
   ];
   D.HONOUR_CITES = 10;
 

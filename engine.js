@@ -467,7 +467,7 @@
     var m = E.mods(s), era = h.era, stages = TR.stages(era), ph = Math.min(st.ph, stages - 1), sigma = 2 * m.sigma;
     var bio = h.bio && m.bio, d = (h.d || TR.dEra[era]) * (bio ? 1.6 : 1);
     var noise = 0.5 / (1 + ph + (st.fails || 0)), dEst = Math.max(0.05, d * (1 + noise * (st.eu || 0)));
-    var scale = TR.nScale[era] * m.nmult * h.w, isP1 = stages === 3 && ph === 0, sizes = [];
+    var scale = TR.nScale[era] * m.nmult * h.w * (s.insight && s.insight.lakatos ? Math.max(0.5, 1 - 0.1 * (st.fails || 0)) : 1), isP1 = stages === 3 && ph === 0, sizes = [];
     if (isP1) {
       var n1 = Math.max(3, Math.ceil(TR.phase1N * TR.nScale[era] * h.w));
       sizes.push({ label: 'Dose escalation', n: n1, est: Math.min(0.97, TR.phase1P + m.p1), p: Math.min(0.97, TR.phase1P + m.p1) });
@@ -495,6 +495,8 @@
     if (!E.canAfford(s, info.setup)) return false;
     pay(s, info.setup);
     st.st = 1; st.got = 0; st.n = info.sizes[k].n; st.p = info.sizes[k].p; st.sz = info.isPhase1 ? st.sz : k;
+    if (!info.isPhase1 && k > 0) s.lab.bigTrial = 1;
+    s.lab.maxRunning = Math.max(s.lab.maxRunning || 0, E.runningTrials(s));
     return true;
   };
   E.stopTrial = function (s, id) { var st = s.ther[id]; if (!st || st.st !== 1) return false; st.st = 0; st.got = 0; return true; };
@@ -503,19 +505,20 @@
     var dataGain = Math.min(caps.data - s.res.data, st.n * 0.5); if (dataGain > 0 && s.tech.institutes) s.res.data += dataGain;
     if (rnd(s) < st.p) {
       if (info.phase >= info.stages - 1) {
-        st.st = 2; st.got = 0; dirty(s);
+        st.st = 2; st.got = 0; dirty(s); s.lab.failRun = 0;
         E.log(s, 'approval', h.name + ': now in practice' + (tx.text ? '. ' + tx.text : '.'), h.year);
         maybeReview(s);
         return 'approved';
       }
-      st.ph = info.phase + 1; st.st = 0; st.got = 0;
+      st.ph = info.phase + 1; st.st = 0; st.got = 0; s.lab.failRun = 0;
       E.log(s, 'trial', h.name + ': ' + info.name + ' succeeded (' + st.n + ' patients).');
       maybeReview(s);
       if (E.mods(s).auto) E.startTrial(s, h.id, st.sz);
       return 'advanced';
     }
     st.fails = (st.fails || 0) + 1; st.st = 0; st.got = 0;
-    s.res.knowledge = Math.min(caps.knowledge, s.res.knowledge + 60 * Math.max(0, rate.knowledge));
+    s.lab.fails = (s.lab.fails || 0) + 1; s.lab.failRun = (s.lab.failRun || 0) + 1; s.lab.failMax = Math.max(s.lab.failMax || 0, s.lab.failRun);
+    s.res.knowledge = Math.min(caps.knowledge, s.res.knowledge + 60 * Math.max(0, rate.knowledge) * (s.insight && s.insight.popper ? 2 : 1));
     E.log(s, 'fail', h.name + ': ' + info.name + ' with ' + st.n + ' patients showed no significant benefit. The effect estimate is revised; a negative result is still a result.');
     return 'failed';
   }
@@ -627,7 +630,7 @@
     return f;
   }
   function newLab() {
-    return { cites: 0, pt: 0, ph: 0, ops: [], buffs: [], opN: 0, grantT: 600, freezeT: 2400, jumpT: 900, flemT: -1e9, revT: 0, freezes: 0, maxRound: 0 };
+    return { cites: 0, pt: 0, ph: 0, ops: [], buffs: [], opN: 0, grantT: 600, freezeT: 2400, jumpT: 900, flemT: -1e9, revT: 0, freezes: 0, maxRound: 0, fails: 0, failRun: 0, failMax: 0, bigTrial: 0, maxRunning: 0 };
   }
   function cleanLab(l) {
     var f = newLab();
