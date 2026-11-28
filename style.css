@@ -370,6 +370,9 @@ ul.nhs li:last-child { border-bottom: 0; }
 .donate { border: 1px solid var(--accent); padding: 4px 10px 10px; margin-top: 18px; }
 .donate h2 { margin-top: 6px !important; }
 
+.card .landmark { font-style: italic; }
+.landmarks b { font-weight: 600; }
+
 /* the queue */
 button.q { display: block; width: 100%; min-height: 34px; margin-top: -1px; padding: 4px 10px; font-size: 13px; text-align: right; border-style: dashed; color: var(--muted); }
 .notice.queue ol { margin-top: 4px; }

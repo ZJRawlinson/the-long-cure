@@ -149,5 +149,12 @@
   t("alpha_conj", "Projected; builds on actinium-225 lintuzumab in leukaemia, phase 1, 2018\u20132025",
     "Actinium-225 gives off alpha particles, which travel only a few cells and break both strands of DNA. Joined to an antibody against CD33, it was tolerable in the first 18 patients with relapsed leukaemia; with salvage chemotherapy, 21 patients lived a median 12 months. Projected here: an alpha emitter delivered to any tumour an antibody can find.");
   h("alphaconj", "Projected. The emitters are scarce: actinium-225 is made from ageing stocks of thorium and in a few accelerators, and supply, not chemistry, has limited its trials.");
+  h("folfirinox", "Four drugs against gemcitabine alone in 342 patients with metastatic pancreatic cancer (PRODIGE 4/ACCORD 11): median survival rose from 6.8 to 11.1 months, with severe neutropenia in 45.7%.");
+  h("cross", "In the CROSS trial of 366 patients, five weeks of carboplatin, paclitaxel and radiotherapy before surgery for oesophageal cancer doubled median survival, from 24.0 to 49.4 months.");
+  h("cleopatra", "Adding pertuzumab to trastuzumab and docetaxel in 808 women with HER2-positive metastatic breast cancer raised median survival from 40.8 to 56.5 months.");
+  h("nivoipi", "In CheckMate 067, ten years on, 52% of patients with advanced melanoma given both checkpoint antibodies had not died of melanoma, against 23% given ipilimumab alone; median survival was 71.9 months.");
+  h("stampede", "STAMPEDE added arms to one running trial instead of starting new ones. In 2,962 men starting hormone therapy for prostate cancer, adding docetaxel raised median survival from 71 to 81 months.");
+  h("pacific", "In 713 patients with stage III lung cancer that chemoradiotherapy had held in check, a year of durvalumab raised median progression-free survival from 5.6 to 16.8 months.");
+  h("kn189", "Pembrolizumab added to platinum and pemetrexed for untreated non-squamous lung cancer, in 616 patients, cut the risk of death by half (hazard ratio 0.49) in the first report.");
   if (typeof module === 'object' && module.exports) module.exports = X;
 })(typeof globalThis !== 'undefined' ? globalThis : (typeof self !== 'undefined' ? self : this));

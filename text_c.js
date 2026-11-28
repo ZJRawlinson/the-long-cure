@@ -109,5 +109,8 @@
   t("radioimmuno", "Yttrium-90 ibritumomab tiuxetan (Zevalin), FDA, 19 February 2002",
     "An antibody against CD20 carried a radioactive atom to lymphoma cells, irradiating them and their neighbours. The first radiolabelled antibody approved for cancer, it made 80% of relapsed lymphomas respond, against 56% with rituximab alone.");
   h("rit", "Few patients ever received it: each dose needed a haematologist and a nuclear-medicine department to work together, and its rival, iodine-131 tositumomab, was withdrawn in 2014 for want of use.");
+  h("tmerect", "Heald\u2019s total mesorectal excision removes the rectum in its intact envelope of fat. In the Dutch TME trial of 1,861 patients, a week of radiotherapy before it cut local recurrence at two years from 8.2% to 2.4%, though survival was no different.");
+  h("magic", "In 503 patients with operable stomach or lower oesophageal cancer, three cycles of ECF chemotherapy before surgery and three after raised five-year survival from 23% to 36%.");
+  h("psascreen", "In ERSPC, 162,243 men aged 55 to 69 in seven countries, PSA screening cut deaths from prostate cancer by a fifth, at the price of much overdiagnosis: 1,410 men screened and 48 treated for each death prevented in nine years.");
   if (typeof module === 'object' && module.exports) module.exports = X;
 })(typeof globalThis !== 'undefined' ? globalThis : (typeof self !== 'undefined' ? self : this));
