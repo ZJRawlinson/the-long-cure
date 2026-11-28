@@ -128,5 +128,20 @@
   h("gliomacar", "CAR-T cells infused into a resection cavity and then the ventricles made one patient’s glioblastoma regress for 7.5 months (2016); GD2 CAR-T has since shrunk diffuse midline gliomas. Projected here: lasting control.");
   h("earlydetect", "Multi-cancer blood tests remain unproven: the NHS-Galleri trial found no fall in stage III–IV cancers after three yearly rounds (NEJM, 2026). Projected here: a test that finds cancer early enough to change outcomes.");
   h("intercept", "Daily aspirin reduced bowel cancer in people with Lynch syndrome in the CAPP2 trial (hazard ratio 0.65 over about ten years). Projected here: routine interception for everyone at high inherited or measured risk.");
+
+  // New Frontier entries (2026): each states its real precedent, then the projection.
+  t("spatial", "B. Bodenmiller, Zurich, 2014; G. Nolan, Stanford, 2018; M. Mann, Martinsried, 2022",
+    "Antibodies tagged with metal isotopes and read by mass cytometry put 32 proteins on one tissue section at once (imaging mass cytometry, 2014); CODEX cycled DNA-barcoded antibodies to reach more. In 2022 deep visual proteomics cut single cells from a section by laser, chosen by AI, and weighed their proteomes.");
+  t("rop", "Projected; builds on OVM-200, Oxford Vacmedix, EClinicalMedicine, 2025",
+    "Overlapping peptides spanning a whole tumour antigen, joined by linkers that the enzyme cathepsin S cuts, are made as one recombinant protein. The survivin vaccine OVM-200 was safe in its first 12 patients, with lung, ovarian or prostate cancer; in six the disease stopped growing. Projected here: one vaccine covering every epitope of an antigen, whatever the patient\u2019s tissue type.");
+  t("flash", "Projected; builds on FAST-01, proton FLASH, Cincinnati, 2022",
+    "Radiation given in a fraction of a second, at 40 Gy a second or more, spared normal tissue in mice (Favaudon, Institut Curie, 2014). A man with skin lymphoma was the first patient, in Lausanne in 2019; in FAST-01, single FLASH proton doses relieved the pain of bone metastases in ten patients about as well as standard treatment. Projected here: doses that once did too much harm.");
+  t("hydrogel", "Projected; builds on pH-responsive injectable hydrogels in mice, 2015\u20132025",
+    "Tumours are slightly acid, about pH 6.5 against 7.4 in healthy tissue. Gels that hold a drug at normal pH and release it in acid, injected beside a tumour, have shrunk tumours in mice with less harm elsewhere; none has yet been tested in people. Projected here: chemotherapy that stays where it is put.");
+  t("sc_proteomics", "Projected; builds on SCoPE-MS, Northeastern University, 2018, and single-cell deep visual proteomics, 2023",
+    "SCoPE-MS weighed the peptides of single cells by mass spectrometry, with a carrier proteome to lift faint signals: 767 proteins across 24 cells. Within five years the count per cell had reached the thousands. Projected here: every protein in every cell of a biopsy, counted.");
+  h("ropvax", "Projected. A recombinant overlapping-peptide vaccine against survivin, a protein most tumours make and most healthy adult tissues do not. In the first trial the immune response was strongest at the highest dose, 2,000 \u00b5g.");
+  h("flashrt", "Projected. In mice, FLASH spared the lung, gut, skin and brain at doses that killed tumours equally; the reason is still argued over. Children, whose growing tissues are hurt most by radiation, stand to gain most.");
+  h("localgel", "Projected. A gel injected at surgery or through a scope, releasing chemotherapy as the tumour bed turns acid, for cancers of the gullet, stomach, pancreas, bowel and pelvis that recur where they began.");
   if (typeof module === 'object' && module.exports) module.exports = X;
 })(typeof globalThis !== 'undefined' ? globalThis : (typeof self !== 'undefined' ? self : this));
