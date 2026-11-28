@@ -60,15 +60,15 @@ ul, ol { list-style: none; }
 /* Installed on the home screen, iOS fades the top of the page a little beyond the status bar: leave a band of paper below it
    so the title sits clear of the fade. Safari tabs do not need it. */
 @media (display-mode: standalone) {
-  #statusbar { height: calc(env(safe-area-inset-top, 0px) + 14px);
+  #statusbar { height: calc(env(safe-area-inset-top, 0px) + 4px);
     background: linear-gradient(to bottom, var(--status) 0, var(--status) env(safe-area-inset-top, 0px), var(--paper) env(safe-area-inset-top, 0px)); }
-  #top { top: calc(env(safe-area-inset-top, 0px) + 14px); }
+  #top { top: calc(env(safe-area-inset-top, 0px) + 4px); }
 }
 #top {
   flex: none; position: -webkit-sticky; position: sticky; top: env(safe-area-inset-top, 0px); z-index: 3;
   background: var(--paper);
   border-bottom: 1px solid var(--ink);
-  padding: 8px max(var(--pad), env(safe-area-inset-right, 0px)) 8px max(var(--pad), env(safe-area-inset-left, 0px));
+  padding: 4px max(var(--pad), env(safe-area-inset-right, 0px)) 8px max(var(--pad), env(safe-area-inset-left, 0px));
 }
 .h-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 h1 { font-size: 20px; font-weight: 600; letter-spacing: 0.01em; min-width: 0; }
