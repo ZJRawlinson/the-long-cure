@@ -780,7 +780,7 @@
       h.push('<button type="button" class="item tech" data-act="tech" data-id="' + t.id + '">' +
         '<span class="row"><span class="name">' + esc(t.name) + (t.spec ? '<span class="tag spec">speculative</span>' : '') + newTag('t.' + t.id) + '</span> ' +
         '<span class="cost" data-f="cost">' + costSkel(E.techCost(t, state)) + '</span></span>' +
-        (fx ? '<span class="sub">' + esc(fx) + '</span>' : '') +
+        (fx && t.opens == null ? '<span class="sub">' + esc(fx) + '</span>' : '') +   // what a new era brings stays a surprise until it opens
         '<span class="who"><span class="mono">' + t.year + '</span>' + (tx.who ? ' \u00b7 ' + esc(tx.who) : '') + '</span>' +
         (tx.text ? ' <span class="flav">' + esc(tx.text) + '</span>' : '') +
         ' <span class="why" data-f="why" hidden></span></button>' + qBtn('t', t.id));
