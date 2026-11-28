@@ -232,4 +232,17 @@ test('a falsified figure can be caught at publication, halving citations', funct
   var seen = false; for (var k = 0; k < 20 && !seen; k++) { var t = E.deserialize(E.serialize(s)); t.seed = 1000 + k * 37; var n2 = E.publish(t, [], null, 2); if (n2 && n2.legacy.history[0].cites < total) seen = true; }
   assert.ok(seen, 'retraction happens in some draws');
 });
+test('hallmarks: status follows the tagged discoveries and therapies', function () {
+  var s = E.newState(1); var hs = E.hallmarks(s); assert.strictEqual(hs.length, 10);
+  assert.ok(hs.every(function (x) { return x.status === 'unknown'; }));
+  s.tech.angiogenesis = 1; s.ther.bev = { ph: 0, st: 0, fails: 0, got: 0, n: 0, eu: 0 };
+  var a = E.hallmarks(s).filter(function (x) { return x.id === 'angiogenesis'; })[0]; assert.strictEqual(a.status, 'understood');
+  s.ther.bev.st = 2; var b = E.hallmarks(s).filter(function (x) { return x.id === 'angiogenesis'; })[0]; assert.strictEqual(b.status, 'treated');
+});
+test('every hallmark tag names a real discovery or therapy', function () {
+  D.HALLMARKS.forEach(function (h) {
+    h.tech.forEach(function (id) { assert.ok(E.tech(id), 'tech ' + id); });
+    h.ther.forEach(function (id) { assert.ok(E.therapy(id), 'therapy ' + id); });
+  });
+});
 console.log(n + ' tests passed');

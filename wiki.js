@@ -74,7 +74,7 @@
   var NAV = [
     ['The game', ['Main_Page', 'Beginners_guide', 'Eras', 'Tips']],
     ['Economy', ['Resources', 'Institutions', 'Staff', 'Making', 'Queue']],
-    ['Science and medicine', ['Discoveries', 'Therapies', 'Clinical_trials', 'Landmark_trials', 'Tumour_groups']],
+    ['Science and medicine', ['Discoveries', 'Therapies', 'Clinical_trials', 'Landmark_trials', 'Tumour_groups', 'Hallmarks']],
     ['Prestige', ['Publishing', 'Collaborators', 'Endowments', 'Honours']],
     ['Lab life', ['Anomalies', 'Lab_events', 'World_events', 'The_notebook']]
   ];
@@ -235,6 +235,16 @@
       })) };
   };
 
+  P.Hallmarks = function () {
+    var h = [toc(D.HALLMARKS.map(function (x) { return ['Hallmarks/' + x.id, x.name]; }))];
+    D.HALLMARKS.forEach(function (x) {
+      h.push('<h2 id="Hallmarks-' + x.id + '">' + esc(x.name) + '</h2><p>' + esc(x.text) + '</p>');
+      h.push(table(['Discoveries', 'Therapies'], [row('', [
+        x.tech.map(function (id) { return techLink(id); }).join('<br>') || '—',
+        x.ther.map(function (id) { return '<a href="#Therapies/' + id + '">' + esc(E.therapy(id).name) + '</a>'; }).join('<br>') || '—'])]));
+    });
+    return { title: 'The hallmarks of cancer', sub: 'Hanahan and Weinberg\u2019s ten hallmarks (Cell, 2000; updated 2011). In the Ledger each has its own section, showing whether this run has understood or treated it.', html: h.join('') };
+  };
   P.Tumour_groups = function () {
     return { title: 'Tumour groups', sub: 'The Ledger tells these apart once you have made the discovery that distinguishes them. Share of burden is a game abstraction.',
       html: table(['Group', 'Share of deaths', 'Therapies that help', 'NHS information'], D.TYPES.map(function (t) {

@@ -390,6 +390,10 @@ ul.honours li.hid { color: var(--muted); font-family: var(--mono); }
 .list .k-anomaly .t { font-style: italic; }
 .item.insight + .item.insight { margin-top: 6px; }
 
+ul.hallmarks li { padding: 6px 0; border-bottom: 1px solid var(--rule); font-size: 14px; }
+ul.hallmarks li.hm-unknown { color: var(--muted); }
+ul.hallmarks li.hm-treated .tag { border-color: var(--accent); color: var(--accent); }
+
 /* the queue */
 button.q { display: block; width: 100%; min-height: 34px; margin-top: -1px; padding: 4px 10px; font-size: 13px; text-align: right; border-style: dashed; color: var(--muted); }
 .notice.queue ol { margin-top: 4px; }
