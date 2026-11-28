@@ -16,7 +16,7 @@ test('cannot publish before era 2', function () {
 test('publish banks citations and starts a fresh run', function () {
   var s = E.newState(1); to(s, 2); s.lab.cites = 4;
   var c = E.citations(s).total, n2 = E.publish(s, [], null, 2);
-  assert.strictEqual(c, 3 * 4 + 4); assert.strictEqual(n2.legacy.cites, c); assert.strictEqual(n2.legacy.pubs, 1);
+  assert.strictEqual(c, 3 * 4 + 4); assert.strictEqual(n2.legacy.cites, c + 3 * E.honourCount(n2)); assert.strictEqual(n2.legacy.pubs, 1);
   assert.strictEqual(n2.era, 0); assert.strictEqual(n2.played, 0); assert.strictEqual(n2.lab.cites, 0);
 });
 test('recruit spends citations; team limited to slots', function () {
@@ -135,7 +135,7 @@ test('publish can recruit with the citations it earns', function () {
   assert.ok(c >= E.collab('fleming').cost);
   assert.strictEqual(E.publish(s, ['fleming'], null, 2, []), null, 'not recruited');
   var n2 = E.publish(s, ['fleming'], null, 2, ['fleming']);
-  assert.ok(n2 && n2.legacy.rec.fleming); assert.strictEqual(n2.legacy.cites, c - E.collab('fleming').cost);
+  assert.ok(n2 && n2.legacy.rec.fleming); assert.strictEqual(n2.legacy.cites, c - E.collab('fleming').cost + 3 * E.honourCount(n2));
   var t = E.newState(1); to(t, 2);
   assert.strictEqual(E.publish(t, [], null, 2, ['curie', 'franklin', 'mullis']), null, 'cannot overspend');
 });
@@ -160,5 +160,31 @@ test('queue buys in order when affordable, and drops what cannot be bought', fun
 test('queue survives a save', function () {
   var s = E.newState(1); s.queue = [{ k: 'b', id: 'patron' }, { k: 'x', id: 'nope' }];
   var t = E.deserialize(E.serialize(s)); assert.deepStrictEqual(t.queue, [{ k: 'b', id: 'patron' }]);
+});
+test('honours are earned once and pay citations', function () {
+  var s = E.newState(1); s.tech.bills = 1; E.tick(s, 1);
+  assert.ok(s.legacy.honours.count); var c = s.legacy.cites; E.tick(s, 1); assert.strictEqual(s.legacy.cites, c);
+});
+test('hidden honour: exactly 1,543 observations by hand', function () {
+  var s = E.newState(1); s.clicks = 1542; E.observe(s); assert.ok(s.legacy.honours.fabrica);
+});
+test('publishing with Watson and Crick earns the pair honour', function () {
+  var s = E.newState(1); s.legacy.rec = { watson: 1, crick: 1 }; s.legacy.team = ['watson', 'crick']; to(s, 2);
+  var n2 = E.publish(s, [], null, 2); assert.ok(n2.legacy.honours.pair); assert.ok(!n2.legacy.honours.photo51);
+});
+test('endowments cost more each level and apply', function () {
+  var s = E.newState(1); s.legacy.cites = 1e5; var c1 = E.endowCost(s, 'chair');
+  assert.ok(E.endow(s, 'chair')); assert.ok(E.endowCost(s, 'chair') > c1);
+  assert.ok(Math.abs(E.mods(s).r.knowledge - 1.05) < 1e-9);
+  assert.ok(E.endow(s, 'bequest')); assert.strictEqual(E.offlineCap(s), E.OFFLINE_CAP + 4 * 3600);
+  for (var i = 0; i < 20; i++) E.endow(s, 'chair'); assert.strictEqual(E.endowLevel(s, 'chair'), 10); assert.strictEqual(E.endowCost(s, 'chair'), null);
+});
+test('records from publication history', function () {
+  var s = E.newState(1); s.legacy.history = [{ cites: 10, year: 1900, won: false, played: 100 }, { cites: 50, year: 2040, won: true, wonAt: 90000, played: 99000 }];
+  var r = E.records(s); assert.strictEqual(r.fastest, 90000); assert.strictEqual(r.best.cites, 50); assert.strictEqual(r.furthest, 2040);
+});
+test('honours and endowments survive a save', function () {
+  var s = E.newState(1); s.legacy.honours.count = 1; s.legacy.endow.chair = 3;
+  var t = E.deserialize(E.serialize(s)); assert.ok(t.legacy.honours.count); assert.strictEqual(t.legacy.endow.chair, 3);
 });
 console.log(n + ' tests passed');

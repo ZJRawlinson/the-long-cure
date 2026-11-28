@@ -380,6 +380,14 @@ ul.nhs li:last-child { border-bottom: 0; }
 .card .landmark { font-style: italic; }
 .landmarks b { font-weight: 600; }
 
+/* honours, endowments */
+ul.endow li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 5px 0; border-bottom: 1px solid var(--rule); }
+ul.endow button { flex: none; min-height: 40px; font-size: 14px; text-align: center; }
+ul.honours li { font-size: 14px; padding: 2px 0; }
+ul.honours li.got::before { content: "\2713  "; color: var(--accent); }
+ul.honours li.hid { color: var(--muted); font-family: var(--mono); }
+.list .k-honour .t { font-weight: 600; }
+
 /* the queue */
 button.q { display: block; width: 100%; min-height: 34px; margin-top: -1px; padding: 4px 10px; font-size: 13px; text-align: right; border-style: dashed; color: var(--muted); }
 .notice.queue ol { margin-top: 4px; }

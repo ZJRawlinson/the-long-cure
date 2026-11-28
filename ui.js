@@ -20,7 +20,7 @@
   var DEFAULT_THEORY = 'Cancer is an excess of black bile (Galen, second century).';
   var WHOLE = { patients: 1 };
   var SIZE_NAMES = ['Small', 'Standard', 'Large'];
-  var LAB_KINDS = { luck: 1, jump: 1, grant: 1, review: 1, freezer: 1, poster: 1, pub: 1 };
+  var LAB_KINDS = { luck: 1, jump: 1, grant: 1, review: 1, freezer: 1, poster: 1, pub: 1, honour: 1 };
   var NB = window.Notebook;
   var DESIGN_FX = { sigma: 1, enrol: 1, nmult: 1, slot: 1, auto: 1, p1: 1, bio: 1 };
   var BG = { light: '#f5f1e8', dark: '#151412' };   // must match --paper in style.css
@@ -1130,7 +1130,36 @@
       });
       h.push('</ol>');
     }
+    h.push(endowHtml(), honoursHtml(), recordsHtml());
     return h.join('');
+  }
+  function endowHtml() {
+    var g = state.legacy, h = ['<h2>Endowments</h2><p class="note">Permanent, bought with banked citations (' + E.fmtInt(g.cites) + ').</p><ul class="endow">'];
+    D.ENDOW.forEach(function (e) {
+      var lv = E.endowLevel(state, e.id), c = E.endowCost(state, e.id);
+      h.push('<li><span><b>' + esc(e.name) + '</b> ' + (lv ? '<span class="mono">' + lv + '/' + e.max + '</span>' : '') + '<br><span class="note">' + esc(e.text) + '</span></span>' +
+        (c == null ? '<span class="note">complete</span>' : '<button type="button" data-act="endow" data-id="' + e.id + '"' + (g.cites < c ? ' disabled' : '') + '>' + c + ' citations</button>') + '</li>');
+    });
+    h.push('</ul>');
+    return h.join('');
+  }
+  function honoursHtml() {
+    var g = state.legacy, h = ['<h2>Honours</h2><p class="note">' + E.honourCount(state) + ' of ' + D.HONOURS.length + ', each worth ' + D.HONOUR_CITES + ' citations.</p><ul class="honours">'];
+    D.HONOURS.forEach(function (x) {
+      if (g.honours[x.id]) h.push('<li class="got"><b>' + esc(x.name) + '</b> \u2014 ' + esc(x.text) + '</li>');
+      else if (x.hidden) h.push('<li class="hid">??? <span class="note">hidden</span></li>');
+      else h.push('<li><span class="note">' + esc(x.name) + ' \u2014 ' + esc(x.text) + '</span></li>');
+    });
+    h.push('</ul>');
+    return h.join('');
+  }
+  function recordsHtml() {
+    var r = E.records(state);
+    if (!r.runs) return '';
+    return '<h2>Records</h2><p>Runs published: <span class="mono">' + r.runs + '</span>' +
+      (r.fastest != null ? '<br>Fastest to the last ward: <span class="mono">' + esc(E.fmtTime(r.fastest)) + '</span>' : '') +
+      (r.best ? '<br>Most-cited paper: <span class="mono">No. ' + r.best.n + ', ' + r.best.cites + ' citations</span>' : '') +
+      '<br>Furthest reached: <span class="mono">A.D. ' + r.furthest + '</span></p>';
   }
   function updateLedger() {
     var html = ledgerHtml();
@@ -1145,6 +1174,22 @@
       setClass(r.sync, 'bad', bad);
     }
     if (r.saved) setText(r.saved, savedAt ? 'Last saved ' + new Date(savedAt).toLocaleTimeString() : '');
+  }
+  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  function onThisDay() { // a dated moment from the game's history whose day and month are today's
+    var now = new Date(), key = now.getFullYear() + '-' + (now.getMonth() + 1) + '-' + now.getDate();
+    if (state.seen.otd === key) return;
+    state.seen.otd = key;
+    if (now.getMonth() === 1 && now.getDate() === 4) {
+      showModal({ kind: 'notice', kicker: '4 February', title: 'World Cancer Day', body: '<p>Since 2000, 4 February has been World Cancer Day.</p>' +
+        '<p><a class="ext" href="' + esc(D.DONATE.url) + '" target="_blank" rel="noopener noreferrer">Donate to ' + esc(D.DONATE.name) + ' \u2197</a></p>' });
+      return;
+    }
+    var re = new RegExp('\\b' + now.getDate() + ' ' + MONTHS[now.getMonth()] + ' (1[5-9]\\d\\d|20[0-2]\\d)\\b'), hits = [];
+    D.TECHS.forEach(function (t) { var x = E.techText(t.id), m = re.exec((x.who || '') + ' ' + (x.text || '')); if (m) hits.push({ y: +m[1], name: t.name, who: x.who }); });
+    if (!hits.length) return;
+    var h = hits[Math.floor(Math.random() * hits.length)];
+    toast({ k: 'news', t: 'On this day in ' + h.y + ': ' + h.name + ' \u2014 ' + h.who + '.' });
   }
   function checkPublish() { // the first time a run could be written up, say what publishing is for
     if (state.seen.pub_hint || !E.canPublish(state)) return;
@@ -1249,7 +1294,7 @@
     if (c.credit < 1) h.push('<tr><td>Rosalind Franklin’s share of the credit</td><td>×' + c.credit + '</td></tr>');
     h.push('<tr class="tot"><td>Citations</td><td>' + c.total + '</td></tr></tbody></table>');
     h.push('<p class="note">To spend: <span class="mono">' + E.fmtInt(avail) + '</span> (' + E.fmtInt(g.cites) + ' banked + ' + c.total + ' from this paper). ' +
-      'Collaborators: ' + team.length + ' of ' + slots + ' slots' + (slots < D.LEGACY.slotsAfterWin ? '; a third opens once you have won.' : '.') + '</p>');
+      'Collaborators: ' + team.length + ' of ' + slots + ' slots' + (slots < D.LEGACY.slotsAfterWin ? '; a third opens once you have won.' : '.') + ' Citations you do not spend here stay banked for endowments in the Ledger.</p>');
     h.push('<div class="collab-list">');
     D.COLLABS.forEach(function (x) {
       var owned = pubOwned(x.id), on = team.indexOf(x.id) >= 0, pending = pubm.rec.indexOf(x.id) >= 0, block = '';
@@ -1424,7 +1469,7 @@
   function showAway(res) {
     var h = [], any = false, list = res.entries || [], MAXE = 40, rows = [];
     h.push('<p>Time credited: <span class="mono">' + esc(E.fmtTime(res.seconds)) + '</span>.' +
-      (res.capped ? ' You were gone longer; at most 24 hours are credited.' : '') + '</p>');
+      (res.capped ? ' You were gone longer; at most ' + esc(E.fmtTime(res.cap || E.OFFLINE_CAP)) + ' are credited.' : '') + '</p>');
     if (res.bonus > 1) h.push('<p class="note">Marie Curie\u2019s sources kept decaying while you were gone: <span class="mono">+' + esc(E.fmtTime(res.bonus)) + '</span> more.</p>');
     D.RES.forEach(function (x) {
       var r = x.id; if (!(res.gained && res.gained[r] > 0)) return;
@@ -1441,6 +1486,12 @@
     }
     showModal({ kind: 'away', title: 'While you were away', body: h.join('') });
   }
+  function epilogue() {
+    var n = E.approvedCount(state), lm = approvedList().filter(function (t) { return t.trial; }).length, first = approvedList()[0];
+    var team = E.team(state).map(function (x) { return E.collab(x).name; });
+    return '<h3>This run</h3><p>' + n + ' therapies in practice, ' + lm + ' proven in landmark trials' + (first ? '; the first, ' + esc(lcFirst(first.name)) + ', in ' + first.year : '') + '. ' +
+      pct(E.survival(state).overall) + ' of deaths averted. ' + (team.length ? 'With ' + esc(joinAnd(team)) + '.' : 'Alone.') + '</p>';
+  }
   function checkWin() {
     if (!state.won || state.seen.win_shown) return;
     state.seen.win_shown = 1;
@@ -1448,7 +1499,7 @@
     showModal({ kind: 'win', title: 'The last ward', body: '<p>Cancer has not vanished. Cells still divide, and sometimes err. ' +
       'But a diagnosis is no longer a sentence: it is found early, read completely, and answered within the week. ' +
       'It took you ' + esc(took) + ' and everyone else about five centuries. Everything before The Frontier in this game happened. ' +
-      'What came after has not happened yet.</p>' +
+      'What came after has not happened yet.</p>' + epilogue() +
       '<p class="note">You can publish this run from the ' + esc(NB.tabName(state.era)) + ' for a large haul of citations. From now on every run has a third collaborator slot.</p>' });
   }
 
@@ -1593,6 +1644,7 @@
     watchPop();
     checkMedium();
     checkPublish();
+    onThisDay();
     updateHeader();
     updateNotices();
     updateResources(F);
@@ -1696,6 +1748,7 @@
     }
     else if (act === 'unqueue') E.dequeue(state, +b.getAttribute('data-i'));
     else if (act === 'nhs') showNhs(id);
+    else if (act === 'endow') E.endow(state, id);
     else if (act === 'op-yes') E.opAccept(state, +id);
     else if (act === 'op-no') E.opDecline(state, +id);
     else if (act === 'pub-open') openPublish();
