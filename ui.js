@@ -458,7 +458,7 @@
     var out = {}, m = E.mods(state).craft[c.id] || 1, made = state.made[c.id] || 0, r;
     for (var i = 0; i < n; i++) {
       var f = E.learnFactor({ made: (function () { var o = {}; o[c.id] = made + i; return o; })() }, c) * m;
-      for (r in c.cost) out[r] = (out[r] || 0) + c.cost[r] * f;
+      for (r in c.cost) out[r] = (out[r] || 0) + c.cost[r] * f * E.HAND;
     }
     return out;
   }
@@ -530,7 +530,7 @@
       var mk = state.seen.fold_make !== 2;   // open unless the player folded it away
       h.push('<h2 class="sec"><button type="button" class="sec-tog" data-act="fold" data-key="fold_make" aria-expanded="' + mk + '">Making ' + (mk ? '\u25be' : '\u25b8') + '</button></h2>');
       if (mk) {
-        h.push('<p class="note">Each one made teaches the next: the cost falls with every unit, to a floor.</p>');
+        h.push('<p class="note">By hand, at half as much again as a worker at the bench pays. Each one made teaches the next: the cost falls with every unit, to a floor.</p>');
         crafts.forEach(function (c) { h.push(craftHtml(c)); });
       }
     }
@@ -575,7 +575,7 @@
     for (id in r.crafts) {
       var c = E.craftDef(id), cr = r.crafts[id];
       if (!c) continue;
-      var cost = E.craftCost(state, c), cost10 = craftTimes(c, 10);
+      var cost = E.handCost(state, c), cost10 = craftTimes(c, 10);
       var can = E.canAfford(state, cost);
       paintCost(cr.p1, cost);
       setText(cr.f.made, E.fmtInt(Math.floor((state.made[id] || 0) + 1e-9)) + ' made');
