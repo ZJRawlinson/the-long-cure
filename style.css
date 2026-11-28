@@ -57,6 +57,13 @@ ul, ol { list-style: none; }
   #app { border-left: 1px solid var(--rule); border-right: 1px solid var(--rule); }
 }
 #statusbar { flex: none; height: env(safe-area-inset-top, 0px); background: var(--status); position: -webkit-sticky; position: sticky; top: 0; z-index: 4; }
+/* Installed on the home screen, iOS fades the top of the page a little beyond the status bar: leave a band of paper below it
+   so the title sits clear of the fade. Safari tabs do not need it. */
+@media (display-mode: standalone) {
+  #statusbar { height: calc(env(safe-area-inset-top, 0px) + 22px);
+    background: linear-gradient(to bottom, var(--status) 0, var(--status) env(safe-area-inset-top, 0px), var(--paper) env(safe-area-inset-top, 0px)); }
+  #top { top: calc(env(safe-area-inset-top, 0px) + 22px); }
+}
 #top {
   flex: none; position: -webkit-sticky; position: sticky; top: env(safe-area-inset-top, 0px); z-index: 3;
   background: var(--paper);

@@ -160,5 +160,6 @@
   t("car_nk", "Projected; builds on cord-blood CD19 CAR-NK cells, MD Anderson, NEJM, 2020",
     "Natural killer cells from donated cord blood, given a CD19 receptor and a gene for IL-15, were infused into 11 patients with relapsed lymphoma or leukaemia: 8 responded, 7 completely, with no cytokine release syndrome, neurotoxicity or graft-versus-host disease. Unlike T cells, one donor\u2019s NK cells can treat many patients. Projected here: CAR-NK cells kept frozen and given the day they are needed.");
   h("carnk", "Projected. Natural killer cells do not need to match the patient\u2019s tissue type, so one batch made from a single cord blood could treat dozens; the question is whether they last long enough in the body to keep a cancer away.");
+  h("tebentafusp", "A bispecific of a new kind: one end is an engineered T-cell receptor that finds gp100, a melanoma protein shown on HLA-A*02:01, and the other recruits T cells. In 378 patients with metastatic melanoma of the eye, one-year survival was 73% against 59% (hazard ratio 0.51). Approved January 2022, for patients with that tissue type.");
   if (typeof module === 'object' && module.exports) module.exports = X;
 })(typeof globalThis !== 'undefined' ? globalThis : (typeof self !== 'undefined' ? self : this));
