@@ -55,6 +55,7 @@
       freezer: ['Stores lost to a failure of the cold room.'],
       poster: ['Results read before a meeting.'],
       pub: ['A new book begun.'],
+      anomaly: ['A result that does not fit. Recorded.'],
       news: ['Heard: {name}.'],
       era: ['{name}']
     },
@@ -71,6 +72,7 @@
       freezer: ['Cold-store failure overnight. Losses listed overleaf.'],
       poster: ['Results presented at meeting; well received.'],
       pub: ['Notebook begun. Pages numbered 1–200.'],
+      anomaly: ['Anomalous result. Repeated; it stands.'],
       news: ['Noted: {name}.'],
       era: ['{name}']
     },
@@ -87,6 +89,7 @@
       freezer: ['ALERT · −80 °C unit FRZ-03 temperature excursion · incident report required *'],
       poster: ['Poster PDF uploaded. 3 views.'],
       pub: ['Project created. 0 entries.'],
+      anomaly: ['Outlier flagged for review. Do not exclude.'],
       news: ['Shared to feed: {name}'],
       era: ['{name}']
     }
@@ -112,7 +115,7 @@
       .replace('{c}', esc(ctx.code || '0001'));
     return { date: N.date(e.y || '', e.t, md), html: out, k: e.k, md: md };
   };
-  N.KINDS = { tech: 1, big: 1, trial: 1, fail: 1, approval: 1, luck: 1, jump: 1, grant: 1, review: 1, freezer: 1, poster: 1, pub: 1 };
+  N.KINDS = { tech: 1, big: 1, trial: 1, fail: 1, approval: 1, luck: 1, jump: 1, grant: 1, review: 1, freezer: 1, poster: 1, pub: 1, anomaly: 1 };
 
   root.Notebook = N;
   if (typeof module === 'object' && module.exports) module.exports = N;

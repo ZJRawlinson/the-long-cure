@@ -76,7 +76,7 @@
     ['Economy', ['Resources', 'Institutions', 'Staff', 'Making', 'Queue']],
     ['Science and medicine', ['Discoveries', 'Therapies', 'Clinical_trials', 'Landmark_trials', 'Tumour_groups']],
     ['Prestige', ['Publishing', 'Collaborators', 'Endowments', 'Honours']],
-    ['Lab life', ['Lab_events', 'World_events', 'The_notebook']]
+    ['Lab life', ['Anomalies', 'Lab_events', 'World_events', 'The_notebook']]
   ];
   var TITLES = { Main_Page: 'Main page', Beginners_guide: 'Beginner’s guide', Clinical_trials: 'Clinical trials', Landmark_trials: 'Landmark trials',
     Tumour_groups: 'Tumour groups', Lab_events: 'Lab events', World_events: 'World events', The_notebook: 'The notebook' };
@@ -280,6 +280,17 @@
       })) };
   };
 
+  P.Anomalies = function () {
+    var A = D.ANOMALY, b = [], k;
+    for (k in A.boost) b.push(bldLink(k) + ' +' + Math.round(A.boost[k] * 100) + '% each');
+    for (k in A.techBoost) b.push(techLink(k) + ' \u00d7' + A.techBoost[k]);
+    return { title: 'Anomalies', sub: 'A rare resource, like the alicorns of other idle games: results that do not fit.',
+      html: '<p>From ' + eraLink(A.era) + ' on, an anomaly arrives about once every ' + E.fmtTime(A.every) + ' of play, including while you are away. The rate rises with: ' + b.join(', ') + ' (facilities by half at most). They are never capped in storage.</p>' +
+        '<p>' + esc(A.first) + '</p>' +
+        '<h2>Insights</h2><p>Spent in the Research tab. Each insight lasts the rest of the run; the last can be bought again and again.</p>' +
+        table(['Insight', 'Cost', 'Effect'], D.INSIGHTS.map(function (x) { return row('', ['<b>' + esc(x.name) + '</b>' + (x.repeat ? '<span class="tag">repeatable</span>' : ''), num(x.cost), esc(x.text)]); })) +
+        '<h2>At publication</h2><p>Each unspent anomaly is worth ' + A.cites + ' citations, before the publication multiplier.</p>' };
+  };
   P.Lab_events = function () {
     return { title: 'Lab events', html:
       '<h2>Grant calls</h2><p>From ' + eraLink(1) + ', every 15 to 25 minutes a funding call opens with a deadline of three minutes. Submitting costs knowledge (about 90 seconds of your production). It is funded 55% of the time: income ×2.5 for five minutes. If not, you keep a little knowledge from the reviews.</p>' +

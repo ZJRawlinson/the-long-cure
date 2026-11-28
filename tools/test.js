@@ -187,4 +187,14 @@ test('honours and endowments survive a save', function () {
   var s = E.newState(1); s.legacy.honours.count = 1; s.legacy.endow.chair = 3;
   var t = E.deserialize(E.serialize(s)); assert.ok(t.legacy.honours.count); assert.strictEqual(t.legacy.endow.chair, 3);
 });
+test('anomalies trickle in from the Targets era and buy insights', function () {
+  var s = E.newState(1); s.res.coin = 1; E.tick(s, 5000); assert.strictEqual(s.res.anomalies || 0, 0, 'not before era 5');
+  to(s, 5); for (var i = 0; i < 100; i++) E.tick(s, 30); assert.ok(s.res.anomalies >= 2 && s.res.anomalies <= 3, 'about one per 20 minutes: ' + s.res.anomalies);
+  s.res.anomalies = 20; var k0 = E.mods(s).r.knowledge || 1;
+  assert.ok(E.buyInsight(s, 'abscopal')); assert.ok(Math.abs((E.mods(s).r.knowledge || 1) / k0 - 1.25) < 1e-9);
+  assert.strictEqual(E.buyInsight(s, 'abscopal'), false, 'once per run');
+  assert.ok(E.buyInsight(s, 'notebook')); assert.ok(E.buyInsight(s, 'notebook'), 'repeatable');
+  var c = E.citations(s); assert.ok(c.bonus >= Math.floor(s.res.anomalies));
+  var n2 = E.publish(s, [], null, 2); assert.deepStrictEqual(n2.insight, {}); assert.strictEqual(n2.res.anomalies, 0);
+});
 console.log(n + ' tests passed');
