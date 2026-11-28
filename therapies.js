@@ -115,7 +115,7 @@
   /* Trial parameters v2. d = true standardised effect size (smaller effects need far larger trials);
      pp = material used per patient enrolled; bio = benefits from biomarker selection (technology with ['bio']). */
   var X = {
-    knife: { d: 1.3 }, sweeps: { d: 0.6 }, ether: { d: 1.0 }, caustic: { d: 0.4, pp: { reagents: 0.2 } }, surgery: { d: 1.2 }, gastrectomy: { d: 0.9 }, mastectomy: { d: 1.0 }, coleytox: { d: 0.35, pp: { reagents: 0.5 } },
+    knife: { d: 1.3 }, sweeps: { d: 0.6 }, ether: { d: 1.0 }, caustic: { d: 0.4 }, surgery: { d: 1.2 }, gastrectomy: { d: 0.9 }, mastectomy: { d: 1.0 }, coleytox: { d: 0.35, pp: { reagents: 0.5 } },
     xray: { d: 1.0, pp: { tubes: 0.03 } }, oophorectomy: { d: 0.6 }, radium: { d: 0.9, pp: { radium: 0.01 } }, fraction: { d: 0.9, pp: { tubes: 0.02 } },
     smear: { d: 0.35, pp: { sections: 0.3 } }, thoracic: { d: 0.8 }, adt: { d: 0.9 }, mustine: { d: 0.6, pp: { reagents: 3 } },
     antifolate: { d: 0.7, pp: { compounds: 0.03 } }, megavolt: { d: 0.7, pp: { isotopes: 0.004 } }, tobacco: { d: 0.25, pp: { data: 2 } },
