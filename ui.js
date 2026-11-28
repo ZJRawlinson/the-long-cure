@@ -20,7 +20,7 @@
   var DEFAULT_THEORY = 'Cancer is an excess of black bile (Galen, second century).';
   var WHOLE = { patients: 1 };
   var SIZE_NAMES = ['Small', 'Standard', 'Large'];
-  var LAB_KINDS = { luck: 1, jump: 1, grant: 1, review: 1, freezer: 1, poster: 1, pub: 1, honour: 1 };
+  var LAB_KINDS = { luck: 1, jump: 1, grant: 1, review: 1, freezer: 1, poster: 1, pub: 1, honour: 1, anomaly: 1 };
   var NB = window.Notebook;
   var DESIGN_FX = { sigma: 1, enrol: 1, nmult: 1, slot: 1, auto: 1, p1: 1, bio: 1 };
   var BG = { light: '#f5f1e8', dark: '#151412' };   // must match --paper in style.css
@@ -394,7 +394,8 @@
       else setText(row.cap, cap === Infinity ? '' : '/ ' + E.fmt(cap) + (full ? ' full' : ''));
       setClass(row.cap, 'full', full);
       setClass(row.tr, 'is-full', full);
-      setText(row.rate, zero ? '' : (rt > 0 ? '+' : '') + fmtSmall(rt) + '/s');
+      if (r.rare) { var arr = E.anomalyRate(state); setText(row.rate, arr ? '1 per ' + E.fmtTime(1 / arr) : ''); }
+      else setText(row.rate, zero ? '' : (rt > 0 ? '+' : '') + fmtSmall(rt) + '/s');
       setClass(row.rate, 'neg', rt < 0 && !zero);
     });
     setHidden(el.resBox, !any);
@@ -759,10 +760,20 @@
   function researchSig() {
     var n = 0, k; for (k in state.tech) n++;
     return techList().map(function (t) { return t.id; }).join(',') + '|r:' + E.rumours(state).map(function (t) { return t.id; }).join(',') +
-      '|' + n + (open.disc ? '+' : '-');
+      '|' + n + (open.disc ? '+' : '-') + '|a:' + (E.insightVisible(state) ? Object.keys(state.insight).join(',') : '-');
+  }
+  function insightsHtml() {
+    if (!E.insightVisible(state)) return '';
+    var h = ['<h2 class="sec">Anomalies</h2><p class="note">Results that do not fit. They arrive slowly whatever you do, faster with the facilities that read tumours closely: about one every <span data-f="arate"></span>. Each insight lasts the rest of this run; unspent anomalies are worth citations when you publish.</p>'];
+    D.INSIGHTS.forEach(function (x) {
+      var got = !x.repeat && state.insight[x.id];
+      h.push('<button type="button" class="item insight" data-act="insight" data-id="' + x.id + '"' + (got ? ' disabled' : '') + '><span class="row"><span class="name">' + esc(x.name) + (got ? ' <span class="tag">done</span>' : '') + '</span> ' +
+        '<span class="cost">' + (got ? '' : x.cost + ' ' + plural(x.cost, 'anomaly', 'anomalies')) + '</span></span><span class="flav">' + esc(x.text) + '</span></button>');
+    });
+    return h.join('');
   }
   function buildResearch() {
-    var h = [], list = techList(), owned = ownedTechs(), rum = E.rumours(state);
+    var h = [insightsHtml()], list = techList(), owned = ownedTechs(), rum = E.rumours(state);
     if (!list.length) h.push('<p class="note">' + (owned.length ? 'Nothing further to study for now.' : 'Nothing to study yet.') + '</p>');
     list.forEach(function (t) {
       var tx = E.techText(t.id), fx = E.effectText(t);
@@ -797,7 +808,8 @@
     return h.join('');
   }
   function collectResearch(root) {
-    var r = { techs: {}, rum: [] }, list = root.querySelectorAll('[data-act="tech"]'), i;
+    var r = { techs: {}, rum: [], ins: {}, arate: root.querySelector('[data-f="arate"]') }, list = root.querySelectorAll('[data-act="tech"]'), i;
+    var il = root.querySelectorAll('[data-act="insight"]'); for (i = 0; i < il.length; i++) r.ins[il[i].getAttribute('data-id')] = il[i];
     for (i = 0; i < list.length; i++) { var f = fields(list[i]); r.techs[list[i].getAttribute('data-id')] = { el: list[i], f: f, p: partsOf(f.cost) }; }
     var rum = E.rumours(state);
     list = root.querySelectorAll('[data-rumour]');
@@ -808,6 +820,8 @@
   function updateResearch(F) {
     ensure('research', researchSig(), buildResearch, collectResearch);
     var r = refs.research, rates = F.net;
+    if (r.arate) { var ar = E.anomalyRate(state); setText(r.arate, ar ? E.fmtTime(1 / ar) : 'never, yet'); }
+    D.INSIGHTS.forEach(function (x) { var b = r.ins[x.id]; if (b) setDisabled(b, (!x.repeat && state.insight[x.id]) || (state.res.anomalies || 0) < x.cost); });
     for (var id in r.techs) {
       var t = E.tech(id), x = r.techs[id];
       if (!t) continue;
@@ -1286,7 +1300,7 @@
     var c = E.citations(state), g = state.legacy, h = [], slots = E.slots(state), avail = pubAvail(), team = pubm.team;
     var sv = E.survival(state).overall;
     var rows = [['Furthest era: ' + D.ERAS[state.era].name, 3 * state.era * state.era], ['Therapies in practice', 1.5 * E.approvedCount(state)],
-      ['Deaths averted (' + pct(sv) + ')', 250 * sv * sv], ['Posters, papers and reviews', c.bonus]];
+      ['Deaths averted (' + pct(sv) + ')', 250 * sv * sv], ['Posters, papers and reviews', c.bonus - Math.floor(state.res.anomalies || 0) * D.ANOMALY.cites], ['Unspent anomalies (' + E.fmtInt(state.res.anomalies || 0) + ')', Math.floor(state.res.anomalies || 0) * D.ANOMALY.cites]];
     if (state.won) rows.push(['The last ward', 150]);
     h.push('<p>Publishing ends this run. The institution, its staff, its stores and its discoveries stay behind in ' + E.year(state) + '; you begin again in 1543 with a new notebook. What you keep is your name: citations, collaborators and your title.</p>');
     h.push('<table class="gain"><tbody>');
@@ -1751,6 +1765,7 @@
     else if (act === 'unqueue') E.dequeue(state, +b.getAttribute('data-i'));
     else if (act === 'nhs') showNhs(id);
     else if (act === 'endow') E.endow(state, id);
+    else if (act === 'insight') E.buyInsight(state, id);
     else if (act === 'op-yes') E.opAccept(state, +id);
     else if (act === 'op-no') E.opDecline(state, +id);
     else if (act === 'pub-open') openPublish();

@@ -27,6 +27,7 @@
   function reindex() {
     idx = { tech: {}, bld: {}, ther: {}, res: {}, craft: {}, type: {}, job: {}, craftByOut: {}, collab: {} };
     (D.COLLABS || []).forEach(function (c) { idx.collab[c.id] = c; });
+    idx.insight = {}; (D.INSIGHTS || []).forEach(function (x) { idx.insight[x.id] = x; });
     IMG = {}; (D.IMAGING || []).forEach(function (id) { IMG[id] = 1; });
     D.TECHS.forEach(function (t) { idx.tech[t.id] = t; });
     D.BUILDINGS.forEach(function (b) { idx.bld[b.id] = b; });
@@ -56,7 +57,7 @@
   E.newState = function (now, legacy) {
     var s = { v: SAVE_VERSION, t: now || 0, played: 0, era: 0, res: {}, bld: {}, tech: {}, ther: {}, seen: {}, rev: {},
       made: {}, jobs: {}, vis: {}, pop: 0, popT: 0, log: [], ev: {}, nextEv: 300, seed: ((now || 1) >>> 0) || 1, clicks: 0,
-      won: false, wonAt: 0, startedAt: now || 0, legacy: legacy || E.newLegacy(), lab: newLab(), queue: [] };
+      won: false, wonAt: 0, startedAt: now || 0, legacy: legacy || E.newLegacy(), lab: newLab(), queue: [], insight: {}, anomT: 0 };
     D.RES.forEach(function (r) { s.res[r.id] = 0; });
     E.log(s, 'era', D.ERAS[0].intro);
     startRun(s);
@@ -76,7 +77,7 @@
       for (var vt in s.tech || {}) s.vis['t.' + vt] = 1;
       f.vis = s.vis;
     }
-    ['res', 'bld', 'tech', 'ther', 'seen', 'rev', 'made', 'jobs', 'ev', 'vis'].forEach(function (g) { if (!f[g] || typeof f[g] !== 'object' || Array.isArray(f[g])) f[g] = {}; });
+    ['res', 'bld', 'tech', 'ther', 'seen', 'rev', 'made', 'jobs', 'ev', 'vis', 'insight'].forEach(function (g) { if (!f[g] || typeof f[g] !== 'object' || Array.isArray(f[g])) f[g] = {}; });
     if (!Array.isArray(f.log)) f.log = [];
     D.RES.forEach(function (r) { if (typeof f.res[r.id] !== 'number' || !isFinite(f.res[r.id]) || f.res[r.id] < 0) f.res[r.id] = 0; });
     for (var r in f.res) if (!idx.res[r]) delete f.res[r];
@@ -170,6 +171,7 @@
       if (tu > 1 && t.era <= 1) a *= tu;
       apply(t.fx, a !== 1 ? boost(a) : null);
     }
+    for (var iid in (s.insight || {})) { var ins = idx.insight[iid]; if (ins && ins.fx) apply(ins.fx, null); }
     var pair = E.pair(s);
     team.forEach(function (cid) {
       var c = idx.collab[cid]; if (!c || !c.fx) return;
@@ -585,6 +587,7 @@
     advanceTrials(s, dt);
     E.checkDiscoveries(s);
     labTick(s, dt);
+    anomalyTick(s, dt);
     E.runQueue(s);
     E.checkHonours(s);
     s.nextEv -= dt;
@@ -672,7 +675,7 @@
      repeated short ones (checked with tools/bot.js: about 6 an hour for a run written up in The Cell, 16 for a win). */
   E.citations = function (s) {
     var sv = E.survival(s).overall, n = E.approvedCount(s);
-    var base = 3 * s.era * s.era + 1.5 * n + 250 * sv * sv + (s.won ? 150 : 0), bonus = s.lab.cites || 0;
+    var base = 3 * s.era * s.era + 1.5 * n + 250 * sv * sv + (s.won ? 150 : 0), bonus = (s.lab.cites || 0) + Math.floor(s.res.anomalies || 0) * ((D.ANOMALY || {}).cites || 0);
     var credit = E.hasCollab(s, 'franklin') && !E.grudge(s) ? D.LEGACY.franklinCredit : 1;
     return { base: base, bonus: bonus, credit: credit, mult: D.LEGACY.citeMult || 1, total: Math.round((base + bonus) * credit * (D.LEGACY.citeMult || 1)) };
   };
@@ -781,6 +784,31 @@
       if (r.furthest == null || x.year > r.furthest) r.furthest = x.year;
     });
     return r;
+  };
+
+  // ── anomalies: a slow trickle from the Targets era on, spent on insights
+  E.anomalyRate = function (s) { // anomalies per second
+    var A = D.ANOMALY; if (!A || s.era < A.era) return 0;
+    var f = 1, b; for (b in A.boost) f += (s.bld[b] || 0) * A.boost[b];
+    f = Math.min(f, A.boostCap || 1.5);   // facilities help, but it stays a trickle
+    for (b in A.techBoost) if (s.tech[b]) f *= A.techBoost[b];
+    return f / A.every;
+  };
+  function anomalyTick(s, dt) {
+    var r = E.anomalyRate(s); if (!r) return;
+    s.anomT = (s.anomT || 0) + r * dt;
+    while (s.anomT >= 1) {
+      s.anomT -= 1; s.res.anomalies = (s.res.anomalies || 0) + 1; s.seen.anomalies = 1;
+      if (!s.seen.anom_first) { s.seen.anom_first = 1; E.log(s, 'anomaly', D.ANOMALY.first); }
+      else E.log(s, 'anomaly', 'Anomaly. ' + pick(s, D.ANOMALY.lines));
+    }
+  }
+  E.insightVisible = function (s) { return s.era >= (D.ANOMALY || {}).era || (s.res.anomalies || 0) > 0; };
+  E.buyInsight = function (s, id) {
+    var x = idx.insight[id]; if (!x || (!x.repeat && s.insight[id]) || (s.res.anomalies || 0) < x.cost) return false;
+    s.res.anomalies -= x.cost;
+    if (x.repeat) addKnow(s, 600); else { s.insight[id] = 1; dirty(s); }
+    return true;
   };
 
   // ── lab life: grants, Reviewer 2, freezers, jumping genes, serendipity and posters

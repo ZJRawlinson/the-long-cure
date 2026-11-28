@@ -129,6 +129,36 @@
     posterTher: [1, 3, 6, 10, 15, 22, 30, 40, 50]
   };
 
+  /* Anomalies: a rare resource from the Targets era on. Results that do not fit: exceptional responders, spontaneous
+     regressions, effects far outside the beam. They arrive slowly whatever you do, a little faster with the facilities that
+     read tumours closely, and are spent on one-off insights for the run. Unspent ones are worth citations when you publish. */
+  D.ANOMALY = {
+    era: 5,                   // first era in which they arrive
+    every: 1200,              // seconds per anomaly, at base
+    boost: { singlecell: 0.01, seqcore: 0.005, massspec: 0.01 },   // per building: rate +1% / +0.5% / +1%
+    boostCap: 1.5,            // facilities can raise the rate by half at most
+    techBoost: { spatial: 1.1, atlas: 1.15, sc_proteomics: 1.15 },
+    cites: 1,                 // citations per unspent anomaly at publication (before the publication multiplier)
+    lines: [
+      'An exceptional responder: in a trial that failed, one patient\u2019s cancer disappears.',
+      'A tumour that should have grown has not, and nobody can say why.',
+      'A metastasis far outside the radiotherapy beam shrinks along with the target.',
+      'Two patients with the same mutation respond in opposite ways to the same drug.',
+      'A cell line behaves in the dish exactly as the patient\u2019s tumour did not.',
+      'A biopsy holds two cancers, unrelated, side by side.',
+      'A tumour regresses after a high fever, as Coley\u2019s patients sometimes did.'
+    ],
+    first: 'The first anomaly: a result that does not fit. Exceptional responders, spontaneous regressions and effects outside the beam are real and rare. Everson and Cole gathered 176 spontaneous regressions from the literature of 1900 to 1965; in 2012 sequencing one exceptional responder\u2019s bladder cancer found a TSC1 mutation that explained her response to everolimus.'
+  };
+  D.INSIGHTS = [
+    { id: 'responders', name: 'Exceptional responders', cost: 5, fx: [['p1', 0.15]], text: 'Learn from the patients who responded when no one else did. Phase I success +15%.' },
+    { id: 'outliers', name: 'Outlier analysis', cost: 6, fx: [['r', 'data', 1.5]], text: 'Stop discarding the points that do not fit. Data \u00d71.5.' },
+    { id: 'abscopal', name: 'The abscopal effect', cost: 8, fx: [['r', 'knowledge', 1.25]], text: 'Named by R. H. Mole in 1953: treat one tumour, and another responds. Knowledge \u00d71.25.' },
+    { id: 'regression', name: 'Spontaneous regression', cost: 10, fx: [['nmult', 0.8]], text: 'If some tumours retreat by themselves, smaller trials can tell the difference. Trials need 20% fewer patients.' },
+    { id: 'paradigm', name: 'A paradigm shift', cost: 15, fx: [['slot', 1]], text: 'Enough anomalies and the old theory gives way. +1 concurrent trial.' },
+    { id: 'notebook', name: 'Write it up', cost: 1, repeat: true, text: 'One anomaly, written up: ten minutes\u2019 worth of knowledge at once.' }
+  ];
+
   /* Honours: earned once, kept for good, each worth a few citations. Hidden ones show as ??? until earned.
      test(s, E, ctx): ctx.pub is true while a run is being published (s is the run that is ending). */
   D.HONOURS = [
@@ -155,7 +185,8 @@
     { id: 'pair', hidden: true, name: 'A structure for deoxyribose nucleic acid', text: 'Publish with Watson and Crick together.', test: function (s, E, c) { return !!(c && c.pub && E.pair(s)); } },
     { id: 'revisions', hidden: true, name: 'Minor revisions', text: 'Satisfy Reviewer 2 after four rounds.', test: function (s) { return (s.lab.maxRound || 0) >= 4; } },
     { id: 'freezer', hidden: true, name: 'Lessons in refrigeration', text: 'Lose stock to three freezer failures in one run.', test: function (s) { return (s.lab.freezes || 0) >= 3; } },
-    { id: 'alone', hidden: true, name: 'Single author', text: 'Win with no collaborators.', test: function (s, E) { return !!s.won && E.team(s).length === 0; } }
+    { id: 'alone', hidden: true, name: 'Single author', text: 'Win with no collaborators.', test: function (s, E) { return !!s.won && E.team(s).length === 0; } },
+    { id: 'kuhn', name: 'The structure of scientific revolutions', text: 'Bring about a paradigm shift with anomalies.', test: function (s) { return !!(s.insight && s.insight.paradigm); } }
   ];
   D.HONOUR_CITES = 10;
 

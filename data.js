@@ -59,6 +59,7 @@
     { id: 'antibodies', name: 'Antibodies', era: 4, cap: null, hue: 205, crafted: true },
     // era 5
     { id: 'seq', name: 'Sequence (Gb)', era: 5, cap: 100, hue: 260 },
+    { id: 'anomalies', name: 'Anomalies', era: 5, cap: null, hue: 50, rare: true },   // results that do not fit; trickle in slowly (collab.js D.ANOMALY)
     { id: 'biologics', name: 'Biologics', era: 5, cap: null, hue: 180, crafted: true },
     // era 6
     { id: 'vectors', name: 'Viral vectors', era: 6, cap: null, hue: 345, crafted: true },
