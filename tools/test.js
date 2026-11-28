@@ -197,4 +197,11 @@ test('anomalies trickle in from the Targets era and buy insights', function () {
   var c = E.citations(s); assert.ok(c.bonus >= Math.floor(s.res.anomalies));
   var n2 = E.publish(s, [], null, 2); assert.deepStrictEqual(n2.insight, {}); assert.strictEqual(n2.res.anomalies, 0);
 });
+test('philosophy-of-science honours and insights', function () {
+  var s = E.newState(1); s.clicks = 999; E.observe(s); E.tick(s, 0.1); assert.ok(s.legacy.honours.bacon);
+  s.lab.fails = 10; s.lab.failMax = 5; E.tick(s, 0.1); assert.ok(s.legacy.honours.popper); assert.ok(s.legacy.honours.ioannidis);
+  var t = E.newState(1); t.tech.lind = 1; to(t, 1); var h = E.therapy('knife'); t.tech.pare = 1; t.ther.knife = { ph: 0, st: 0, fails: 4, got: 0, n: 0, eu: 0, sz: 1 };
+  var n0 = E.trialInfo(t, h).sizes[1].n; t.insight.lakatos = 1; E.dirty(t);
+  assert.ok(E.trialInfo(t, h).sizes[1].n < n0, 'Lakatos shrinks trials after failures');
+});
 console.log(n + ' tests passed');
