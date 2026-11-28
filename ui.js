@@ -517,7 +517,7 @@
     return eraGroups(D.BUILDINGS.filter(function (b) { return E.buildingVisible(state, b); }), function (b) { return b.era; });
   }
   function workSig() {
-    var g = workGroups(), s = 'e' + state.era + '|c:';
+    var g = workGroups(), s = 'e' + state.era + '|m' + (state.seen.fold_make === 2 ? '-' : '+') + '|c:';
     D.CRAFTS.forEach(function (c) { if (E.craftVisible(state, c)) s += c.id + ','; });
     s += '|cur:' + g.cur.map(function (b) { return b.id; }).join(',');
     g.eras.forEach(function (e) { s += '|' + e + (foldOpen('fold_w', e) ? '+' : '-') + ':' + g.by[e].map(function (b) { return b.id; }).join(','); });
@@ -526,8 +526,12 @@
   function buildWork() {
     var h = [], g = workGroups(), crafts = D.CRAFTS.filter(function (c) { return E.craftVisible(state, c); });
     if (crafts.length) {
-      h.push('<h2 class="sec">Making</h2><p class="note">Each one made teaches the next: the cost falls with every unit, to a floor.</p>');
-      crafts.forEach(function (c) { h.push(craftHtml(c)); });
+      var mk = state.seen.fold_make !== 2;   // open unless the player folded it away
+      h.push('<h2 class="sec"><button type="button" class="sec-tog" data-act="fold" data-key="fold_make" aria-expanded="' + mk + '">Making ' + (mk ? '\u25be' : '\u25b8') + '</button></h2>');
+      if (mk) {
+        h.push('<p class="note">Each one made teaches the next: the cost falls with every unit, to a floor.</p>');
+        crafts.forEach(function (c) { h.push(craftHtml(c)); });
+      }
     }
     if (g.cur.length || g.eras.length) h.push('<h2 class="sec">Institutions</h2>');
     if (g.cur.length) {
