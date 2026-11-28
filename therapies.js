@@ -78,6 +78,7 @@
   H('stampede', 6, 2016, 'Docetaxel with hormone therapy', 'taxanes', 0.8, { prostate: 0.04 }, { trial: 'STAMPEDE' });
   H('pacific', 6, 2017, 'Durvalumab after chemoradiotherapy', 'pd1', 0.9, { lung: 0.04 }, { trial: 'PACIFIC' });
   H('kn189', 6, 2018, 'Pembrolizumab with chemotherapy for lung cancer', 'pd1', 0.9, { lung: 0.05 }, { trial: 'KEYNOTE-189' });
+  H('bispec2', 6, 2022, 'Bispecifics for myeloma and small-cell lung cancer', 'bispecific', 1, { blood: 0.06, lung: 0.02 }, { trial: 'MajesTEC-1 and DeLLphi-304' });
   H('arpis', 6, 2011, 'Abiraterone and enzalutamide', 'arpi', 0.7, { prostate: 0.12 });
   H('cart19', 6, 2017, 'CD19 and BCMA CAR-T cells', 'car_t', 1, { child: 0.25, blood: 0.12 });
   H('btki', 6, 2013, 'Ibrutinib and venetoclax', 'btk', 0.8, { blood: 0.10 });
@@ -100,6 +101,7 @@
   H('flashrt', 7, 2032, 'FLASH radiotherapy', 'flash', 1, { brain: 0.15, child: 0.15, lung: 0.10, other: 0.08 }, { spec: true });
   H('localgel', 7, 2033, 'pH-triggered local chemotherapy', 'hydrogel', 0.8, { uppergi: 0.10, hpb: 0.10, bowel: 0.06, gyn: 0.06 }, { spec: true });
   H('alphaconj', 7, 2033, 'Actinium-225 antibody conjugates', 'alpha_conj', 1, { blood: 0.15, prostate: 0.10, other: 0.06 }, { spec: true });
+  H('carnk', 7, 2031, 'Off-the-shelf CAR-NK cells', 'car_nk', 0.8, { blood: 0.10, child: 0.08, solid: 0.04 }, { spec: true });
   H('invivocar', 7, 2034, 'In vivo CAR-T', 'in_vivo', 1.2, { solid: 0.30, blood: 0.80, child: 0.80 }, { spec: true });
   H('gliomacar', 7, 2035, 'Locoregional CAR-T for glioma', 'bbb', 1.2, { brain: 0.85, child: 0.50 }, { spec: true });
   H('earlydetect', 7, 2036, 'Universal early detection', 'detection', 1.5, { all: 0.50 }, { spec: true });

@@ -156,5 +156,9 @@
   h("stampede", "STAMPEDE added arms to one running trial instead of starting new ones. In 2,962 men starting hormone therapy for prostate cancer, adding docetaxel raised median survival from 71 to 81 months.");
   h("pacific", "In 713 patients with stage III lung cancer that chemoradiotherapy had held in check, a year of durvalumab raised median progression-free survival from 5.6 to 16.8 months.");
   h("kn189", "Pembrolizumab added to platinum and pemetrexed for untreated non-squamous lung cancer, in 616 patients, cut the risk of death by half (hazard ratio 0.49) in the first report.");
+  h("bispec2", "One arm of the antibody holds a T cell, the other a cancer cell. Teclistamab, against BCMA, was approved in October 2022 after 62% of 110 heavily treated patients with myeloma responded. Tarlatamab, against DLL3, followed in May 2024 for small-cell lung cancer; in a randomised trial it raised median survival from 8.3 to 13.6 months.");
+  t("car_nk", "Projected; builds on cord-blood CD19 CAR-NK cells, MD Anderson, NEJM, 2020",
+    "Natural killer cells from donated cord blood, given a CD19 receptor and a gene for IL-15, were infused into 11 patients with relapsed lymphoma or leukaemia: 8 responded, 7 completely, with no cytokine release syndrome, neurotoxicity or graft-versus-host disease. Unlike T cells, one donor\u2019s NK cells can treat many patients. Projected here: CAR-NK cells kept frozen and given the day they are needed.");
+  h("carnk", "Projected. Natural killer cells do not need to match the patient\u2019s tissue type, so one batch made from a single cord blood could treat dozens; the question is whether they last long enough in the body to keep a cancer away.");
   if (typeof module === 'object' && module.exports) module.exports = X;
 })(typeof globalThis !== 'undefined' ? globalThis : (typeof self !== 'undefined' ? self : this));
