@@ -1487,7 +1487,7 @@
       '<div class="btns"><button type="button" data-act="m-reset">Yes, erase everything</button><button type="button" data-act="m-reset-no">Cancel</button></div>');
     h.push('</div><div class="menu-sec"><h3>About</h3>' +
       '<p><a class="ext" href="' + esc(D.DONATE.url) + '" target="_blank" rel="noopener noreferrer">Donate to ' + esc(D.DONATE.name) + ' \u2197</a></p>' +
-      '<p>Everything before \u2018The Frontier\u2019 is drawn from the historical record. The Frontier is speculation. How much each therapy helps, and the count of deaths averted, are game numbers chosen so that a full game ends near 98%; they are not clinical estimates. This is a game, not medical advice.</p>' +
+      '<p>Everything before \u2018The Frontier\u2019 is drawn from the historical record. The Frontier is speculation. This is a game, not medical advice.</p>' +
       '<p class="note" id="m-version" data-act="m-ver">The Long Cure, version ' + VERSION + '</p>' +
       (m.devMsg ? '<p class="note" id="m-devmsg">' + esc(m.devMsg) + '</p>' : '') + '</div>');
     return h.join('');
