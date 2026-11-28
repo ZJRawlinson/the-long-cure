@@ -79,6 +79,7 @@
   H('pacific', 6, 2017, 'Durvalumab after chemoradiotherapy', 'pd1', 0.9, { lung: 0.04 }, { trial: 'PACIFIC' });
   H('kn189', 6, 2018, 'Pembrolizumab with chemotherapy for lung cancer', 'pd1', 0.9, { lung: 0.05 }, { trial: 'KEYNOTE-189' });
   H('bispec2', 6, 2022, 'Bispecifics for myeloma and small-cell lung cancer', 'bispecific', 1, { blood: 0.06, lung: 0.02 }, { trial: 'MajesTEC-1 and DeLLphi-304' });
+  H('tebentafusp', 6, 2022, 'Tebentafusp for uveal melanoma', 'bispecific', 0.8, { other: 0.02 }, { trial: 'IMCgp100-202' });
   H('arpis', 6, 2011, 'Abiraterone and enzalutamide', 'arpi', 0.7, { prostate: 0.12 });
   H('cart19', 6, 2017, 'CD19 and BCMA CAR-T cells', 'car_t', 1, { child: 0.25, blood: 0.12 });
   H('btki', 6, 2013, 'Ibrutinib and venetoclax', 'btk', 0.8, { blood: 0.10 });
