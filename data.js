@@ -169,8 +169,9 @@
     { id: 'furnace', name: 'Glass furnace', era: 0, req: 'glassmaking', cost: { coin: 70, fuel: 30 }, ratio: 1.35, boost: { glassmaker: 0.25 }, text: 'A beehive of brick that holds its heat overnight.' },
     { id: 'papermill', name: 'Paper mill', era: 0, req: 'printing', cost: { coin: 60 }, ratio: 1.3, out: { paper: 0.08 }, cap: { paper: 40 }, text: 'Rags beaten to pulp by a water wheel.' },
     { id: 'library', name: 'Library', era: 0, req: 'printing', cost: { coin: 80, paper: 30 }, ratio: 1.3, cap: { knowledge: 70, notes: 40 }, boost: { scholar: 0.1 }, text: 'Printed books, chained to the desks.' },
-    { id: 'infirmary', name: 'Infirmary', era: 0, req: 'casebook', cost: { coin: 50, notes: 30 }, ratio: 1.3, cap: { patients: 8 }, boost: { physician: 0.15 }, out: { patients: 0.02 }, text: 'Six beds and a nursing sister.' },
+    { id: 'infirmary', name: 'Infirmary', era: 0, req: null, cost: { coin: 50, notes: 30 }, ratio: 1.3, cap: { patients: 8 }, boost: { physician: 0.15 }, out: { patients: 0.02 }, text: 'Six beds and a nursing sister.' },
     // era 1
+    { id: 'dispensary', name: 'Dispensary', era: 1, req: 'lind', cost: { coin: 500 }, ratio: 1.3, out: { patients: 0.05 }, text: 'Free advice and medicine for the poor, paid for by subscribers. London\u2019s General Dispensary opened in Aldersgate Street in 1770.' },
     { id: 'college', name: 'College', era: 1, req: 'royal_society', cost: { coin: 600, knowledge: 100 }, ratio: 1.25, house: 3, text: 'Rooms for Fellows, a hall and a laboratory in the cellar.' },
     { id: 'coffeehouse', name: 'Coffee house', era: 1, req: 'royal_society', cost: { coin: 300 }, ratio: 1.3, out: { notes: 1 }, boost: { philosopher: 0.08 }, text: 'Where experiments are argued over before they are published.' },
     { id: 'lectures', name: 'Public lecture series', era: 1, req: 'royal_society', cost: { knowledge: 300 }, ratio: 1.22, out: { coin: 1.2 }, text: 'Knowledge, sold by subscription.' },
