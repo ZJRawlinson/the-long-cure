@@ -222,11 +222,11 @@
   T('htlv', 4, 1980, 'A human retrovirus', 7, { cells: 300, data: 2000 }, ['reverse_transcriptase'], [['r', 'data', 1.2]], { cause: 'Human T-cell leukaemia virus HTLV-1 (Poiesz, Gallo)', theory: 'Some human cancers are caused by viruses (Gallo; Hinuma and Yoshida).',
     rv: { res: { cells: 200 } }, hint: 'In a lymphocyte culture from a patient with a rare skin lymphoma, a particle that looks like a tumour virus of mice turns up. Is it in every such patient?' });
   T('pd1', 6, 2014, 'PD-1 blockade', 1, { biologics: 1400 }, [], []);
-  T('oncolytic', 6, 2015, 'Oncolytic viruses', 9, { vectors: 300, biologics: 900 }, ['pd1'], [['j', 'vectorlab', 1.3]], { big: true });
+  T('oncolytic', 6, 2015, 'Oncolytic viruses', 9, { biologics: 900, celllines: 600 }, ['pd1'], [['j', 'manufacturer', 1.3]], { big: true });
   T('ldct', 6, 2011, 'Low-dose CT screening', 1.5, { patients: 8e5 }, [], []);
   T('arpi', 6, 2011, 'Androgen-receptor pathway inhibitors', 2, { compounds: 80000 }, [], []);
   T('deep_learning', 6, 2012, 'Deep learning', 2.5, { compute: 4.8e5 }, [], []);
-  T('crispr', 6, 2012, 'CRISPR–Cas9', 3, { enzymes: 80000 }, [], [['j', 'molbio', 2], ['craft', 'vector', 0.7]], { big: true });
+  T('crispr', 6, 2012, 'CRISPR–Cas9', 3, { enzymes: 80000 }, [], [['j', 'molbio', 2], ['craft', 'dose', 0.85]], { big: true });
   T('car_t', 6, 2017, 'CAR-T cells', 4, { antibodies: 9600, celllines: 1.3e5 }, ['car_concept'], [], { big: true });
   T('btk', 6, 2013, 'BTK and BCL-2 inhibitors', 5, { compounds: 96000 }, [], []);
   T('parp', 6, 2014, 'PARP inhibitors', 6, { compounds: 96000 }, ['synthetic_lethality'], []);
@@ -267,9 +267,9 @@
   T('flash', 7, 2032, 'FLASH radiotherapy', 9, { power: 8000, compute: 1e6 }, [], [], { spec: true });
   T('hydrogel', 7, 2032, 'Tumour-responsive hydrogels', 7, { compounds: 1e5, designs: 150 }, ['ai_design'], [], { spec: true });
   T('alpha_conj', 7, 2033, 'Alpha-emitting antibody conjugates', 11, { biologics: 3000, isotopes: 6000 }, ['radioligand', 'radioimmuno'], [], { spec: true });
-  T('engov', 7, 2033, 'Engineered oncolytic viruses', 8, { vectors: 800, designs: 90 }, ['oncolytic', 'ai_design'], [['craft', 'vector', 0.7]], { spec: true });
+  T('engov', 7, 2033, 'Engineered oncolytic viruses', 8, { biologics: 1500, designs: 90 }, ['oncolytic', 'ai_design'], [['j', 'manufacturer', 1.2]], { spec: true });
   T('car_nk', 7, 2031, 'CAR-NK cells', 6, { doses: 600, celllines: 1e5 }, ['car_t'], [['craft', 'dose', 0.8]], { spec: true });
-  T('in_vivo', 7, 2034, 'In vivo CAR-T', 14, { vectors: 720, mrna: 2900 }, ['allogeneic', 'lnp'], [['craft', 'dose', 0.3]], { spec: true });
+  T('in_vivo', 7, 2034, 'In vivo CAR-T', 14, { mrna: 3600 }, ['allogeneic', 'lnp'], [['craft', 'dose', 0.3]], { spec: true });
   T('bbb', 7, 2035, 'Crossing the blood–brain barrier', 18, { doses: 2700, designs: 420 }, ['armoured'], [], { spec: true });
   T('detection', 7, 2036, 'Universal early detection', 22, { seq: 48000 }, ['liquid_biopsy', 'atlas'], [], { spec: true });
   T('interception', 7, 2038, 'Cancer interception', 26, { mrna: 11000, designs: 1100 }, ['detection', 'rapid_proteomics'], [], { spec: true });
