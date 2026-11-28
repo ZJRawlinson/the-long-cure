@@ -397,7 +397,8 @@ button.q { display: block; width: 100%; min-height: 34px; margin-top: -1px; padd
 .notice.queue li { display: flex; align-items: center; gap: 6px; font-size: 14px; padding: 1px 0; }
 .notice.queue .q-n { font-family: var(--mono); font-size: 12px; color: var(--muted); }
 .notice.queue .left { margin-left: auto; }
-.notice.queue .q-x { min-height: 32px; min-width: 36px; padding: 0 8px; text-align: center; }
+.notice.queue .q-x { min-height: 34px; padding: 0 10px; text-align: center; font-size: 13px; }
+button.q.on { border-style: solid; border-color: var(--accent); color: var(--accent); }
 
 /* publishing and collaborators (modal) */
 .collab-list > * + * { margin-top: 8px; }

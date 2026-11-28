@@ -53,7 +53,7 @@
   t("alphafold", "John Jumper, Demis Hassabis et al., DeepMind, 2020–21; Nobel, 2024",
     "At CASP14 in 2020 it predicted protein structures from sequence with accuracy competitive with experiment in most cases; 200 million followed. It gives one static shape, and its output correlated weakly or not at all with the effects of single mutations.");
   t("mrna_vaccine", "BioNTech and Pfizer; FDA emergency use authorisation, 11 Dec 2020",
-    "Nucleoside-modified mRNA in lipid nanoparticles prevented 95% of Covid-19 among 43,548 people: 8 cases against 162. Karikó, whose modification made it work, had struggled for funding, been demoted at Pennsylvania, and left for BioNTech in 2013.");
+    "Nucleoside-modified mRNA in lipid nanoparticles prevented 95% of Covid-19 among 43,548 people: 8 cases against 162. Karikó, whose modification with Drew Weissman made it work, had struggled for funding, been demoted at Pennsylvania, and left for BioNTech in 2013.");
   t("radioligand", "Endocyte and Novartis; VISION trial; Pluvicto, FDA, 23 March 2022",
     "Lutetium-177, bound to a molecule that seeks PSMA on prostate cancer cells, delivers beta radiation once a PET scan has shown the target. In 831 men with castration-resistant disease, median survival rose from 11.3 to 15.3 months; severe side effects rose too.");
   t("immunopeptidomics", "Bassani-Sternberg, Mann, Krackhardt et al., Munich, 2016",
@@ -89,7 +89,7 @@
   ev(6, 2014, "2014: Thyroid cancer diagnoses in South Korea, where ultrasound screening had become common, are reported to have risen fifteen-fold in two decades while deaths from it did not change: a national case of overdiagnosis.");
   ev(6, 2015, "2015: The International Agency for Research on Cancer classes processed meat as carcinogenic (Group 1) and red meat as probably so. Each daily 50 g of processed meat is estimated to raise the risk of bowel cancer by 18%.");
   ev(6, 2016, "2016: In his State of the Union address on 12 January, President Obama asks Vice-President Biden to lead a national Cancer Moonshot. In December Congress authorises $1.8 billion over seven years in the 21st Century Cures Act.");
-  ev(6, 2020, "2020: England’s lockdown from 16 March suspends cancer screening and defers routine diagnosis. Modellers estimate the delays will cause 3,291 to 3,621 extra deaths from breast, bowel, lung and oesophageal cancer in five years.");
+  ev(6, 2020, "2020: From March, England’s response to Covid-19 suspends cancer screening and defers routine diagnosis. Modellers estimate the delays will cause 3,291 to 3,621 extra deaths from breast, bowel, lung and oesophageal cancer in five years.");
   ev(6, 2020, "2020: On 17 November the World Health Organization launches a strategy to eliminate cervical cancer, below 4 cases per 100,000 women a year. Targets for 2030: 90% of girls vaccinated, 70% of women screened, 90% treated.");
   ev(6, 2021, "2021: In England, cervical cancer rates are 87% lower among young women offered the HPV vaccine at 12 or 13 than in unvaccinated cohorts: about 448 fewer cancers than expected by mid-2019.");
   ev(6, 2024, "2024: The International Agency for Research on Cancer estimates close to 20 million new cancers and 9.7 million cancer deaths worldwide in 2022. Lung cancer is the commonest and deadliest. It predicts 35 million cases by 2050.");
@@ -101,16 +101,16 @@
     "RFdiffusion (Watson, Baker and colleagues, 2023) generates new protein backbones and binders to order. Baker shared the 2024 Nobel Prize in Chemistry with Hassabis and Jumper. Projected here: binders designed against any tumour target as a matter of routine.");
   t("armoured", "Projected; builds on IL-18-secreting CD19 CAR-T cells, NEJM, 2025",
     "An armoured CAR-T cell also secretes a cytokine. In a phase 1 study, CD19 CAR-T cells secreting IL-18 were given to 21 lymphoma patients whose earlier CAR-T had failed: 81% responded, 52% completely. Projected here: armour that works in solid tumours.");
-  t("atlas", "Projected; builds on the Human Tumor Atlas Network, NCI, 2020",
-    "The NCI’s Human Tumor Atlas Network set out in 2020 to map tumours cell by cell, in three dimensions and over time, from first lesion to metastasis and resistance. Projected here: such an atlas kept for each patient and updated as the tumour changes.");
-  t("allogeneic", "Projected; builds on base-edited CAR7 T cells, London, 2023",
+  t("atlas", "Projected; builds on the Human Tumor Atlas Network, NCI, 2018",
+    "The NCI’s Human Tumor Atlas Network set out in 2018 to map tumours cell by cell, in three dimensions and over time, from first lesion to metastasis and resistance. Projected here: such an atlas kept for each patient and updated as the tumour changes.");
+  t("allogeneic", "Projected; builds on base-edited CAR7 T cells, London, NEJM, 2025",
     "Donor T cells base-edited at three genes, to spare the patient, each other and antibody treatment, were given to 11 patients with relapsed T-cell leukaemia; all were in remission at day 28 (phase 1). Projected here: such cells banked and given off the shelf.");
   t("pan_ras", "Projected; builds on daraxonrasib, FDA approval, August 2026",
     "Daraxonrasib inhibits active RAS, mutant or normal. In 500 patients with previously treated metastatic pancreatic cancer, median survival was 13.2 months against 6.7 on chemotherapy; FDA approval, 2026. Projected here: RAS inhibition used early and widely.");
   t("rapid_proteomics", "Projected; builds on melanoma immunopeptidomics, 2016",
     "Mass spectrometry can read the peptides a tumour displays on its HLA molecules: in 2016 it found 95,500 in melanoma samples, among them mutant ones that T cells recognised. Projected here: reading a tumour’s displayed antigens in an hour, at the bedside.");
   t("in_vivo", "Projected; builds on in vivo BCMA CAR-T in myeloma, Lancet, 2025",
-    "In 2025 one infusion of a lentiviral vector made CAR-T cells inside four patients with myeloma, with no cell manufacture or lymphodepleting chemotherapy; all responded. At 15 months one remained in remission. Projected here: cells made in the body that last.");
+    "In 2025 one infusion of a lentiviral vector made CAR-T cells inside four patients with myeloma, with no cell manufacture or lymphodepleting chemotherapy; all responded. Projected here: cells made in the body that last.");
   t("bbb", "Projected; builds on GD2 CAR-T cells for diffuse midline glioma, 2024",
     "In a Stanford phase 1 trial, GD2 CAR-T cells given into a vein and then the brain’s ventricles more than halved diffuse midline gliomas in 4 of 11 patients; one complete response passed 30 months. Projected here: cells that reliably reach brain tumours.");
   t("detection", "Projected; builds on the NHS-Galleri trial, NEJM, 2026",

@@ -21,7 +21,7 @@
   t("lensgrinding", "Hans Lipperhey, Middelburg, 1608",
     "On 2 October 1608 a spectacle maker asked the States General for a patent on a tube of two lenses for seeing far things as if near. It was refused, others claiming the same. The rival claim for Zacharias Janssen rests on his son’s word in 1655 and is doubted.");
   t("circulation", "William Harvey, London; printed Frankfurt, 1628",
-    "De motu cordis, 72 pages, argued from quantity: within an hour or two the heart puts out more blood than the whole body holds, so the blood cannot be newly made and used up. It must return to the heart and go round again.");
+    "De motu cordis, 72 pages, argued from quantity: within half an hour the heart puts out more blood than the whole body holds, so the blood cannot be newly made and used up. It must return to the heart and go round again.");
   t("compound_microscope", "Galileo Galilei; Giovanni Faber, Accademia dei Lincei, 1624–1625",
     "On 23 September 1624 Galileo sent Federico Cesi of the Lincei an occhialino, a small two-lens instrument for seeing minute things large; the flea, he reported, looked horrible. Faber named it the microscope in 1625.");
   t("lymphatics", "Gaspare Aselli, Milan, 1622; published 1627",
@@ -46,7 +46,7 @@
   t("micrographia", "Robert Hooke, Royal Society, London, 1665",
     "Sixty observations and 38 engraved plates of things seen through the microscope. In a thin slice of cork he found rows of little empty boxes, called them cells, and calculated 1,259,712,000 of them to the cubic inch.");
   t("leeuwenhoek", "Antoni van Leeuwenhoek, Delft, 1676",
-    "With single lenses he made himself, the best surviving one magnifying 266 times, he reported on 9 October 1676 over a million living animalcules in a drop of pepper-water. Hooke later confirmed it. He sent the Royal Society some 200 letters in fifty years.");
+    "With single lenses he made himself, the best surviving one magnifying 266 times, he reported on 9 October 1676 thousands of living animalcules in a drop of pepper-water, and in 1677 reckoned over a million. Hooke later confirmed it. He sent the Royal Society some 200 letters in fifty years.");
   t("hospital", "Jean Godinot, Reims, 1740; Middlesex Hospital, London, 1792",
     "A canon’s bequest founded a hospital for cancer patients at Reims in 1740; in 1779 it was made to leave the town, cancer being thought contagious. In London a ward of 12 beds opened in June 1792, endowed by Samuel Whitbread so patients could stay for life.");
   t("ramazzini", "Bernardino Ramazzini, Modena, 1700; Padua, 1713",
@@ -97,7 +97,7 @@
   t("virchow", "Rudolf Virchow, Pathological Institute, Berlin, 1858",
     "Twenty lectures, printed as Die Cellularpathologie, placed all disease in altered cells: omnis cellula e cellula. The proof that cells come only from cells was Robert Remak’s and went largely uncredited. Virchow wrongly held that cancers spread like a liquid.");
   t("staining", "F. Böhmer, 1865; E. Fischer, 1875; N. Wissowzky, Kazan, 1876",
-    "Haematoxylin with alum colours nuclei blue; eosin, a new synthetic dye, colours the rest pink. Wissowzky combined them, and the pair is still the routine stain of pathology. Koch found the tubercle bacillus with a methylene blue stain advised by Paul Ehrlich.");
+    "Haematoxylin with alum colours nuclei blue; eosin, a new synthetic dye, colours the rest pink. Wissowzky combined them, and the pair is still the routine stain of pathology. Koch found the tubercle bacillus with a methylene blue stain, soon improved by Paul Ehrlich.");
   t("germ_theory", "Robert Koch, Berlin, 24 March 1882",
     "Before the Berlin Physiological Society he showed that one bacillus, stained, grown in pure culture and inoculated into animals, causes tuberculosis. He had worked out the life cycle of the anthrax bacillus in 1876. Pasteur’s work on putrefaction came earlier.");
   t("antisepsis", "Joseph Lister, Glasgow Royal Infirmary, 1865–1867",
@@ -125,10 +125,10 @@
   h("mastectomy",
     "Halsted reported local recurrence in 3 of 50 patients. A randomised trial begun in 1971 found, after 25 years, no survival advantage over smaller operations, and the radical procedure was given up.");
   h("coleytox",
-    "Coley’s daughter collected some 1,200 treated cases and reported over 270 complete remissions of inoperable cancers, but the series was retrospective and uncontrolled; 6 deaths in 1,000 patients were laid to treatment.");
+    "Coley’s daughter, Helen Coley Nauts, later gathered more than a thousand treated cases and reported many remissions of inoperable cancers, but the series was retrospective and uncontrolled.");
 
   // Era 2 — world news
-  ev(2, 1809, "1809: On Christmas Day in Danville, Kentucky, Ephraim McDowell removes a 22-pound ovarian tumour from Jane Todd Crawford in 25 minutes, without anaesthetic. She goes home after 25 days and lives another 32 years.");
+  ev(2, 1809, "1809: On Christmas Day in Danville, Kentucky, Ephraim McDowell removes a 22½-pound ovarian tumour from Jane Todd Crawford in 25 minutes, without anaesthetic. She goes home after 25 days and lives another 32 years.");
   ev(2, 1832, "1832: Thomas Hodgkin describes seven patients with enlarged lymph glands and spleen in a paper titled On Some Morbid Appearances of the Absorbent Glands and Spleen. The disease later takes his name.");
   ev(2, 1842, "1842: Domenico Rigoni-Stern analyses the death registers of Verona for 1760 to 1839. Cancer of the womb is rare in nuns and commoner in married women; cancer of the breast the reverse. It is the first statistical study of cancer.");
   ev(2, 1845, "1845: John Hughes Bennett in Edinburgh and, six weeks later, Rudolf Virchow in Berlin each report a patient dead with an enlarged spleen and blood crowded with colourless cells. Virchow names the disease leukaemia in 1847.");

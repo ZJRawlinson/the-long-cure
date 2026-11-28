@@ -9,7 +9,7 @@
 
   // ───────── Era 5 · Targets (1980–2010): technologies
   t("hbv", "Baruch Blumberg; Maurice Hilleman, Merck; licensed 1981",
-    "Blumberg’s Australia antigen of 1965 proved to be the surface protein of the hepatitis B virus. Hilleman purified it from the plasma of carriers as Heptavax-B, the first subunit viral vaccine licensed in the United States. A yeast-made one came in 1986.");
+    "Blumberg’s Australia antigen of 1965 proved to be the surface protein of the hepatitis B virus. Hilleman purified it from the plasma of carriers as Heptavax-B, the first hepatitis B vaccine licensed in the United States. A yeast-made one came in 1986.");
   t("hpylori", "Barry Marshall and Robin Warren, Royal Perth Hospital, 1982",
     "Curved bacteria that Warren had seen in stomach biopsies grew only when culture plates were left in the incubator over Easter 1982. Of 100 patients biopsied, 58 carried them. Marshall later drank a culture and developed gastritis. Nobel Prize, 2005.");
   t("hpv", "Harald zur Hausen, M. Dürst, L. Gissmann, M. Boshart, 1983–84",
@@ -31,7 +31,7 @@
   t("atra", "Huang Meng-er, Wang Zhen-yi et al., Shanghai, 1988",
     "All-trans retinoic acid, which makes leukaemic cells mature, not die, put 23 of 24 patients with acute promyelocytic leukaemia into complete remission alone, the last with added cytarabine. Eight soon relapsed; arsenic trioxide later rescued such cases.");
   t("hts_tech", "Michael Boyd, US National Cancer Institute, April 1990",
-    "The NCI retired its mouse leukaemia screen in favour of 60 human tumour cell lines from nine cancer types, grown in 96-well plates and read with a protein dye. A compound’s pattern of activity across the panel proved to be a fingerprint of how it works.");
+    "The NCI retired its mouse leukaemia screen in favour of 60 human tumour cell lines in eight disease panels (breast and prostate were added later), grown in 96-well plates and read with a protein dye. A compound’s pattern of activity across the panel proved to be a fingerprint of how it works.");
   t("car_concept", "Gideon Gross, Tova Waks, Zelig Eshhar, Weizmann Institute, 1989",
     "Antibody variable regions were spliced onto the constant regions of the T-cell receptor. T cells given the chimera killed cells carrying the hapten TNP with no need for MHC matching. Kuwana, Kurosawa and colleagues had reported a similar chimera in 1987.");
   t("brca", "M.-C. King, Berkeley, 1990; M. Skolnick, Utah, 1994; M. Stratton, 1995",
@@ -55,7 +55,7 @@
   t("hallmarks", "Douglas Hanahan and Robert Weinberg, Cell, January 2000",
     "A review reduced cancer to six acquired capabilities: sustained growth signalling, evasion of growth suppressors, resistance to cell death, replicative immortality, angiogenesis, invasion and metastasis. A 2011 sequel added two more and two enabling traits.");
   t("hgp", "International consortium and Celera Genomics, 2001–2003",
-    "Drafts appeared in February 2001, the public consortium’s in Nature and Celera’s in Science. The public project was declared complete in April 2003 at $2.7 billion. The finished sequence held 20,000 to 25,000 genes; the draft had suggested about 35,000.");
+    "Drafts appeared in February 2001, the public consortium’s in Nature and Celera’s in Science. The public project was declared complete in April 2003 at $2.7 billion. The finished sequence held 20,000 to 25,000 genes; the drafts had suggested 30,000 to 40,000.");
   t("imatinib", "Brian Druker, Portland; Nicholas Lydon; FDA approval, 10 May 2001",
     "An oral drug that blocks the BCR-ABL kinase made by the Philadelphia chromosome. In the phase I trial 53 of 54 patients with chronic myeloid leukaemia given 300 mg a day or more had complete haematological responses. FDA review took two and a half months.");
   t("angiogenesis", "Judah Folkman, 1971; Napoleone Ferrara, Genentech; FDA, 2004",
@@ -63,13 +63,13 @@
   t("egfr", "Lynch, Haber et al.; Paez, Meyerson et al.; Pao, Varmus et al., 2004",
     "Three groups sequenced EGFR in lung cancers that had shrunk on gefitinib. In one series eight of nine responders carried mutations in the kinase domain and none of seven non-responders. The mutations were commonest in never-smokers and in tumours from Japan.");
   t("modified_mrna", "Katalin Karikó and Drew Weissman, University of Pennsylvania, 2005",
-    "Synthetic RNA provokes inflammation through Toll-like receptors 3, 7 and 8. Building in modified nucleosides such as pseudouridine abolished the signal. Nature and Science rejected the paper and Immunity published it. Nobel Prize, 2023.");
+    "Synthetic RNA provokes inflammation through Toll-like receptors 3, 7 and 8. Building in modified nucleosides such as pseudouridine abolished the signal. Nature rejected the paper and Immunity published it. Nobel Prize, 2023.");
   t("synthetic_lethality", "Farmer, Ashworth (London); Bryant, Helleday (Sheffield), 2005",
     "Two papers in one issue of Nature showed that cells lacking BRCA1 or BRCA2, which cannot mend DNA by homologous recombination, die when the repair enzyme PARP is also blocked; cells with one working copy survive. The tumour’s own defect becomes the target.");
   t("stupp", "Roger Stupp, EORTC and NCIC trial groups, 85 centres, 2005",
-    "In 573 patients with newly diagnosed glioblastoma, adding temozolomide to radiotherapy raised median survival from 12.1 to 14.6 months and two-year survival from 10.4% to 26.5%. The benefit lay in the 45% of tested tumours with a silenced MGMT repair gene.");
+    "In 573 patients with newly diagnosed glioblastoma, adding temozolomide to radiotherapy raised median survival from 12.1 to 14.6 months and two-year survival from 10.4% to 26.5%. The benefit lay mainly in the 45% of tested tumours with a silenced MGMT repair gene.");
   t("ngs", "454 Life Sciences, 2005; Solexa (Cambridge spin-out), 2006",
-    "The 454 machine read 25 million bases in four hours and assembled a bacterial genome from one run. Solexa’s Genome Analyzer read a billion bases per run in 2006; Illumina bought the company in 2007. James Watson’s genome took two months in 2008.");
+    "The 454 machine read 25 million bases in four hours and assembled a bacterial genome from one run. Solexa’s Genome Analyzer read a billion bases per run in 2006; Illumina bought the company in 2007. James Watson’s genome took two months, in 2007.");
   t("hpv_vaccine", "Jian Zhou and Ian Frazer, Brisbane, 1991; Gardasil, FDA, 2006",
     "The coat proteins of HPV16, expressed from two genes in cultured cells, formed 40-nm shells. In 1992 Lowy and Schiller at the NCI showed that shells of L1 alone raise neutralising antibodies. US patent priority, contested until 2007, went to Frazer and Zhou.");
   t("tcga", "US National Cancer Institute and NHGRI, 2006–2018",

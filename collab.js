@@ -120,8 +120,8 @@
     freezer: 'The −80 freezer failed overnight. By morning it was at −12 and a share of the frozen stock was lost.',
     freezerSaved: 'The freezer alarm went off at 3 a.m. Somebody came in and moved everything to the backup.',
     /* Where milestones are presented, by era. Before the 1970s results were read as papers; after, a poster. */
-    venues: ['a public anatomy at Padua', 'a meeting of the Royal Society', 'the Berlin Medical Society',
-      'the annual meeting of the American Association for Cancer Research', 'the annual meeting of ASCO',
+    venues: ['a public anatomy at Padua', 'a meeting of the Royal Society', 'a meeting of the Académie de Médecine',
+      'the annual meeting of the American Association for Cancer Research', 'a meeting of the American Association for Cancer Research',
       'the annual meeting of ASCO', 'the ESMO congress', 'a virtual congress, from your kitchen'],
     posterTechs: [5, 10, 20, 35, 50, 70, 90, 110, 130],
     posterTher: [1, 3, 6, 10, 15, 22, 30, 40, 50]

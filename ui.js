@@ -487,14 +487,13 @@
     for (var i = 0; i < list.length; i++) o[list[i].getAttribute('data-k') + '.' + list[i].getAttribute('data-id')] = list[i];
     return o;
   }
-  function paintQ(btn, k, id, affordable) { // show the queue button only for what cannot be bought now
+  function paintQ(btn, k, id, affordable) { // a toggle: 'Queue' to add, 'Queued · tap to remove' to take it off again
     if (!btn) return;
     var at = E.queued(state, k, id), free = state.queue.length < E.queueSlots(state);
     setHidden(btn, affordable && at < 0);
-    var n = 0; state.queue.forEach(function (q) { if (q.k === k && q.id === id) n++; });
-    var full = 'queue full (' + state.queue.length + '/' + E.queueSlots(state) + ')';
-    setText(btn, at >= 0 && k === 't' ? 'Queued \u2713' : n ? (free ? 'Queue another (' + n + ' queued)' : 'Queued \u00b7 ' + full) : free ? 'Queue' : 'Queue full (' + state.queue.length + '/' + E.queueSlots(state) + ')');
-    setDisabled(btn, !free || (k === 't' && at >= 0));
+    setText(btn, at >= 0 ? 'Queued (' + (at + 1) + ' of ' + state.queue.length + ') \u00b7 tap to remove' : free ? 'Add to queue' : 'Queue full (' + state.queue.length + '/' + E.queueSlots(state) + ')');
+    setDisabled(btn, at < 0 && !free);
+    setClass(btn, 'on', at >= 0);
   }
   function bldProd(b, m, caps) {
     var parts = [], r, x = [], k = (m.b[b.id] || 1);
@@ -1171,10 +1170,10 @@
   function buildNotices() {
     var h = [];
     if (state.queue.length) {
-      h.push('<div class="notice queue"><p><b>Queue ' + state.queue.length + '/' + E.queueSlots(state) + '.</b> Bought in order, as soon as each can be afforded.</p><ol>');
+      h.push('<div class="notice queue"><p><b>Queue ' + state.queue.length + '/' + E.queueSlots(state) + '.</b> Bought in order, as soon as each can be afforded. Remove an item here, or tap it again where you queued it.</p><ol>');
       state.queue.forEach(function (q, i) {
         h.push('<li><span class="q-n">' + (i + 1) + '.</span> ' + esc(qName(q)) + ' <span class="left" data-f="q' + i + '"></span>' +
-          '<button type="button" class="q-x" data-act="unqueue" data-i="' + i + '" aria-label="Remove from queue">\u00d7</button></li>');
+          '<button type="button" class="q-x" data-act="unqueue" data-i="' + i + '">Remove</button></li>');
       });
       h.push('</ol></div>');
     }
@@ -1684,7 +1683,11 @@
       if (h) { if (E.startTrial(state, id, +b.getAttribute('data-k') || 0)) state.seen['h.' + id] = 1; }
     }
     else if (act === 'stop') E.stopTrial(state, id);
-    else if (act === 'queue') { if (E.enqueue(state, b.getAttribute('data-k'), id)) toast({ k: 'news', t: 'Queued: ' + qName(state.queue[state.queue.length - 1]) + '. It will be bought as soon as you can afford it.' }); }
+    else if (act === 'queue') {
+      var qk = b.getAttribute('data-k'), qi = E.queued(state, qk, id);
+      if (qi >= 0) { E.dequeue(state, qi); toast({ k: 'news', t: 'Removed from the queue: ' + qName({ k: qk, id: id }) + '.' }); }
+      else if (E.enqueue(state, qk, id)) toast({ k: 'news', t: 'Queued: ' + qName(state.queue[state.queue.length - 1]) + '. It will be bought as soon as you can afford it. Tap it again to remove it.' });
+    }
     else if (act === 'unqueue') E.dequeue(state, +b.getAttribute('data-i'));
     else if (act === 'nhs') showNhs(id);
     else if (act === 'op-yes') E.opAccept(state, +id);
