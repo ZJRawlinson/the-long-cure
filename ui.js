@@ -1292,9 +1292,10 @@
     h.push('<table class="gain"><tbody>');
     rows.forEach(function (r) { if (r[1] > 0) h.push('<tr><td>' + esc(r[0]) + '</td><td>+' + E.fmt(r[1]) + '</td></tr>'); });
     if (c.credit < 1) h.push('<tr><td>Rosalind Franklin’s share of the credit</td><td>×' + c.credit + '</td></tr>');
+    if (c.mult > 1) h.push('<tr><td>Cited by everyone who follows</td><td>×' + c.mult + '</td></tr>');
     h.push('<tr class="tot"><td>Citations</td><td>' + c.total + '</td></tr></tbody></table>');
     h.push('<p class="note">To spend: <span class="mono">' + E.fmtInt(avail) + '</span> (' + E.fmtInt(g.cites) + ' banked + ' + c.total + ' from this paper). ' +
-      'Collaborators: ' + team.length + ' of ' + slots + ' slots' + (slots < D.LEGACY.slotsAfterWin ? '; a third opens once you have won.' : '.') + ' Citations you do not spend here stay banked for endowments in the Ledger.</p>');
+      'Collaborators: ' + team.length + ' of ' + slots + ' slots' + (slots < D.LEGACY.slotsAfterWin ? '; a third opens at your third publication, or once you have won.' : '.') + ' Citations you do not spend here stay banked for endowments in the Ledger.</p>');
     h.push('<div class="collab-list">');
     D.COLLABS.forEach(function (x) {
       var owned = pubOwned(x.id), on = team.indexOf(x.id) >= 0, pending = pubm.rec.indexOf(x.id) >= 0, block = '';

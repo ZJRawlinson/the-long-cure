@@ -10,15 +10,17 @@
 
   D.LEGACY = {
     slots: 2,                 // collaborator slots in every run…
-    slotsAfterWin: 3,         // …and once the game has been won at least once
+    slotsAfterWin: 3,         // …once the game has been won, or after the third publication
+    slotsAfterPubs: 3,
+    citeMult: 2,              // every publication's citations are doubled
     publishEra: 2,            // first era in which a run can be written up and published
     titles: [ { pubs: 3, title: 'Dr' }, { pubs: 8, title: 'Professor' } ],
     franklinCredit: 0.7,      // Rosalind Franklin: share of citations you are credited with
     imagingBoost: 3,          // Rosalind Franklin: bonus part of imaging and structure effects ×3
     tuPerEra: 0.15,           // Tu Youyou: bonus part of era 0–1 effects grows by this much per era reached
     curieHalfLife: 3 * 3600,  // Marie Curie: offline bonus decays with this half-life (seconds)
-    jumpEvery: [600, 1200],   // Barbara McClintock: seconds between jumping-gene events
-    flemingP: 0.03,           // Alexander Fleming: chance of serendipity per action…
+    jumpEvery: [300, 600],     // Barbara McClintock: seconds between jumping-gene events
+    flemingP: 0.05,           // Alexander Fleming: chance of serendipity per action…
     flemingCool: 60,          // …at most once per this many seconds of play
     flemingKnow: 120,         // …worth this many seconds of knowledge production
     mullisTax: 0.95,           // Kary Mullis: knowledge and income
@@ -44,11 +46,11 @@
       bio: 'Her X-ray photographs of DNA, taken at King\u2019s College London in 1952, showed a helix. She died at 37, four years before the Nobel Prize for the structure.' },
     { id: 'mcclintock', name: 'Barbara McClintock', life: '1902–1992', cost: 60, perk: 'mcclintock',
       short: 'Now and then a jumping gene duplicates one of your institutions.',
-      text: 'Every 10 to 20 minutes of play, one of your newest kind of institution is copied for free.',
+      text: 'Every 5 to 10 minutes of play, one of your newest kind of institution is copied for free.',
       bio: 'Found genes that move about the chromosome in maize at Cold Spring Harbor in the late 1940s. Few believed it for thirty years. Nobel Prize, 1983.' },
     { id: 'fleming', name: 'Alexander Fleming', life: '1881–1955', cost: 25, perk: 'fleming',
       short: 'A messy lab: any action has a small chance of a serendipitous breakthrough.',
-      text: 'Each action has a 3% chance (at most once a minute) of two minutes\u2019 worth of knowledge, and sometimes of bringing a rumour into the open.',
+      text: 'Each action has a 5% chance (at most once a minute) of two minutes\u2019 worth of knowledge, and sometimes of bringing a rumour into the open.',
       bio: 'In September 1928 he came back from holiday to find a mould on a culture plate had killed the bacteria around it.' },
     { id: 'mendel', name: 'Gregor Mendel', life: '1822–1884', cost: 20, perk: 'mendel',
       short: 'You start each run with your best ratios already known.',
@@ -155,13 +157,13 @@
     { id: 'freezer', hidden: true, name: 'Lessons in refrigeration', text: 'Lose stock to three freezer failures in one run.', test: function (s) { return (s.lab.freezes || 0) >= 3; } },
     { id: 'alone', hidden: true, name: 'Single author', text: 'Win with no collaborators.', test: function (s, E) { return !!s.won && E.team(s).length === 0; } }
   ];
-  D.HONOUR_CITES = 3;
+  D.HONOUR_CITES = 10;
 
   /* Endowments: permanent upgrades bought with banked citations, kept from run to run. */
   D.ENDOW = [
-    { id: 'chair', name: 'Endowed chair', text: 'Knowledge +5% per level.', max: 10, base: 30, grow: 1.45 },
-    { id: 'fellowship', name: 'Travelling fellowship', text: 'Trials need 4% fewer patients per level.', max: 5, base: 40, grow: 1.6 },
-    { id: 'almshouse', name: 'Almshouses', text: 'Staff arrive 10% faster per level.', max: 5, base: 25, grow: 1.5 },
+    { id: 'chair', name: 'Endowed chair', text: 'Knowledge +8% per level.', max: 10, base: 30, grow: 1.45 },
+    { id: 'fellowship', name: 'Travelling fellowship', text: 'Trials need 5% fewer patients per level.', max: 5, base: 40, grow: 1.6 },
+    { id: 'almshouse', name: 'Almshouses', text: 'Staff arrive 15% faster per level.', max: 5, base: 25, grow: 1.5 },
     { id: 'bequest', name: 'Bequest', text: 'Time away: four more hours credited per level.', max: 6, base: 20, grow: 1.5 }
   ];
 
