@@ -1053,20 +1053,20 @@
       else if (md === 'eln') h.push('<p class="theory old">v' + (i + 1) + ' (archived): ' + esc(x.text) + '</p>');
       else h.push('<p class="theory old"><s>' + esc(x.text) + '</s>' + (md === 'bound' ? ' <span class="note">superseded ' + x.year + '</span>' : '') + '</p>');
     });
-    h.push('<h2>The count</h2>');
     if (state.tech.bills) {
+      h.push('<h2>The count</h2>');
       h.push('<p>Of every 100 cancer deaths, ' + Math.round(sv.overall * 100) + ' are now averted.</p>' +
         '<p class="mono"><span class="bar" aria-hidden="true">' + bar(sv.overall, 20) + '</span>' + pct(sv.overall) + '</p>');
-    } else h.push('<p>No one counts the dead.</p>');
-    h.push('<h2>Tumour groups</h2>');
+    }
     if (has.types) {
+      h.push('<h2>Tumour groups</h2>');
       h.push('<table class="types"><tbody>');
       D.TYPES.forEach(function (ty) {
         var v = sv.by[ty.id] || 0;
         h.push('<tr><td class="ty-n"><button type="button" class="ty-link" data-act="nhs" data-id="' + esc(ty.id) + '">' + esc(ty.name) + '</button></td><td class="ty-p">' + pct(v) + '</td><td class="ty-b"><span class="bar" aria-hidden="true">' + bar(v, 12) + '</span></td></tr>');
       });
       h.push('</tbody></table><p class="note">Share of deaths averted in each group. Tap a group for real NHS information on its symptoms.</p>');
-    } else h.push('<p>Cancer is still one disease to you.</p>');
+    }
     if (causes.length) {
       h.push('<h2>Known causes</h2><ul class="causes">');
       causes.forEach(function (c) { h.push('<li>' + esc(c) + '</li>'); });
@@ -1074,7 +1074,7 @@
     }
     ['spread', 'stage', 'hallmarks', 'signatures'].forEach(function (k) { if (has[k]) lines.push(LEDGER_LINES[k]); });
     var allHm = E.hallmarks(state);
-    h.push('<h2>The hallmarks of cancer</h2><p class="note">' + allHm.filter(function (x) { return x.status === 'treated'; }).length + ' treated, ' + allHm.filter(function (x) { return x.status === 'understood'; }).length + ' understood, ' + allHm.filter(function (x) { return x.status === 'unknown'; }).length + ' unknown.</p><ul class="hallmarks">' +
+    if (state.tech.hallmarks) h.push('<h2>The hallmarks of cancer</h2><p class="note">' + allHm.filter(function (x) { return x.status === 'treated'; }).length + ' treated, ' + allHm.filter(function (x) { return x.status === 'understood'; }).length + ' understood, ' + allHm.filter(function (x) { return x.status === 'unknown'; }).length + ' unknown.</p><ul class="hallmarks">' +
       allHm.map(function (x) { return '<li class="hm-' + x.status + '"><b>' + esc(x.name) + '</b> <span class="tag">' + x.status + '</span><br><span class="note">' + esc(x.text) + '</span></li>'; }).join('') + '</ul>');
     if (lines.length) {
       h.push('<h2>What is understood</h2>');
@@ -1088,14 +1088,15 @@
     }
     if (state.era >= 5) h.push('<p>Research integrity: <span class="mono">' + Math.round(state.lab.integrity == null ? 100 : state.lab.integrity) + '%</span> (' + E.integrityText(state) + ')' + (state.lab.falsified ? ', ' + state.lab.falsified + ' figure' + (state.lab.falsified === 1 ? '' : 's') + ' corrected' : '') + '.</p>');
     var n = E.approvedCount(state);
-    h.push('<h2>In practice</h2><p>' + n + ' ' + plural(n, 'therapy', 'therapies') + ' in practice.</p>');
+    if (n) h.push('<h2>In practice</h2><p>' + n + ' ' + plural(n, 'therapy', 'therapies') + ' in practice.</p>');
     var lm = approvedList().filter(function (t) { return t.trial; });
     if (lm.length) {
       h.push('<h2>Landmark trials</h2><ol class="nb-entries landmarks">');
       lm.forEach(function (t) { h.push('<li><span class="nb-d">' + t.year + '</span> <b>' + esc(t.trial) + '</b>: ' + esc(t.name) + '</li>'); });
       h.push('</ol>');
     }
-    h.push(legacyHtml());
+    if (E.canPublish(state) || state.legacy.pubs > 0) h.push(legacyHtml());
+    else if (E.honourCount(state)) h.push(honoursHtml());
     h.push('<h2>Institution</h2><p>Staff: <span class="mono">' + Math.floor(state.pop) + '</span> (housing ' + E.housing(state) + ', idle ' + E.idle(state) + ')</p>' +
       '<p>Discoveries by chance: <span class="mono">' + chance + '</span></p>' +
       '<p>Time played: <span class="mono" data-f="played"></span></p><p>Observations made by hand: <span class="mono" data-f="clicks"></span></p>');
@@ -1148,7 +1149,9 @@
       });
       h.push('</ol>');
     }
-    h.push(endowHtml(), honoursHtml(), recordsHtml());
+    if (g.pubs > 0) h.push(endowHtml());
+    if (E.honourCount(state)) h.push(honoursHtml());
+    h.push(recordsHtml());
     return h.join('');
   }
   function endowHtml() {
@@ -1163,11 +1166,9 @@
   }
   function honoursHtml() {
     var g = state.legacy, h = ['<h2>Honours</h2><p class="note">' + E.honourCount(state) + ' of ' + D.HONOURS.length + ', each worth ' + D.HONOUR_CITES + ' citations.</p><ul class="honours">'];
-    D.HONOURS.forEach(function (x) {
-      if (g.honours[x.id]) h.push('<li class="got"><b>' + esc(x.name) + '</b> \u2014 ' + esc(x.text) + '</li>');
-      else if (x.hidden) h.push('<li class="hid">??? <span class="note">hidden</span></li>');
-      else h.push('<li><span class="note">' + esc(x.name) + ' \u2014 ' + esc(x.text) + '</span></li>');
-    });
+    D.HONOURS.forEach(function (x) { if (g.honours[x.id]) h.push('<li class="got"><b>' + esc(x.name) + '</b> \u2014 ' + esc(x.text) + '</li>'); });
+    var left = D.HONOURS.length - E.honourCount(state);
+    if (left) h.push('<li class="hid"><span class="note">' + left + ' more to find, some of them hidden. The wiki lists them.</span></li>');
     h.push('</ul>');
     return h.join('');
   }
