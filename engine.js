@@ -206,7 +206,7 @@
       for (var r in b.cap) if (c[r] !== Infinity) c[r] += n * b.cap[r];
     }
     for (var r2 in m.cap) if (c[r2] !== Infinity) c[r2] *= m.cap[r2];
-    if (m.capAll) for (var r3 in c) if (c[r3] !== Infinity) c[r3] *= m.capAll;
+    if (m.capAll) for (var r3 in c) if (c[r3] !== Infinity && r3 !== 'coin') c[r3] *= m.capAll;   // coin storage comes only from buildings
     s._c = c;
     return c;
   };
@@ -1051,7 +1051,7 @@
       else if (k === 'jin') out.push(nm(f[1]) + ' uses ' + Math.round((1 - f[3]) * 100) + '% less ' + nm(f[2]).toLowerCase());
       else if (k === 'r') out.push(nm(f[1]) + ' ×' + f[2]);
       else if (k === 'cap') out.push(nm(f[1]) + ' storage ×' + f[2]);
-      else if (k === 'capAll') out.push('All storage ×' + f[1]);
+      else if (k === 'capAll') out.push('All storage except coin ×' + f[1]);
       else if (k === 'craft') out.push(idx.res[idx.craft[f[1]].out].name + ' cost ' + Math.round((1 - f[2]) * 100) + '% less to make');
       else if (k === 'click') out.push('Observing ×' + f[1]);
       else if (k === 'clickKn') out.push('Observing also yields knowledge');
