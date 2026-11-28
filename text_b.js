@@ -157,5 +157,7 @@
   ev(4, 1971, "1971: Herbst, Ulfelder and Poskanzer in Boston report eight young women with clear-cell adenocarcinoma of the vagina. The mothers of seven had taken diethylstilbestrol in early pregnancy. Such use is then advised against.");
   ev(4, 1980, "1980: On 8 May the World Health Assembly declares smallpox eradicated. The last natural case, a hospital cook at Merca in Somalia, fell ill in October 1977 and recovered.");
 
+  t("warburg", "Otto Warburg, Kaiser Wilhelm Institute for Biology, Berlin-Dahlem, 1924",
+    "Slices of tumour turned glucose into lactic acid even with oxygen to spare, as muscle does only when starved of it. Warburg held that damaged respiration causes cancer, which was wrong; but the hunger for glucose is real, and PET scans with radioactive glucose find tumours by it.");
   if (typeof module === 'object' && module.exports) module.exports = X;
 })(typeof globalThis !== 'undefined' ? globalThis : (typeof self !== 'undefined' ? self : this));

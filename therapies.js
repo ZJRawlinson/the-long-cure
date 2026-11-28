@@ -77,6 +77,7 @@
   H('adcs', 6, 2019, 'Trastuzumab deruxtecan', 'adc', 1.2, { breast: 0.08, other: 0.03, uppergi: 0.02, gyn: 0.02 });
   H('g12c', 6, 2021, 'KRAS G12C inhibitors', 'kras', 1.2, { lung: 0.03, bowel: 0.02, hpb: 0.01 });
   H('bite', 6, 2014, 'Bispecific T-cell engagers', 'bispecific', 1.2, { blood: 0.08 });
+  H('idhi', 6, 2018, 'IDH inhibitors', 'metabolomics', 0.8, { brain: 0.04, blood: 0.02, hpb: 0.01 });
   H('lupsma', 6, 2022, 'Lutetium-177 PSMA', 'radioligand', 1.5, { prostate: 0.05, other: 0.01 });
   H('neovax', 6, 2023, 'Personalised mRNA neoantigen vaccines', 'neoantigen', 1.5, { skin: 0.10, hpb: 0.03 });
   H('tils', 6, 2024, 'Lifileucel', 'til', 1.5, { skin: 0.04 });

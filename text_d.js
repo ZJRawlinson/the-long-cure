@@ -50,8 +50,8 @@
     "One antibody construct grips CD19 on leukaemic B cells and CD3 on T cells. In 405 adults with relapsed B-cell leukaemia, median survival was 7.7 months against 4.0 on chemotherapy. Its label warns of cytokine release and neurotoxicity.");
   t("lnp", "Alnylam Pharmaceuticals; patisiran (Onpattro), FDA, 10 August 2018",
     "The first RNA-interference drug, carried to the liver in a lipid nanoparticle. In 225 patients with hereditary amyloid neuropathy the impairment score improved by 6 points on it and worsened by 28 on placebo. Similar particles carried the 2020 mRNA vaccines.");
-  t("alphafold", "John Jumper, Demis Hassabis et al., DeepMind, 2020–21; Nobel, 2024",
-    "At CASP14 in 2020 it predicted protein structures from sequence with accuracy competitive with experiment in most cases; 200 million followed. It gives one static shape, and its output correlated weakly or not at all with the effects of single mutations.");
+  t("alphafold", "AlphaFold 2: John Jumper, Demis Hassabis et al., DeepMind, 2020–21; Nobel, 2024",
+    "At CASP14 in 2020 AlphaFold 2 scored a median of 92.4 out of 100 and predicted protein structures from sequence with accuracy competitive with experiment in most cases; 200 million followed. It gives one static shape, and its output correlated weakly or not at all with the effects of single mutations.");
   t("mrna_vaccine", "BioNTech and Pfizer; FDA emergency use authorisation, 11 Dec 2020",
     "Nucleoside-modified mRNA in lipid nanoparticles prevented 95% of Covid-19 among 43,548 people: 8 cases against 162. Karikó, whose modification with Drew Weissman made it work, had struggled for funding, been demoted at Pennsylvania, and left for BioNTech in 2013.");
   t("radioligand", "Endocyte and Novartis; VISION trial; Pluvicto, FDA, 23 March 2022",
@@ -143,5 +143,8 @@
   h("ropvax", "Projected. A recombinant overlapping-peptide vaccine against survivin, a protein most tumours make and most healthy adult tissues do not. In the first trial the immune response was strongest at the highest dose, 2,000 \u00b5g.");
   h("flashrt", "Projected. In mice, FLASH spared the lung, gut, skin and brain at doses that killed tumours equally; the reason is still argued over. Children, whose growing tissues are hurt most by radiation, stand to gain most.");
   h("localgel", "Projected. A gel injected at surgery or through a scope, releasing chemotherapy as the tumour bed turns acid, for cancers of the gullet, stomach, pancreas, bowel and pelvis that recur where they began.");
+  t("metabolomics", "L. Dang et al., Agios, Nature, 2009; ivosidenib, FDA, 20 July 2018",
+    "Measuring every small molecule in a sample showed that tumours with a mutant IDH1 gene make 2-hydroxyglutarate, which healthy cells barely make. It jams the enzymes that keep DNA and histones properly marked, so the cells never finish maturing: an oncometabolite.");
+  h("idhi", "Ivosidenib, which blocks mutant IDH1, was approved for acute myeloid leukaemia in 2018 and bile-duct cancer in 2021. Vorasidenib, which reaches the brain, followed in August 2024 for grade 2 IDH-mutant gliomas, after a trial of 331 patients.");
   if (typeof module === 'object' && module.exports) module.exports = X;
 })(typeof globalThis !== 'undefined' ? globalThis : (typeof self !== 'undefined' ? self : this));
