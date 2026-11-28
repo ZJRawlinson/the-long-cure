@@ -303,7 +303,6 @@
   };
   P.Lab_events = function () {
     return { title: 'Lab events', html:
-      '<h2>Grant calls</h2><p>From ' + eraLink(1) + ', every 15 to 25 minutes a funding call opens with a deadline of three minutes. Submitting costs knowledge (about 90 seconds of your production). It is funded 55% of the time: income ×2.5 for five minutes. If not, you keep a little knowledge from the reviews.</p>' +
       '<h2>Reviewer 2</h2><p>After a trial stage succeeds there is a 35% chance (at most once every eight minutes) that Reviewer 2 asks for one more experiment, costing knowledge and coin. Do it, and 35% of the time there are further comments, at 1.6 times the cost. When the paper is finally accepted you gain knowledge, and 2 + 2 × rounds citations for your next publication. Rebut, and nothing is gained.</p>' +
       '<h2>The −80 freezer</h2><p>Once you own a ' + bldLink('coldstore') + ', ' + bldLink('biorepository') + ' or ' + bldLink('autostore') + ', the freezer fails every 30 to 60 minutes, losing about a third of your ' + ['cells', 'celllines', 'enzymes', 'compounds'].map(resLink).join(', ') + '. A ' + bldLink('alarm') + ' prevents it.</p>' +
       '<h2>Posters and papers</h2><p>At ' + LAB.posterTechs.join(', ') + ' discoveries, and at ' + LAB.posterTher.join(', ') + ' therapies in practice, you present your work: papers read at meetings before ' + eraLink(4) + ', posters after. Each is worth 1 + ⌊era ÷ 2⌋ citations at your next publication. Venues, by era: ' + LAB.venues.map(esc).join('; ') + '.</p>' };
@@ -319,7 +318,7 @@
     var m = NB.MEDIA;
     return { title: 'The notebook', html: '<p>The notebook tab is your own record of the work. Its medium changes with the era:</p><ul>' +
       Object.keys(m).map(function (k) { return '<li><b>' + esc(m[k].tab) + '</b> from ' + eraLink(m[k].from) + '.</li>'; }).join('') + '</ul>' +
-      '<p>It holds the prevailing theory (with the ones it replaced), the count of deaths averted, tumour groups (tap one for NHS information), known causes, recent entries, therapies in practice and landmark trials, collaborators, publication, endowments, honours and records. On each day of the year that matches a dated moment in the game’s history, opening the game shows it.</p>' };
+      '<p>It holds the prevailing theory (with the ones it replaced), the count of deaths averted, tumour groups (tap one for NHS information), known causes, the hallmarks, therapies in practice and landmark trials, collaborators, publication, endowments, honours and records. On each day of the year that matches a dated moment in the game’s history, opening the game shows it.</p>' };
   };
 
   P.Tips = function () {

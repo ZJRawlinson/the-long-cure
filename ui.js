@@ -1013,14 +1013,7 @@
     var done = state.seen.eln_req || 0, added = Math.min(NB.REQUIRED.length, 1 + Math.floor(Math.max(0, state.played - at) / NB.REQUIRED_EVERY));
     return done < added ? NB.REQUIRED[done] : '';
   }
-  function notebookEntries(md) {
-    var out = [], log = state.log, v = 1 + E.approvedCount(state) * 2 + Object.keys(state.tech).length;
-    for (var i = log.length - 1; i >= 0 && out.length < 8; i--) {
-      if (!NB.KINDS[log[i].k]) continue;
-      out.push(NB.entry(log[i], i, { medium: md, v: v, code: String(1000 + (state.legacy.pubs || 0) + 1).slice(-4), esc: esc }));
-    }
-    return out;
-  }
+
   function signer() {
     var t = E.team(state), c = t.length ? E.collab(t[0]) : null;
     if (E.title(state) === 'Professor') return 'yourself, as PI';
@@ -1079,12 +1072,6 @@
     if (lines.length) {
       h.push('<h2>What is understood</h2>');
       lines.forEach(function (l) { h.push('<p>' + esc(l) + '</p>'); });
-    }
-    var ents = notebookEntries(md);
-    if (ents.length) {
-      h.push('<h2>' + (md === 'eln' ? 'Recent entries' : 'Entries') + '</h2><ol class="nb-entries">');
-      ents.forEach(function (x) { h.push('<li class="k-' + esc(x.k) + ' m-' + x.md + '"><span class="nb-d">' + esc(x.date) + '</span> <span class="nb-t">' + x.html + '</span></li>'); });
-      h.push('</ol>');
     }
     if (state.era >= 5) h.push('<p>Research integrity: <span class="mono">' + Math.round(state.lab.integrity == null ? 100 : state.lab.integrity) + '%</span> (' + E.integrityText(state) + ')' + (state.lab.falsified ? ', ' + state.lab.falsified + ' figure' + (state.lab.falsified === 1 ? '' : 's') + ' corrected' : '') + '.</p>');
     var n = E.approvedCount(state);
@@ -1231,7 +1218,7 @@
     showModal({ kind: 'notice', kicker: 'The ' + NB.tabName(state.era), title: NB.CHANGE[md].title, body: '<p>' + esc(NB.CHANGE[md].body) + '</p>' });
   }
 
-  // ── requests: grant calls and Reviewer 2, and money from a grant while it lasts
+  // ── requests: Reviewer 2, conferences and the pressures of publishing, and any boost while it lasts
   var OP_BTNS = { grant: ['Submit', 'Let it pass'], review: ['Do the experiment', 'Rebut'], conf: ['Attend', 'Skip'], predatory: ['Submit', 'Decline'], perish: ['Write it up', 'Not yet'], fudge: ['Correct the figure', 'Leave it'] };
   var OP_HEAD = { grant: 'Grant deadline', review: 'Peer review', conf: 'Conference', predatory: 'Journal offer', perish: 'Department', fudge: 'Your data' };
   function qName(q) { var x = q.k === 't' ? E.tech(q.id) : E.building(q.id); return x ? x.name : q.id; }
@@ -1257,7 +1244,7 @@
         (o.k === 'fudge' ? '<p class="note">If it is found out when you publish, the paper is retracted and loses half its citations.</p>' : '') + '</div>');
     });
     state.lab.buffs.forEach(function (b, i) {
-      h.push('<p class="notice buff" data-buff="' + i + '">Grant money: ' + esc(lc(b.r)) + ' income ×' + b.m + ' <span class="left" data-f="left"></span></p>');
+      h.push('<p class="notice buff" data-buff="' + i + '">' + (b.r === 'patients' ? 'Conference contacts: patients' : 'Boost: ' + esc(lc(b.r))) + ' ×' + b.m + ' <span class="left" data-f="left"></span></p>');
     });
     return h.join('');
   }
