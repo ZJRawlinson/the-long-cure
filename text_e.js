@@ -4,7 +4,7 @@
   var D = root.GameData = root.GameData || {};
   var X = D.TEXT = D.TEXT || {}; X.tech = X.tech || {}; X.ther = X.ther || {}; X.events = X.events || [];
   function t(id, who, text) { X.tech[id] = { who: who, text: text }; }
-  function ev(era, year, text) { X.events.push({ era: era, year: year, text: text }); }
+  function ev(era, year, text) { X.events.push({ era: era, year: year, text: String(text).replace(/^\d{3,4}s?: /, '') }); }   // the year is shown beside it
   t("transactions", "Henry Oldenburg, London, 1665", "The first issue, dated 6 March 1665, reported a spot in one of the belts of Jupiter and a very odd monstrous calf. It was the secretary's private venture, run at his own risk; the Royal Society took over its management only in 1752.");
   t("coal_gas", "Frederick Winsor; Gas Light and Coke Company, London, 1812", "Chartered on 30 April 1812, it opened the first public gasworks, in Peter Street, Westminster, in September 1813. From 1818 it ran a tar works at Poplar to make something of the by-products.");
   t("organic_chem", "Friedrich Wöhler, Berlin, 1828", "He treated silver cyanate with ammonium chloride, evaporated the filtrate, and obtained crystals that behaved in every test like urea from urine. The report filled four pages of the Annalen der Physik und Chemie.");

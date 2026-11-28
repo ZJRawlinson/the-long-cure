@@ -7,7 +7,7 @@
   var X = D.TEXT = D.TEXT || {}; X.tech = X.tech || {}; X.ther = X.ther || {}; X.events = X.events || [];
   function t(id, who, text) { X.tech[id] = { who: who, text: text }; }
   function h(id, text) { X.ther[id] = { text: text }; }
-  function ev(era, year, text) { X.events.push({ era: era, year: year, text: text }); }
+  function ev(era, year, text) { X.events.push({ era: era, year: year, text: String(text).replace(/^\d{3,4}s?: /, '') }); }   // the year is shown beside it
 
   // ───────── Era 6 · Immunity (2010–2025): technologies
   t("pd1", "Tasuku Honjo, Kyoto, 1992; S. Topalian et al., 2012; pembrolizumab, FDA, 4 September 2014",

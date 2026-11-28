@@ -5,7 +5,7 @@
   var X = D.TEXT = D.TEXT || {}; X.tech = X.tech || {}; X.ther = X.ther || {}; X.events = X.events || [];
   function t(id, who, text) { X.tech[id] = { who: who, text: text }; }
   function h(id, text) { X.ther[id] = { text: text }; }
-  function ev(era, year, text) { X.events.push({ era: era, year: year, text: text }); }
+  function ev(era, year, text) { X.events.push({ era: era, year: year, text: String(text).replace(/^\d{3,4}s?: /, '') }); }   // the year is shown beside it
 
   // ---- Era 3: Rays (1895–1945) — technologies ----
   t('institutes', "Rockefeller Institute, New York, 1901; ICRF, London, 1902",
