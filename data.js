@@ -25,6 +25,7 @@
     { id: 'coin', name: 'Coin', era: 0, cap: 120, hue: 48 },
     { id: 'knowledge', name: 'Knowledge', era: 0, cap: 40, hue: 215 },
     { id: 'patients', name: 'Patients', era: 0, cap: 10, hue: 340 },
+    { id: 'cured', name: 'Cured', era: 0, cap: null, hue: 140, tally: true },   // patients seen by doctors and saved; the share grows with every treatment in practice
     { id: 'fuel', name: 'Charcoal', era: 0, cap: 60, hue: 22 },
     { id: 'glass', name: 'Glass', era: 0, cap: 30, hue: 175 },
     { id: 'specimens', name: 'Specimens', era: 0, cap: 8, hue: 355 },
@@ -120,7 +121,7 @@
      A job either converts `in` to `out`, or performs a craft (`craft`, crafts per second per worker). */
   D.JOBS = [
     { id: 'copyist', name: 'Apprentice', era: 0, req: null, next: 'assistant', out: { notes: 0.6 }, 'in': {}, text: 'Fetches and carries, writes up your case notes and keeps the candle trimmed. Every trade starts this way.' },
-    { id: 'physician', name: 'Barber-surgeon', era: 0, req: null, next: 'doctor', out: { notes: 0.5, coin: 0.05 }, 'in': { patients: 0.004 }, text: 'Shaves, bleeds, sets bones and dresses wounds for a small fee, and tells you what he sees.' },
+    { id: 'physician', cure: true, name: 'Barber-surgeon', era: 0, req: null, next: 'doctor', out: { notes: 0.5, coin: 0.05 }, 'in': { patients: 0.004 }, text: 'Shaves, bleeds, sets bones and dresses wounds for a small fee, and tells you what he sees.' },
     { id: 'burner', name: 'Charcoal burner', era: 0, req: null, out: { fuel: 0.5 }, 'in': {}, text: 'Stacks wood under turf and lets it smoulder for days.' },
     { id: 'scholar', name: 'Scholar', era: 0, req: 'fabrica', next: 'philosopher', out: { knowledge: 0.12 }, 'in': { notes: 0.25, specimens: 0.006 }, text: 'Reads Galen against the opened body and writes down where they disagree.' },
     { id: 'prosector', name: 'Prosector', era: 0, req: 'fabrica', out: { specimens: 0.015 }, 'in': {}, text: 'Prepares the bodies of the executed for the anatomy lesson.' },
@@ -130,8 +131,8 @@
     { id: 'philosopher', name: 'Natural philosopher', era: 1, req: 'royal_society', next: 'professor', out: { knowledge: 0.9 }, 'in': { notes: 1 }, text: 'Experiments, corresponds and publishes.' },
     { id: 'founder', until: 4, name: 'Brass founder', era: 1, req: 'micrographia', out: { brass: 0.08 }, 'in': { fuel: 0.8 }, text: 'Melts copper with zinc ore into a metal that can be turned and threaded.' },
     { id: 'instrument', until: 3, name: 'Instrument maker', era: 1, req: 'leeuwenhoek', craft: 'microscope', rate: 0.016, 'in': {}, text: 'Fits lenses into brass tubes that hold their focus.' },
-    { id: 'doctor', name: 'Physician', era: 1, req: 'lind', next: 'oncologist', out: { notes: 3, cases: 0.05 }, 'in': { patients: 0.03 }, text: 'University-trained and Latin-speaking. Walks the wards, examines each patient and writes up the history.' },
-    { id: 'surgeon', name: 'Hospital surgeon', era: 1, req: 'hospital', out: { cases: 0.05, knowledge: 0.2 }, 'in': { patients: 0.01 }, text: 'Treats what can be treated and writes up every case.' },
+    { id: 'doctor', cure: true, name: 'Physician', era: 1, req: 'lind', next: 'oncologist', out: { notes: 3, cases: 0.05 }, 'in': { patients: 0.03 }, text: 'University-trained and Latin-speaking. Walks the wards, examines each patient and writes up the history.' },
+    { id: 'surgeon', cure: true, name: 'Hospital surgeon', era: 1, req: 'hospital', out: { cases: 0.05, knowledge: 0.2 }, 'in': { patients: 0.01 }, text: 'Treats what can be treated and writes up every case.' },
     { id: 'editor', until: 3, name: 'Editor', era: 1, req: 'transactions', craft: 'journal', rate: 0.008, 'in': {}, text: 'Turns letters and case reports into a volume others can cite.' },
     { id: 'assistant', name: 'Lab assistant', era: 2, req: 'university', next: 'gradstudent', out: { notes: 5 }, 'in': {}, text: 'Washes the glassware, sets up the apparatus and keeps the laboratory book. Faraday started this way, under Davy, in 1813.' },
     { id: 'professor', name: 'Professor', era: 2, req: 'university', out: { knowledge: 6 }, 'in': { notes: 0.5 }, text: 'Lectures, runs a laboratory and trains the next generation.' },
@@ -144,7 +145,7 @@
     { id: 'keeper', name: 'Animal keeper', era: 3, req: 'institutes', out: { mice: 0.03 }, 'in': {}, text: 'Breeds mice for the laboratory; once strains are inbred, brother to sister, generation after generation.' },
     { id: 'investigator', name: 'Investigator', era: 3, req: 'institutes', next: 'molbio', out: { data: 0.4, knowledge: 60 }, 'in': { cells: 0.02, mice: 0.005 }, text: 'Designs experiments, runs them and writes them up.' },
     { id: 'gradstudent', name: 'Graduate student', era: 4, req: 'nih', out: { notes: 30, data: 1 }, 'in': {}, text: 'Runs the bench work for a doctorate on a training grant, and keeps the laboratory book late into the night.' },
-    { id: 'oncologist', name: 'Oncologist', era: 4, req: 'combo', out: { cases: 3, data: 3 }, 'in': { patients: 0.5 }, text: 'A new specialty: gives drugs in combinations and schedules, measures each response and records it.' },
+    { id: 'oncologist', cure: true, name: 'Oncologist', era: 4, req: 'combo', out: { cases: 3, data: 3 }, 'in': { patients: 0.5 }, text: 'A new specialty: gives drugs in combinations and schedules, measures each response and records it.' },
     { id: 'pharmacologist', name: 'Pharmacologist', era: 4, req: 'ccnsc', out: { compounds: 0.04, data: 2 }, 'in': { reagents: 0.4, mice: 0.03 }, text: 'Tests each compound against a transplanted mouse leukaemia.' },
     { id: 'molbio', name: 'Molecular biologist', era: 4, req: 'double_helix', out: { data: 6, knowledge: 800, enzymes: 0.01 }, 'in': { cells: 0.05, reagents: 0.05 }, text: 'Phage, gels, radioactive labels and long nights.' },
     { id: 'immunologist', name: 'Immunologist', era: 4, req: 'hybridoma', craft: 'antibody', rate: 0.002, 'in': {}, text: 'Fuses spleen cells with myeloma cells and screens thousands of clones.' },

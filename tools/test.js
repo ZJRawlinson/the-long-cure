@@ -274,4 +274,11 @@ test('a discovery appears once a third of each cost has ever been held, even if 
   for (var r2 in c) s.res[r2] = 0;             // spent again
   assert.strictEqual(E.techState(s, t), 'open');
 });
+test('doctors cure a share of the patients they see, rising with treatments in practice', function () {
+  var s = E.newState(1); s.pop = 10; s.jobs.physician = 10; s.res.patients = 100; E.dirty(s);
+  E.tick(s, 10); var none = s.res.cured || 0;
+  s.ther.knife = { ph: 0, st: 2, fails: 0, got: 0, n: 0 }; s.ther.surgery = { ph: 0, st: 2, fails: 0, got: 0, n: 0 }; E.dirty(s);
+  E.tick(s, 10); var some = (s.res.cured || 0) - none;
+  assert.strictEqual(none, 0); assert.ok(some > 0, 'cured ' + some);
+});
 console.log(n + ' tests passed');
