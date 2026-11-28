@@ -102,7 +102,7 @@
       '<li><b>Observe.</b> Tap Observe on the Work tab to gain ' + resLink('notes') + '. Everything begins with them.</li>' +
       '<li><b>Your first discovery.</b> At ' + fmt(E.techCost(E.tech('fabrica')).notes) + ' observations the Research tab offers ' + techLink('fabrica') + '. It unlocks scholars and prosectors, and the Ledger.</li>' +
       '<li><b>Money and rooms.</b> A ' + bldLink('patron') + ' pays ' + resLink('coin') + '; ' + bldLink('lodgings') + ' house staff. Staff arrive by themselves while there is room and you have any coin, faster the more you already have.</li>' +
-      '<li><b>Put people to work.</b> On the Staff tab assign workers to jobs. Every job pays wages in coin; most turn one resource into another. A job short of an input runs at a fraction of capacity, and says which input is short.</li>' +
+      '<li><b>Put people to work.</b> On the Staff tab assign workers to jobs. Workers draw no wages; most jobs turn one resource into another. A job short of an input runs at a fraction of capacity, and says which input is short.</li>' +
       '<li><b>Storage.</b> Most resources have a limit. Anything that costs more than you can store shows “needs storage”: build storage (a ' + bldLink('study') + ', a ' + bldLink('strongbox') + ', later libraries and warehouses).</li></ol>' +
       '<h2>How things appear</h2><ul>' +
       '<li>An institution, a craft or a discovery appears once you hold at least half of each part of its cost (or half of what storage can hold). Once seen it stays.</li>' +
@@ -151,13 +151,13 @@
     var g = byEra(D.JOBS, function (j) { return j.req ? techEra(j.req) : j.era; }), h = [];
     Object.keys(g).forEach(function (e) {
       h.push('<h2>' + esc(era(+e).name) + '</h2>');
-      h.push(table(['Job', 'Unlocked by', 'Each worker makes', 'Each worker uses', 'Wages'], g[e].map(function (j) {
-        var ins = {}, wage = 0; for (var r in (j['in'] || {})) { if (r === 'coin') wage = j['in'][r]; else ins[r] = j['in'][r]; }
+      h.push(table(['Job', 'Unlocked by', 'Each worker makes', 'Each worker uses'], g[e].map(function (j) {
+        var ins = j['in'] || {};
         var c = j.craft ? E.craftDef(j.craft) : null;
         var prev = E.jobFrom(j.id), lineage = (prev ? '<span class="who">Evolves from ' + jobLink(prev.id) + '.</span>' : '') + (j.next ? '<span class="who">Evolves into ' + jobLink(j.next) + '.</span>' : '') + (j.until != null ? '<span class="who">No longer needed after ' + eraLink(j.until) + '.</span>' : '');
         return row('Staff-' + j.id, ['<b>' + esc(j.name) + '</b><span class="who">' + esc(j.text) + '</span>' + lineage, reqOf(j),
           c ? '<span class="mono">' + j.rate + '</span> ' + resLink(c.out) + '/s, paying its <a href="#Making/' + c.id + '">making cost</a>' : flowHtml(j.out),
-          flowHtml(ins) || '—', num(fmt(wage) + '/s')]);
+          flowHtml(ins) || '—']);
       })));
     });
     return { title: 'Staff', sub: 'Staff arrive while you have housing to spare and any coin at all; the more you have, the faster they come.', html: h.join('') };
