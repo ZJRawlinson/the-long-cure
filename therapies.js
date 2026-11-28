@@ -23,6 +23,8 @@
   H('knife', 0, 1564, 'Excision by the knife', 'pare', 1, { skin: 0.06, breast: 0.02, other: 0.02 });
   H('sweeps', 1, 1788, 'Washing rules for chimney sweeps', 'pott', 1, { skin: 0.03 });
   // Era 2
+  H('ether', 2, 1846, 'Surgery under ether', 'anaesthesia', 1, { skin: 0.08, breast: 0.04, gyn: 0.02, other: 0.03 });
+  H('caustic', 2, 1857, 'Caustic pastes', 'cancer_hospital', 0.6, { skin: 0.03, breast: 0.01 }, { p: 0.5 });
   H('surgery', 2, 1867, 'Anaesthetic, antiseptic surgery', 'antisepsis', 1, { skin: 0.40, breast: 0.12, bowel: 0.08, gyn: 0.08, other: 0.12, uppergi: 0.02, prostate: 0.03 });
   H('gastrectomy', 2, 1881, 'Resection of stomach and bowel', 'billroth', 1.2, { uppergi: 0.06, bowel: 0.10 });
   H('mastectomy', 2, 1894, 'Radical mastectomy', 'halsted', 1.2, { breast: 0.15 });
@@ -113,7 +115,7 @@
   /* Trial parameters v2. d = true standardised effect size (smaller effects need far larger trials);
      pp = material used per patient enrolled; bio = benefits from biomarker selection (technology with ['bio']). */
   var X = {
-    knife: { d: 1.3 }, sweeps: { d: 0.6 }, surgery: { d: 1.2 }, gastrectomy: { d: 0.9 }, mastectomy: { d: 1.0 }, coleytox: { d: 0.35, pp: { reagents: 0.5 } },
+    knife: { d: 1.3 }, sweeps: { d: 0.6 }, ether: { d: 1.0 }, caustic: { d: 0.4, pp: { reagents: 0.2 } }, surgery: { d: 1.2 }, gastrectomy: { d: 0.9 }, mastectomy: { d: 1.0 }, coleytox: { d: 0.35, pp: { reagents: 0.5 } },
     xray: { d: 1.0, pp: { tubes: 0.03 } }, oophorectomy: { d: 0.6 }, radium: { d: 0.9, pp: { radium: 0.01 } }, fraction: { d: 0.9, pp: { tubes: 0.02 } },
     smear: { d: 0.35, pp: { sections: 0.3 } }, thoracic: { d: 0.8 }, adt: { d: 0.9 }, mustine: { d: 0.6, pp: { reagents: 3 } },
     antifolate: { d: 0.7, pp: { compounds: 0.03 } }, megavolt: { d: 0.7, pp: { isotopes: 0.004 } }, tobacco: { d: 0.25, pp: { data: 2 } },
