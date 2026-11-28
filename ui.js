@@ -1538,6 +1538,7 @@
     else h.push('<p class="note err" id="m-resetmsg">There is no undo. ' + esc(E.fmtTime(state.played)) + ' of play will be gone.</p>' +
       '<div class="btns"><button type="button" data-act="m-reset">Yes, erase everything</button><button type="button" data-act="m-reset-no">Cancel</button></div>');
     h.push('</div><div class="menu-sec"><h3>About</h3>' +
+      '<p><a class="ext" href="wiki.html" target="_blank" rel="noopener">The Long Cure Wiki \u2197</a>: every era, discovery, therapy and collaborator.</p>' +
       '<p><a class="ext" href="' + esc(D.DONATE.url) + '" target="_blank" rel="noopener noreferrer">Donate to ' + esc(D.DONATE.name) + ' \u2197</a></p>' +
       '<p>Everything before \u2018The Frontier\u2019 is drawn from the historical record. The Frontier is speculation. This is a game, not medical advice.</p>' +
       '<p class="note" id="m-version" data-act="m-ver">The Long Cure, version ' + VERSION + '</p>' +
