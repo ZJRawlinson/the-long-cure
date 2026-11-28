@@ -282,7 +282,7 @@
   function outMult(m, kind, id, r) {
     return (kind === 'j' ? (m.j[id] || 1) * (m.jb[id] || 1) : (m.b[id] || 1)) * (m.r[r] || 1);
   }
-  E.BASE_PATIENTS = 0.05;
+  E.BASE_PATIENTS = 0.03;
   E.flows = function (s, dt) {
     var m = E.mods(s), net = {}, eff = {}, crafts = {}, i, r, n, units = [];
     D.RES.forEach(function (x) { net[x.id] = 0; });
