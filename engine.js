@@ -423,8 +423,10 @@
   E.noGate = false;
   function gate(s, key, cost) {
     if (E.noGate || s.vis[key]) return true;
-    var caps = E.caps(s);
-    for (var r in cost) { var need = Math.min(cost[r], caps[r]); if ((s.res[r] || 0) < E.GATE * need - 1e-9) return false; }
+    // judged on the main currency only (knowledge, else coin): a material being burned as fast as it is made
+    // must not hide the very thing that would show the player what they are short of
+    var caps = E.caps(s), keys = cost.knowledge ? ['knowledge'] : cost.coin ? ['coin'] : Object.keys(cost);
+    for (var i = 0; i < keys.length; i++) { var r = keys[i], need = Math.min(cost[r], caps[r]); if ((s.res[r] || 0) < E.GATE * need - 1e-9) return false; }
     s.vis[key] = 1;
     return true;
   }
