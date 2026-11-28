@@ -67,7 +67,7 @@
 
   // ───────── Era 2 · The Cell (1800–1895)
   T('university', 2, 1810, 'The research university', 1, { journals: 4 }, [], []);
-  T('coal_gas', 2, 1812, 'Coal gas', 1.2, { coin: 4000, fuel: 500 }, [], []);
+  T('coal_gas', 2, 1812, 'Coal gas', 1.2, { coin: 1500, fuel: 150 }, [], []);
   T('cancer_hospital', 2, 1851, 'The cancer hospital', 1.5, { coin: 1.5e4, cases: 300 }, ['university'], [],
     { rv: { res: { cases: 250 } }, hint: 'A London surgeon whose wife died of cancer says nothing at all is known of the disease, and wants a hospital to study it.' });
   T('achromat', 2, 1830, 'The achromatic microscope', 2, { lenses: 50, microscopes: 6 }, [], [['craft', 'microscope', 0.6], ['j', 'instrument', 1.5]]);
