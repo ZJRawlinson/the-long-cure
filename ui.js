@@ -492,7 +492,7 @@
     if (!btn) return;
     var at = E.queued(state, k, id), free = state.queue.length < E.queueSlots(state);
     setHidden(btn, affordable && at < 0);
-    setHtml(btn, at >= 0 ? 'Queued ' + (at + 1) + '<small>tap to remove</small>' : free ? 'Queue' : 'Full<small>' + state.queue.length + '/' + E.queueSlots(state) + '</small>');
+    setText(btn, at >= 0 ? 'Queued ' + (at + 1) + ' \u00b7 remove' : free ? 'Add to queue' : 'Queue full (' + state.queue.length + '/' + E.queueSlots(state) + ')');
     btn.setAttribute('aria-label', at >= 0 ? 'Queued, number ' + (at + 1) + '; tap to remove' : free ? 'Add to queue' : 'Queue full');
     setDisabled(btn, at < 0 && !free);
     setClass(btn, 'on', at >= 0);
