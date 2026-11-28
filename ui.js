@@ -155,7 +155,7 @@
     items.forEach(function (p) {
       var node = parts[p.r]; if (!node) return;
       var cls = 'cp rc-' + p.r + (p.over ? ' over' : p.short ? ' short' : '');
-      var txt = (p.short || p.over ? 'need ' : '') + fmtRes(p.r, p.need) + ' ' + lc(p.r) +
+      var txt = fmtRes(p.r, p.need) + ' ' + lc(p.r) +
         (p.over ? ' (exceeds storage: holds ' + E.fmt(p.cap) + ')' : '');
       setText(node, txt);
       if (node.className !== cls) node.className = cls;
