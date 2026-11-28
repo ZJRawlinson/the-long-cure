@@ -92,6 +92,7 @@
   H('bite', 6, 2014, 'Bispecific T-cell engagers', 'bispecific', 1.2, { blood: 0.08 });
   H('idhi', 6, 2018, 'IDH inhibitors', 'metabolomics', 0.8, { brain: 0.04, blood: 0.02, hpb: 0.01 });
   H('lupsma', 6, 2022, 'Lutetium-177 PSMA', 'radioligand', 1.5, { prostate: 0.05, other: 0.01 });
+  H('t-vec', 6, 2015, 'Talimogene laherparepvec: a virus that kills melanoma', 'oncolytic', 1, { skin: 0.04 }, { trial: 'OPTiM' });
   H('neovax', 6, 2023, 'Personalised mRNA neoantigen vaccines', 'neoantigen', 1.5, { skin: 0.10, hpb: 0.03 }, { trial: 'KEYNOTE-942' });
   H('tils', 6, 2024, 'Lifileucel', 'til', 1.5, { skin: 0.04 });
   // Era 7 (speculative)
@@ -102,6 +103,7 @@
   H('flashrt', 7, 2032, 'FLASH radiotherapy', 'flash', 1, { brain: 0.15, child: 0.15, lung: 0.10, other: 0.08 }, { spec: true });
   H('localgel', 7, 2033, 'pH-triggered local chemotherapy', 'hydrogel', 0.8, { uppergi: 0.10, hpb: 0.10, bowel: 0.06, gyn: 0.06 }, { spec: true });
   H('alphaconj', 7, 2033, 'Actinium-225 antibody conjugates', 'alpha_conj', 1, { blood: 0.15, prostate: 0.10, other: 0.06 }, { spec: true });
+  H('engov', 7, 2033, 'Engineered oncolytic viruses', 'engov', 1, { skin: 0.06, lung: 0.05, hpb: 0.05, bowel: 0.04, brain: 0.04 }, { spec: true });
   H('carnk', 7, 2031, 'Off-the-shelf CAR-NK cells', 'car_nk', 0.8, { blood: 0.10, child: 0.08, solid: 0.04 }, { spec: true });
   H('invivocar', 7, 2034, 'In vivo CAR-T', 'in_vivo', 1.2, { solid: 0.30, blood: 0.80, child: 0.80 }, { spec: true });
   H('gliomacar', 7, 2035, 'Locoregional CAR-T for glioma', 'bbb', 1.2, { brain: 0.85, child: 0.50 }, { spec: true });

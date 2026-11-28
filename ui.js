@@ -20,7 +20,7 @@
   var DEFAULT_THEORY = 'Cancer is an excess of black bile (Galen, second century).';
   var WHOLE = { patients: 1 };
   var SIZE_NAMES = ['Small', 'Standard', 'Large'];
-  var LAB_KINDS = { luck: 1, jump: 1, grant: 1, review: 1, freezer: 1, poster: 1, pub: 1, honour: 1, anomaly: 1 };
+  var LAB_KINDS = { luck: 1, jump: 1, grant: 1, review: 1, freezer: 1, poster: 1, pub: 1, honour: 1, anomaly: 1, conf: 1, predatory: 1, perish: 1, falsified: 1, retraction: 1 };
   var NB = window.Notebook;
   var DESIGN_FX = { sigma: 1, enrol: 1, nmult: 1, slot: 1, auto: 1, p1: 1, bio: 1 };
   var BG = { light: '#f5f1e8', dark: '#151412' };   // must match --paper in style.css
@@ -1083,6 +1083,7 @@
       ents.forEach(function (x) { h.push('<li class="k-' + esc(x.k) + ' m-' + x.md + '"><span class="nb-d">' + esc(x.date) + '</span> <span class="nb-t">' + x.html + '</span></li>'); });
       h.push('</ol>');
     }
+    if (state.era >= 5) h.push('<p>Research integrity: <span class="mono">' + Math.round(state.lab.integrity == null ? 100 : state.lab.integrity) + '%</span> (' + E.integrityText(state) + ')' + (state.lab.falsified ? ', ' + state.lab.falsified + ' figure' + (state.lab.falsified === 1 ? '' : 's') + ' corrected' : '') + '.</p>');
     var n = E.approvedCount(state);
     h.push('<h2>In practice</h2><p>' + n + ' ' + plural(n, 'therapy', 'therapies') + ' in practice.</p>');
     var lm = approvedList().filter(function (t) { return t.trial; });
@@ -1227,8 +1228,8 @@
   }
 
   // ── requests: grant calls and Reviewer 2, and money from a grant while it lasts
-  var OP_BTNS = { grant: ['Submit', 'Let it pass'], review: ['Do the experiment', 'Rebut'] };
-  var OP_HEAD = { grant: 'Grant deadline', review: 'Peer review' };
+  var OP_BTNS = { grant: ['Submit', 'Let it pass'], review: ['Do the experiment', 'Rebut'], conf: ['Attend', 'Skip'], predatory: ['Submit', 'Decline'], perish: ['Write it up', 'Not yet'], fudge: ['Correct the figure', 'Leave it'] };
+  var OP_HEAD = { grant: 'Grant deadline', review: 'Peer review', conf: 'Conference', predatory: 'Journal offer', perish: 'Department', fudge: 'Your data' };
   function qName(q) { var x = q.k === 't' ? E.tech(q.id) : E.building(q.id); return x ? x.name : q.id; }
   function noticesSig() {
     return E.ops(state).map(function (o) { return o.id; }).join(',') + '|' + state.lab.buffs.length + '|' +
@@ -1289,7 +1290,7 @@
   function openPublish() {
     if (!E.canPublish(state)) return;
     var g = state.legacy;
-    pubm = { team: E.team(state).filter(function (id) { return g.rec[id]; }).slice(0, E.slots(state)), rec: [], mullis: g.mullis || 'reagents', confirm: 0 };
+    pubm = { team: E.team(state).filter(function (id) { return g.rec[id]; }).slice(0, E.slots(state)), rec: [], mullis: g.mullis || 'reagents', confirm: 0, oa: false };
     showModal({ kind: 'pub', title: 'Write it up', body: pubHtml, button: 'Not yet' });
   }
   function pubAvail() {
@@ -1308,6 +1309,8 @@
     rows.forEach(function (r) { if (r[1] > 0) h.push('<tr><td>' + esc(r[0]) + '</td><td>+' + E.fmt(r[1]) + '</td></tr>'); });
     if (c.credit < 1) h.push('<tr><td>Rosalind Franklin’s share of the credit</td><td>×' + c.credit + '</td></tr>');
     if (c.mult > 1) h.push('<tr><td>Cited by everyone who follows</td><td>×' + c.mult + '</td></tr>');
+    if (c.integ < 1) h.push('<tr><td>Research integrity (' + Math.round(state.lab.integrity == null ? 100 : state.lab.integrity) + '%)</td><td>×' + c.integ.toFixed(2) + '</td></tr>');
+    if (pubm && pubm.oa) h.push('<tr><td>Open access</td><td>×1.25 for ' + E.fmtInt(E.apc(state)) + ' coin</td></tr>');
     h.push('<tr class="tot"><td>Citations</td><td>' + c.total + '</td></tr></tbody></table>');
     h.push('<p class="note">To spend: <span class="mono">' + E.fmtInt(avail) + '</span> (' + E.fmtInt(g.cites) + ' banked + ' + c.total + ' from this paper). ' +
       'Collaborators: ' + team.length + ' of ' + slots + ' slots' + (slots < D.LEGACY.slotsAfterWin ? '; a third opens at your third publication, or once you have won.' : '.') + ' Citations you do not spend here stay banked for endowments in the Ledger.</p>');
@@ -1339,6 +1342,7 @@
       h.push('</div>' + (block ? '<p class="note">' + esc(block) + '</p>' : '') + '</div>');
     });
     h.push('</div>');
+    if (state.era >= 6) h.push('<p><label><input type="checkbox" id="pub-oa"' + (pubm.oa ? ' checked' : '') + (state.res.coin < E.apc(state) ? ' disabled' : '') + '> Open access: pay <span class="mono">' + E.fmtInt(E.apc(state)) + '</span> coin for ×1.25 citations</label></p>');
     if (pubm.confirm === 0) h.push('<div class="btns"><button type="button" data-act="pub-go">Publish</button></div>');
     else h.push('<p class="note err">This run ends now. Publish and begin again in 1543?</p><div class="btns"><button type="button" data-act="pub-go">Yes, publish</button><button type="button" data-act="pub-cancel">Cancel</button></div>');
     return h.join('');
@@ -1366,7 +1370,7 @@
       if (pubm.confirm === 0) pubm.confirm = 1;
       else {
         var sel = $('pub-mullis'); if (sel) pubm.mullis = sel.value;
-        var cites = E.citations(state).total, n2 = E.publish(state, pubm.team, pubm.mullis, Date.now(), pubm.rec);
+        var cites = E.citations(state).total, n2 = E.publish(state, pubm.team, pubm.mullis, Date.now(), pubm.rec, pubm.oa);
         if (!n2) { pubm.confirm = 0; pubRender(); return; }
         markSeenAll(n2);
         pubm = null; closeAllModals(); adopt(n2, false); save();
@@ -1830,7 +1834,10 @@
     });
 
     doc.addEventListener('click', onClick, false);
-    doc.addEventListener('change', function (ev) { if (ev.target && ev.target.id === 'pub-mullis' && pubm) pubm.mullis = ev.target.value; }, false);
+    doc.addEventListener('change', function (ev) {
+      if (ev.target && ev.target.id === 'pub-mullis' && pubm) pubm.mullis = ev.target.value;
+      if (ev.target && ev.target.id === 'pub-oa' && pubm) { pubm.oa = ev.target.checked; pubRender(); }
+    }, false);
     var passive = { passive: true, capture: true };
     doc.addEventListener('touchstart', pressDown, passive);
     doc.addEventListener('touchend', pressUp(400), passive);     // the click follows touchend

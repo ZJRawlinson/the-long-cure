@@ -518,6 +518,8 @@
       return 'advanced';
     }
     st.fails = (st.fails || 0) + 1; st.st = 0; st.got = 0;
+    if (info.phase >= 0 && s.era >= 6 && !s.lab.ops.some(function (o) { return o.k === 'fudge'; }) && rnd(s) < 0.35)
+      addOp(s, { k: 'fudge', h: h.id, text: pick(s, D.LAB.fudge), cost: {}, exp: s.played + 300 });
     s.lab.fails = (s.lab.fails || 0) + 1; s.lab.failRun = (s.lab.failRun || 0) + 1; s.lab.failMax = Math.max(s.lab.failMax || 0, s.lab.failRun);
     s.res.knowledge = Math.min(caps.knowledge, s.res.knowledge + 60 * Math.max(0, rate.knowledge) * (s.insight && s.insight.popper ? 2 : 1));
     E.log(s, 'fail', h.name + ': ' + info.name + ' with ' + st.n + ' patients showed no significant benefit. The effect estimate is revised; a negative result is still a result.');
@@ -592,6 +594,7 @@
     E.checkDiscoveries(s);
     labTick(s, dt);
     anomalyTick(s, dt);
+    modernTick(s, dt);
     E.runQueue(s);
     E.checkHonours(s);
     s.nextEv -= dt;
@@ -631,7 +634,7 @@
     return f;
   }
   function newLab() {
-    return { cites: 0, pt: 0, ph: 0, ops: [], buffs: [], opN: 0, grantT: 600, freezeT: 2400, jumpT: 900, flemT: -1e9, revT: 0, freezes: 0, maxRound: 0, fails: 0, failRun: 0, failMax: 0, bigTrial: 0, maxRunning: 0 };
+    return { integrity: 100, falsified: 0, confT: 1500, predT: 1200, presT: 2700, cites: 0, pt: 0, ph: 0, ops: [], buffs: [], opN: 0, grantT: 600, freezeT: 2400, jumpT: 900, flemT: -1e9, revT: 0, freezes: 0, maxRound: 0, fails: 0, failRun: 0, failMax: 0, bigTrial: 0, maxRunning: 0 };
   }
   function cleanLab(l) {
     var f = newLab();
@@ -681,7 +684,8 @@
     var sv = E.survival(s).overall, n = E.approvedCount(s);
     var base = 3 * s.era * s.era + 1.5 * n + 250 * sv * sv + (s.won ? 150 : 0), bonus = (s.lab.cites || 0) + Math.floor(s.res.anomalies || 0) * ((D.ANOMALY || {}).cites || 0);
     var credit = E.hasCollab(s, 'franklin') && !E.grudge(s) ? D.LEGACY.franklinCredit : 1;
-    return { base: base, bonus: bonus, credit: credit, mult: D.LEGACY.citeMult || 1, total: Math.round((base + bonus) * credit * (D.LEGACY.citeMult || 1)) };
+    var integ = 0.7 + 0.3 * Math.max(0, Math.min(100, s.lab.integrity == null ? 100 : s.lab.integrity)) / 100;
+    return { base: base, bonus: bonus, credit: credit, mult: D.LEGACY.citeMult || 1, integ: integ, total: Math.round((base + bonus) * credit * (D.LEGACY.citeMult || 1) * integ) };
   };
   E.recruit = function (s, id) {
     var c = idx.collab[id], g = s.legacy;
@@ -690,9 +694,15 @@
     return true;
   };
   /* Publish: bank the citations, remember what this run achieved, and begin a new run with the chosen team. */
-  E.publish = function (s, team, mullisRes, now, recruits) {
+  E.apc = function (s) { return Math.round(2e4 * Math.pow(3, Math.max(0, s.era - 6))); };
+  E.publish = function (s, team, mullisRes, now, recruits, oa) {
     if (!E.canPublish(s)) return null;
     var g = s.legacy, c = E.citations(s), spend = 0, rec = {}, id;
+    if (oa) { if (s.era < 6 || s.res.coin < E.apc(s)) return null; c.total = Math.round(c.total * 1.25); }
+    if (s.lab.falsified > 0 && rnd(s) < Math.min(0.9, 0.4 + 0.15 * s.lab.falsified)) {
+      c.total = Math.round(c.total * 0.5); g.retractions = (g.retractions || 0) + 1;
+      E.log(s, 'retraction', 'Retraction: a figure in this paper was found to have been altered. Half its citations are lost.');
+    }
     recruits = (recruits || []).filter(function (x, i, a) { return idx.collab[x] && !g.rec[x] && a.indexOf(x) === i; });
     recruits.forEach(function (x) { spend += idx.collab[x].cost; });
     if (spend > g.cites + c.total) return null;
@@ -700,6 +710,7 @@
     recruits.forEach(function (x) { rec[x] = 1; });
     team = (team || []).filter(function (x, i, a) { return a.indexOf(x) === i; });
     if (!E.teamOk(team, { rec: rec }, E.slots(s))) return null;
+    if (oa) s.res.coin -= E.apc(s);
     g.pubs++; g.cites += c.total - spend; g.earned += c.total; g.rec = rec;
     E.checkHonours(s, { pub: true });
     g.bestEra = Math.max(g.bestEra, s.era); g.bestSurv = Math.max(g.bestSurv, E.survival(s).overall);
@@ -764,7 +775,7 @@
       var ok = false; try { ok = !!h.test(s, E, ctx || {}); } catch (e) { ok = false; }
       if (!ok) return;
       g.honours[h.id] = 1; g.cites += D.HONOUR_CITES; g.earned += D.HONOUR_CITES; got.push(h);
-      E.log(s, 'honour', 'Honour: ' + h.name + '. ' + h.text + ' +' + D.HONOUR_CITES + ' citations.');
+      E.log(s, 'honour', 'Honour: ' + h.name + (/[?!.]$/.test(h.name) ? ' ' : '. ') + h.text + ' +' + D.HONOUR_CITES + ' citations.');
     });
     return got;
   };
@@ -833,6 +844,25 @@
     E.log(s, 'luck', line);
   }
   E.ops = function (s) { return s.lab.ops; };
+  /* Modern-era pressures: conferences (from Immunity), predatory journals (from Targets), and publish-or-perish (from Immunity). */
+  function modernTick(s, dt) {
+    var L = s.lab, has = function (k) { return L.ops.some(function (o) { return o.k === k; }); };
+    if (L.integrity < 100) L.integrity = Math.min(100, L.integrity + dt * 0.0005);   // slow recovery
+    if (s.era >= 5) { L.predT -= dt;
+      if (L.predT <= 0) { L.predT = 2400 + rnd(s) * 1200; if (!has('predatory')) addOp(s, { k: 'predatory', text: pick(s, D.LAB.predatoryOffer), cost: { coin: roundCost(Math.max(40, 60 * Math.max(0, E.rates(s, 0).coin))) }, exp: s.played + 400 }); } }
+    if (s.era >= 6) {
+      L.confT -= dt;
+      if (L.confT <= 0) { L.confT = 1500 + rnd(s) * 900; if (!has('conf')) addOp(s, { k: 'conf', text: pick(s, D.LAB.confOffer), cost: { coin: roundCost(Math.max(60, 50 * Math.max(0, E.rates(s, 0).coin))) }, exp: s.played + 900 }); }
+      L.presT -= dt;
+      if (L.presT <= 0) { L.presT = 2700; if (!has('perish')) addOp(s, { k: 'perish', text: pick(s, D.LAB.perishOffer), cost: {}, exp: s.played + 600 }); }
+    }
+  }
+  function passStage(s, h, st) { // a stage passed on a corrected figure: as a success, without the trial's own draw
+    var info = E.trialInfo(s, h);
+    if (info.phase >= info.stages - 1) { st.st = 2; st.got = 0; dirty(s); E.log(s, 'approval', h.name + ': now in practice (on a corrected figure).', h.year); }
+    else { st.ph = info.phase + 1; st.st = 0; st.got = 0; E.log(s, 'trial', h.name + ': ' + info.name + ' passed on a corrected figure.'); }
+  }
+  E.integrityText = function (s) { var v = Math.round(s.lab.integrity == null ? 100 : s.lab.integrity); return v >= 90 ? 'good' : v >= 60 ? 'strained' : 'poor'; };
   function addOp(s, o) { o.id = ++s.lab.opN; s.lab.ops.push(o); return o; }
   function reviewCost(s, round) {
     var r = E.rates(s, 0), f = Math.pow(1.6, round - 1);
@@ -849,6 +879,28 @@
     if (!o || !E.canAfford(s, o.cost)) return false;
     pay(s, o.cost);
     s.lab.ops.splice(s.lab.ops.indexOf(o), 1);
+    if (o.k === 'conf') {
+      addKnow(s, 300); s.lab.cites += 2;
+      s.lab.buffs.push({ r: 'patients', m: 1.5, until: s.played + 600 }); dirty(s);
+      E.log(s, 'conf', 'Conference: ' + pick(s, D.LAB.confTalk) + ' Patients ×1.5 for ten minutes; +2 citations.');
+      return true;
+    }
+    if (o.k === 'predatory') {
+      s.lab.cites += 3; s.lab.integrity = Math.max(0, s.lab.integrity - 6);
+      E.log(s, 'predatory', pick(s, D.LAB.predatory) + ' Integrity down.');
+      return true;
+    }
+    if (o.k === 'perish') {
+      s.lab.cites += 3; s.lab.integrity = Math.max(0, s.lab.integrity - 4);
+      E.log(s, 'perish', pick(s, D.LAB.perish) + ' Integrity down.');
+      return true;
+    }
+    if (o.k === 'fudge') {
+      var fst = s.ther[o.h], fh = E.therapy(o.h);
+      if (fst && fh && fst.st === 0) { passStage(s, fh, fst); s.lab.falsified += 1; s.lab.integrity = Math.max(0, s.lab.integrity - 15); }
+      E.log(s, 'falsified', pick(s, D.LAB.fudgeDone));
+      return true;
+    }
     if (o.k === 'grant') {
       if (rnd(s) < 0.55) {
         s.lab.buffs.push({ r: 'coin', m: 2.5, until: s.played + 300 }); dirty(s);
@@ -873,6 +925,7 @@
     for (var i = 0; i < s.lab.ops.length; i++) if (s.lab.ops[i].id === id) {
       var o = s.lab.ops.splice(i, 1)[0];
       if (o.k === 'review') E.log(s, 'review', pick(s, D.LAB.reviewRebut));
+      if (o.k === 'fudge') E.log(s, 'fail', 'The figure was left as it was. The trial stands as a failure.');
       return true;
     }
     return false;
