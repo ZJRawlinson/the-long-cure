@@ -72,12 +72,12 @@ ul, ol { list-style: none; }
 }
 .h-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }   /* title and Menu share a top edge */
 h1 { font-size: 20px; font-weight: 600; letter-spacing: 0.01em; min-width: 0; line-height: 1; margin-top: -1px; }
-#menu-btn { flex: none; min-width: 64px; text-align: center; font-size: 14px; padding: 4px 10px; }
-.h-when { font-size: 14px; line-height: 1.3; margin-top: -2px; }
+#menu-btn { flex: none; min-width: 64px; text-align: center; font-size: 14px; padding: 4px 10px; margin-bottom: -26px; position: relative; z-index: 1; }   /* hangs beside the lines below instead of pushing them down */
+.h-when { font-size: 14px; line-height: 1.3; margin-top: 5px; padding-right: 76px; }
 #h-year { font-family: var(--mono); font-size: 13px; font-variant-numeric: tabular-nums; margin-right: 0.6em; }
 #h-era { color: var(--accent); font-weight: 600; margin-right: 0.5em; }
 #h-span { color: var(--muted); white-space: nowrap; }
-#h-line { font-size: 14px; font-style: italic; line-height: 1.3; margin-top: 3px; }
+#h-line { font-size: 14px; font-style: italic; line-height: 1.3; margin-top: 3px; padding-right: 76px; }
 
 #scroll {
   flex: 1 0 auto; overflow-x: hidden;
