@@ -18,7 +18,7 @@
   E.OFFLINE_CAP = 24 * 3600;
   E.REPUTATION = 0.03;          // coin income bonus per therapy in practice
   E.LOG_MAX = 300;
-  E.BASE_HOUSE = 1;             // you start with one assistant's worth of room
+  E.BASE_HOUSE = 2;             // you start with room for two assistants (see D.STAFF_SCALE)
   var TR = D.TRIALS;
 
   // ── indexes
@@ -585,7 +585,7 @@
     // staff arrive while there is room and money
     var H = E.housing(s);
     if (s.pop < H && s.res.coin > 0) {
-      s.popT += dt * E.mods(s).pop * Math.max(0.1, 0.004 * s.pop);
+      s.popT += dt * E.mods(s).pop * Math.max(0.1 * (D.STAFF_SCALE || 1), 0.004 * (D.STAFF_SCALE || 1) * s.pop);
       while (s.popT >= 1 && s.pop < H) { s.pop += 1; s.popT -= 1; }
       if (s.pop >= H) s.popT = 0;
     }
