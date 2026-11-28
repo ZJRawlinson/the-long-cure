@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Long Cure</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="description" content="A text-only incremental game about five centuries of medicine against cancer.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="The Long Cure">
+<meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
+<meta name="theme-color" content="#f5f1e8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151412" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <div id="statusbar"></div>
+  <header id="top">
+    <div class="h-row">
+      <h1>The Long Cure</h1>
+      <button type="button" id="menu-btn" data-act="menu">Menu</button>
+    </div>
+    <p class="h-when"><span id="h-year">A.D. 1543</span><span id="h-era"></span><span id="h-span"></span></p>
+    <p id="h-line">No one counts the dead.</p>
+  </header>
+  <main id="scroll">
+    <section id="res" aria-label="Resources">
+      <table id="res-table"><tbody id="res-body"></tbody></table>
+    </section>
+    <section id="p-work" class="panel" aria-label="Work"></section>
+    <section id="p-staff" class="panel" aria-label="Staff" hidden></section>
+    <section id="p-research" class="panel" aria-label="Research" hidden></section>
+    <section id="p-clinic" class="panel" aria-label="Clinic" hidden></section>
+    <section id="p-ledger" class="panel" aria-label="Ledger" hidden></section>
+    <section id="p-journal" class="panel" aria-label="Journal" hidden></section>
+  </main>
+  <div id="toast" aria-live="polite" hidden></div>
+  <div id="devbar" role="toolbar" aria-label="Developer fast-forward" hidden>
+    <span id="dev-speed" class="mono">Dev · 1×</span>
+    <button type="button" data-act="dev-speed" data-n="1">1×</button><button type="button" data-act="dev-speed" data-n="10">10×</button><button type="button" data-act="dev-speed" data-n="100">100×</button><button type="button" data-act="dev-speed" data-n="1000">1000×</button><button type="button" data-act="dev-skip">Skip 1h</button>
+  </div>
+  <nav id="tabs" aria-label="Sections"></nav>
+</div>
+<div id="modal" hidden>
+  <div id="m-panel" role="dialog" aria-modal="true" aria-labelledby="m-title">
+    <p id="m-kicker" hidden></p>
+    <h2 id="m-title"></h2>
+    <div id="m-body"></div>
+    <div id="m-foot"></div>
+  </div>
+</div>
+<noscript><p class="noscript">The Long Cure needs JavaScript to run.</p></noscript>
+<script src="data.js"></script>
+<script src="tech.js"></script>
+<script src="therapies.js"></script>
+<script src="text_a.js"></script>
+<script src="text_b.js"></script>
+<script src="text_c.js"></script>
+<script src="text_d.js"></script>
+<script src="text_e.js"></script>
+<script src="balance.js"></script>
+<script src="engine.js"></script>
+<script src="ui.js"></script>
+<script>
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname))) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () { /* offline support is optional */ });
+  });
+}
+</script>
+</body>
+</html>
