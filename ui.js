@@ -475,12 +475,12 @@
       '<span class="name">\u00d710</span> <span class="cost" data-f="cost10">' + costSkel(c.cost) + '</span></button></div>';
   }
   function bldHtml(b) {
-    return '<button type="button" class="item bld" data-act="build" data-id="' + b.id + '">' +
+    return '<div class="qrow"><button type="button" class="item bld" data-act="build" data-id="' + b.id + '">' +
       '<span class="row"><span class="name">' + esc(b.name) + ' <span class="count" data-f="n"></span>' + newTag('b.' + b.id) + '</span> ' +
       '<span class="cost" data-f="cost">' + costSkel(b.cost) + '</span></span>' +
       '<span class="row"><span class="sub" data-f="prod"></span> <span class="eta" data-f="eta"></span></span>' +
       '<span class="why" data-f="eff" hidden></span>' +
-      ' <span class="flav">' + esc(b.text) + '</span></button>' + qBtn('b', b.id);
+      ' <span class="flav">' + esc(b.text) + '</span></button>' + qBtn('b', b.id) + '</div>';
   }
   function qBtn(k, id) { return '<button type="button" class="q" data-act="queue" data-k="' + k + '" data-id="' + id + '" hidden>Queue</button>'; }
   function collectQ(root) {
@@ -492,7 +492,8 @@
     if (!btn) return;
     var at = E.queued(state, k, id), free = state.queue.length < E.queueSlots(state);
     setHidden(btn, affordable && at < 0);
-    setText(btn, at >= 0 ? 'Queued (' + (at + 1) + ' of ' + state.queue.length + ') \u00b7 tap to remove' : free ? 'Add to queue' : 'Queue full (' + state.queue.length + '/' + E.queueSlots(state) + ')');
+    setHtml(btn, at >= 0 ? 'Queued ' + (at + 1) + '<small>tap to remove</small>' : free ? 'Queue' : 'Full<small>' + state.queue.length + '/' + E.queueSlots(state) + '</small>');
+    btn.setAttribute('aria-label', at >= 0 ? 'Queued, number ' + (at + 1) + '; tap to remove' : free ? 'Add to queue' : 'Queue full');
     setDisabled(btn, at < 0 && !free);
     setClass(btn, 'on', at >= 0);
   }
@@ -794,13 +795,13 @@
     if (!list.length) h.push('<p class="note">' + (owned.length ? 'Nothing further to study for now.' : 'Nothing to study yet.') + '</p>');
     list.forEach(function (t) {
       var tx = E.techText(t.id), fx = E.effectText(t);
-      h.push('<button type="button" class="item tech" data-act="tech" data-id="' + t.id + '">' +
+      h.push('<div class="qrow"><button type="button" class="item tech" data-act="tech" data-id="' + t.id + '">' +
         '<span class="row"><span class="name">' + esc(t.name) + (t.spec ? '<span class="tag spec">speculative</span>' : '') + newTag('t.' + t.id) + '</span> ' +
         '<span class="cost" data-f="cost">' + costSkel(E.techCost(t, state)) + '</span></span>' +
         (fx && t.opens == null ? '<span class="sub">' + esc(fx) + '</span>' : '') +   // what a new era brings stays a surprise until it opens
         '<span class="who"><span class="mono">' + t.year + '</span>' + (tx.who ? ' \u00b7 ' + esc(tx.who) : '') + '</span>' +
         (tx.text ? ' <span class="flav">' + esc(tx.text) + '</span>' : '') +
-        ' <span class="why" data-f="why" hidden></span></button>' + qBtn('t', t.id));
+        ' <span class="why" data-f="why" hidden></span></button>' + qBtn('t', t.id) + '</div>');
     });
     if (rum.length) {
       h.push('<h2 class="sec">Rumours</h2><p class="note">Something is waiting to be noticed. Follow the hint.</p>');
