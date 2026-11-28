@@ -239,7 +239,7 @@
   T('adc', 6, 2019, 'Antibody–drug conjugates', 14, { biologics: 2900, compounds: 80000 }, ['trastuzumab'], []);
   T('biobank', 6, 2018, 'Population genomics', 15, { seq: 32000 }, [], [['r', 'data', 1.5]]);
   T('kras', 6, 2021, 'Drugging KRAS', 16, { compute: 1.6e6, compounds: 1.6e5 }, ['deep_learning'], []);
-  T('bispecific', 6, 2014, 'T-cell engagers', 17, { biologics: 3800 }, ['humanised'], []);
+  T('bispecific', 6, 2014, 'Bispecific antibodies: T-cell engagers', 17, { biologics: 3800 }, ['humanised'], []);
   T('lnp', 6, 2018, 'Lipid nanoparticles', 18, { mrna: 480 }, ['modified_mrna'], [['craft', 'mrna_batch', 0.5]]);
   T('alphafold', 6, 2021, 'AlphaFold 2: protein structure prediction', 20, { compute: 3.2e6 }, ['deep_learning'], [['b', 'hts', 5], ['b', 'gpufarm', 2]], { big: true });
   T('mrna_vaccine', 6, 2020, 'mRNA vaccines', 22, { mrna: 1900 }, ['lnp'], [['r', 'knowledge', 1.3], ['j', 'rnachemist', 2]], { big: true });
@@ -264,6 +264,7 @@
   T('flash', 7, 2032, 'FLASH radiotherapy', 9, { power: 8000, compute: 1e6 }, [], [], { spec: true });
   T('hydrogel', 7, 2032, 'Tumour-responsive hydrogels', 7, { compounds: 1e5, designs: 150 }, ['ai_design'], [], { spec: true });
   T('alpha_conj', 7, 2033, 'Alpha-emitting antibody conjugates', 11, { biologics: 3000, isotopes: 6000 }, ['radioligand', 'radioimmuno'], [], { spec: true });
+  T('car_nk', 7, 2031, 'CAR-NK cells', 6, { doses: 600, celllines: 1e5 }, ['car_t'], [['craft', 'dose', 0.8]], { spec: true });
   T('in_vivo', 7, 2034, 'In vivo CAR-T', 14, { vectors: 720, mrna: 2900 }, ['allogeneic', 'lnp'], [['craft', 'dose', 0.3]], { spec: true });
   T('bbb', 7, 2035, 'Crossing the blood–brain barrier', 18, { doses: 2700, designs: 420 }, ['armoured'], [], { spec: true });
   T('detection', 7, 2036, 'Universal early detection', 22, { seq: 48000 }, ['liquid_biopsy', 'atlas'], [], { spec: true });
