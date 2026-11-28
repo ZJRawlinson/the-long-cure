@@ -1830,7 +1830,9 @@
       if (t.id !== 'work' && t.id !== 'journal') b.hidden = true;
       tabBar.appendChild(b); el.tabs[t.id] = b;
     });
-    D.RES.forEach(function (r) {
+    // stored resources (with a limit) first, then made things and anomalies, which have none
+    var unlimited = function (r) { return r.crafted || r.rare || E.craftFor(r.id) ? 1 : 0; };
+    D.RES.filter(function (r) { return !unlimited(r); }).concat(D.RES.filter(unlimited)).forEach(function (r) {
       var tr = doc.createElement('tr'); tr.hidden = true; tr.setAttribute('data-res', r.id);
       var a = doc.createElement('td'), b = doc.createElement('td'), c = doc.createElement('td'), d = doc.createElement('td');
       a.className = 'r-name rc-' + r.id; a.textContent = r.name; b.className = 'r-amt'; c.className = 'r-cap'; d.className = 'r-rate';
