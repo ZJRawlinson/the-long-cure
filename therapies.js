@@ -65,7 +65,7 @@
   H('provenge', 5, 2010, 'Sipuleucel-T', 'sipuleucel', 2, { prostate: 0.01 });
   // Era 6
   H('ctla4', 6, 2011, 'Ipilimumab', 'checkpoint', 0.5, { skin: 0.08 });
-  H('antipd1', 6, 2014, 'Anti-PD-1 antibodies', 'pd1', 0.6, { skin: 0.30, lung: 0.12, other: 0.12, uppergi: 0.03, gyn: 0.03, bowel: 0.02, blood: 0.02 });
+  H('antipd1', 6, 2014, 'Pembrolizumab and nivolumab', 'pd1', 0.6, { skin: 0.30, lung: 0.12, other: 0.12, uppergi: 0.03, gyn: 0.03, bowel: 0.02, blood: 0.02 });
   H('lungscreen', 6, 2011, 'Low-dose CT lung screening', 'ldct', 0.6, { lung: 0.08 });
   H('arpis', 6, 2011, 'Abiraterone and enzalutamide', 'arpi', 0.7, { prostate: 0.12 });
   H('cart19', 6, 2017, 'CD19 and BCMA CAR-T cells', 'car_t', 1, { child: 0.25, blood: 0.12 });

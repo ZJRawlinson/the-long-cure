@@ -10,7 +10,7 @@
   function ev(era, year, text) { X.events.push({ era: era, year: year, text: text }); }
 
   // ───────── Era 6 · Immunity (2010–2025): technologies
-  t("pd1", "Tasuku Honjo, Kyoto, 1992; S. Topalian et al., 2012; FDA, 2014",
+  t("pd1", "Tasuku Honjo, Kyoto, 1992; S. Topalian et al., 2012; pembrolizumab, FDA, 4 September 2014",
     "Honjo’s group found the PD-1 gene in 1992, switched on in dying T cells. In 2012 an antibody blocking it shrank tumours in 28% of 94 melanoma, 27% of 33 kidney and 18% of 76 lung cancer patients; three died of lung toxicity. Nobel Prize, 2018.");
   t("ldct", "National Lung Screening Trial Research Team, 33 US centres, 2011",
     "From 2002, 53,454 people at high risk were randomised to three yearly low-dose CT scans or chest X-rays. CT cut lung cancer deaths by 20%, but 96.4% of its positive results were false alarms, and about 18% of the cancers it found were judged overdiagnosed.");
@@ -68,7 +68,7 @@
 
   // ───────── Era 6 · Immunity: therapies
   h("ctla4", "In 676 patients with previously treated metastatic melanoma, ipilimumab lengthened median survival from 6.4 to 10.0 months; 10–15% had severe immune side effects, and 14 deaths were due to the study drugs.");
-  h("antipd1", "Against dacarbazine in 418 untreated patients with metastatic melanoma, nivolumab raised one-year survival from 42.1% to 72.9%, with fewer severe side effects than the chemotherapy (11.7% against 17.6%).");
+  h("antipd1", "Pembrolizumab (Keytruda) was the first anti-PD-1 antibody approved, for melanoma in September 2014; nivolumab followed that December. As first treatment for lung cancer with high PD-L1, pembrolizumab beat chemotherapy in 305 patients: five-year survival 31.9% against 16.3%. Against dacarbazine in 418 untreated patients with melanoma, nivolumab raised one-year survival from 42.1% to 72.9%.");
   h("lungscreen", "In the National Lung Screening Trial of 53,454 people at high risk, three yearly low-dose CT scans cut lung cancer deaths by 20% against chest X-rays; 96.4% of positive scans were false alarms.");
   h("arpis", "In men with castration-resistant prostate cancer after docetaxel, abiraterone lengthened median survival from 10.9 to 14.8 months (1,195 men) and enzalutamide from 13.6 to 18.4 months (1,199 men).");
   h("cart19", "A single infusion put 81% of 75 children and young adults with relapsed B-cell leukaemia into remission; 77% had cytokine release syndrome. BCMA CAR-T later drew responses in 73% of 128 myeloma patients.");
