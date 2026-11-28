@@ -1693,7 +1693,8 @@
   // ── start
   function init() {
     installColours();
-    el.scroll = $('scroll'); el.year = $('h-year'); el.era = $('h-era'); el.span = $('h-span'); el.line = $('h-line');
+    el.scroll = doc.scrollingElement || doc.documentElement;   // the page scrolls, not a panel (see style.css)
+    el.year = $('h-year'); el.era = $('h-era'); el.span = $('h-span'); el.line = $('h-line');
     el.resBox = $('res'); el.toast = $('toast'); el.notices = $('notices');
     el.devbar = $('devbar'); el.devSpeed = $('dev-speed');
     el.modal = $('modal'); el.mKicker = $('m-kicker'); el.mTitle = $('m-title'); el.mBody = $('m-body'); el.mFoot = $('m-foot');

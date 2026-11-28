@@ -33,7 +33,9 @@
 *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 [hidden] { display: none !important; }
 
-html, body { height: 100%; margin: 0; padding: 0; overflow: hidden; overscroll-behavior: none; }
+/* The page itself scrolls (not an inner panel), with the header and tab bar pinned. iOS 26 Safari treats a page whose
+   body never scrolls as a special case: it blurs the top edge and reserves its own toolbar space at the bottom. */
+html, body { margin: 0; padding: 0; overscroll-behavior-y: none; }
 html { background: var(--paper); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
   background: var(--paper); color: var(--ink);
@@ -46,7 +48,7 @@ ul, ol { list-style: none; }
 
 /* ── shell: a fixed column; only #scroll moves, so the header and tab bar never cover content */
 #app {
-  position: fixed; top: 0; bottom: 0; left: 0; right: 0;
+  position: relative; min-height: 100vh; min-height: 100dvh;
   max-width: 560px; margin: 0 auto;
   display: flex; flex-direction: column;
   background: var(--paper);
@@ -54,9 +56,9 @@ ul, ol { list-style: none; }
 @media (min-width: 562px) {
   #app { border-left: 1px solid var(--rule); border-right: 1px solid var(--rule); }
 }
-#statusbar { flex: none; height: env(safe-area-inset-top, 0px); background: var(--status); }
+#statusbar { flex: none; height: env(safe-area-inset-top, 0px); background: var(--status); position: -webkit-sticky; position: sticky; top: 0; z-index: 4; }
 #top {
-  flex: none; position: -webkit-sticky; position: sticky; top: 0; z-index: 2;
+  flex: none; position: -webkit-sticky; position: sticky; top: env(safe-area-inset-top, 0px); z-index: 3;
   background: var(--paper);
   border-bottom: 1px solid var(--ink);
   padding: 4px max(var(--pad), env(safe-area-inset-right, 0px)) 8px max(var(--pad), env(safe-area-inset-left, 0px));
@@ -71,9 +73,7 @@ h1 { font-size: 20px; font-weight: 600; letter-spacing: 0.01em; min-width: 0; }
 #h-line { font-size: 14px; font-style: italic; line-height: 1.3; margin-top: 3px; }
 
 #scroll {
-  flex: 1 1 auto; min-height: 0;
-  overflow-x: hidden; overflow-y: auto;
-  -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+  flex: 1 0 auto; overflow-x: hidden;
   padding: 8px max(var(--pad), env(safe-area-inset-right, 0px)) 28px max(var(--pad), env(safe-area-inset-left, 0px));
 }
 
@@ -230,7 +230,7 @@ button:active:not(:disabled) .cp { border-color: currentColor; }
 
 /* ── bottom tab bar (in flow at the foot of the column) */
 #tabs {
-  flex: none; display: flex;
+  flex: none; display: flex; position: -webkit-sticky; position: sticky; bottom: 0; z-index: 3;
   border-top: 1px solid var(--ink); background: var(--paper);
   padding: 0 env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
 }
@@ -249,6 +249,7 @@ button:active:not(:disabled) .cp { border-color: currentColor; }
 /* developer fast-forward: in the column's flow just above the tab bar, so it never covers content */
 #devbar {
   flex: none; display: flex; align-items: center; flex-wrap: nowrap;
+  position: -webkit-sticky; position: sticky; bottom: calc(54px + env(safe-area-inset-bottom, 0px)); z-index: 3;
   border-top: 1px dashed var(--accent); background: var(--paper);
   padding: 2px max(4px, env(safe-area-inset-right, 0px)) 2px max(4px, env(safe-area-inset-left, 0px));
   font-size: 13px; overflow-x: auto;
@@ -256,11 +257,11 @@ button:active:not(:disabled) .cp { border-color: currentColor; }
 #devbar #dev-speed { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--accent); margin-right: 2px; white-space: nowrap; }
 #devbar button { flex: 1 1 auto; min-height: 44px; min-width: 44px; padding: 4px 2px; margin-left: 2px; text-align: center; font-size: 13px; white-space: nowrap; }
 #devbar button.on { background: var(--ink); color: var(--paper); }
-#app.dev #toast { bottom: calc(104px + env(safe-area-inset-bottom, 0px)); }
+#app.dev #toast { bottom: calc(110px + env(safe-area-inset-bottom, 0px)); }
 
 #toast {
-  position: absolute; left: 0; right: 0; bottom: calc(54px + env(safe-area-inset-bottom, 0px));
-  margin: 0 var(--pad); padding: 6px 10px;
+  position: fixed; left: var(--pad); right: var(--pad); bottom: calc(60px + env(safe-area-inset-bottom, 0px));
+  max-width: calc(560px - 2 * var(--pad)); margin: 0 auto; padding: 6px 10px;
   background: var(--ink); color: var(--paper);
   font-size: 13px; line-height: 1.35; max-height: 3.4em; overflow: hidden; overflow-wrap: anywhere;
   pointer-events: none; z-index: 3;
@@ -412,3 +413,4 @@ button.q { display: block; width: 100%; min-height: 34px; margin-top: -1px; padd
   .tag.new { animation: fresh 1.2s ease-out 1; }
   @keyframes fresh { from { opacity: 0; } to { opacity: 1; } }
 }
+html:has(#modal:not([hidden])) { overflow: hidden; }   /* the page behind a dialog stays put */
