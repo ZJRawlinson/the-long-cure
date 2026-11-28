@@ -40,6 +40,7 @@ html { background: var(--paper); -webkit-text-size-adjust: 100%; text-size-adjus
 body {
   background: var(--paper); color: var(--ink);
   font: 16px/1.4 var(--serif);
+  font-variant-numeric: lining-nums;   /* digits the height of capitals, so numbers in sentences match the tables */
   touch-action: manipulation;
   -webkit-font-smoothing: antialiased;
 }
