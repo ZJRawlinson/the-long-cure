@@ -56,7 +56,7 @@
   // ── state
   E.newState = function (now, legacy) {
     var s = { v: SAVE_VERSION, t: now || 0, played: 0, era: 0, res: {}, bld: {}, tech: {}, ther: {}, seen: {}, rev: {},
-      made: {}, jobs: {}, vis: {}, pop: 0, popT: 0, log: [], ev: {}, nextEv: 300, seed: ((now || 1) >>> 0) || 1, clicks: 0,
+      made: {}, jobs: {}, vis: {}, peak: {}, pop: 0, popT: 0, log: [], ev: {}, nextEv: 300, seed: ((now || 1) >>> 0) || 1, clicks: 0,
       won: false, wonAt: 0, startedAt: now || 0, legacy: legacy || E.newLegacy(), lab: newLab(), queue: [], insight: {}, anomT: 0 };
     D.RES.forEach(function (r) { s.res[r.id] = 0; });
     E.log(s, 'era', D.ERAS[0].intro);
@@ -77,7 +77,7 @@
       for (var vt in s.tech || {}) s.vis['t.' + vt] = 1;
       f.vis = s.vis;
     }
-    ['res', 'bld', 'tech', 'ther', 'seen', 'rev', 'made', 'jobs', 'ev', 'vis', 'insight'].forEach(function (g) { if (!f[g] || typeof f[g] !== 'object' || Array.isArray(f[g])) f[g] = {}; });
+    ['res', 'bld', 'tech', 'ther', 'seen', 'rev', 'made', 'jobs', 'ev', 'vis', 'insight', 'peak'].forEach(function (g) { if (!f[g] || typeof f[g] !== 'object' || Array.isArray(f[g])) f[g] = {}; });
     if (!Array.isArray(f.log)) f.log = [];
     D.RES.forEach(function (r) { if (typeof f.res[r.id] !== 'number' || !isFinite(f.res[r.id]) || f.res[r.id] < 0) f.res[r.id] = 0; });
     for (var r in f.res) if (!idx.res[r]) delete f.res[r];
@@ -419,14 +419,18 @@
 
   /* First sight: a building, craft or technology appears only once the player holds at least GATE of each part of its cost
      (of whatever storage can hold, for parts larger than storage). Once seen it stays visible. Tools set E.noGate. */
-  E.GATE = 0.5;
+  E.GATE = 1 / 3;
   E.noGate = false;
   function gate(s, key, cost) {
     if (E.noGate || s.vis[key]) return true;
-    // judged on the main currency only (knowledge, else coin): a material being burned as fast as it is made
-    // must not hide the very thing that would show the player what they are short of
-    var caps = E.caps(s), keys = cost.knowledge ? ['knowledge'] : cost.coin ? ['coin'] : Object.keys(cost);
-    for (var i = 0; i < keys.length; i++) { var r = keys[i], need = Math.min(cost[r], caps[r]); if ((s.res[r] || 0) < E.GATE * need - 1e-9) return false; }
+    // shown once you have ever held a third of each cost (capped at storage): a material burned as fast as it is
+    // made cannot hide it for good, because what counts is the most you have had
+    var caps = E.caps(s), pk = s.peak || (s.peak = {});
+    for (var r in cost) {
+      var have = Math.max(pk[r] || 0, s.res[r] || 0), need = Math.min(cost[r], caps[r]);
+      if (have > (pk[r] || 0)) pk[r] = have;
+      if (have < E.GATE * need - 1e-9) return false;
+    }
     s.vis[key] = 1;
     return true;
   }
@@ -599,6 +603,8 @@
   // ── time
   E.tick = function (s, dt) {
     if (!(dt > 0)) return;
+    var pk = s.peak || (s.peak = {});   // the most of each resource ever held (for first sight of discoveries)
+    for (var pr in s.res) if (s.res[pr] > (pk[pr] || 0)) pk[pr] = s.res[pr];
     var fl = E.flows(s, dt), net = fl.net, caps = E.caps(s), r;
     for (r in net) {
       if (net[r] !== 0) s.res[r] = Math.max(0, Math.min(caps[r], s.res[r] + net[r] * dt));
