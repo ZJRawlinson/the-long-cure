@@ -133,7 +133,7 @@
     { id: 'instrument', until: 3, name: 'Instrument maker', era: 1, req: 'leeuwenhoek', craft: 'microscope', rate: 0.004, 'in': { coin: 0.3 }, text: 'Fits lenses into brass tubes that hold their focus.' },
     { id: 'surgeon', name: 'Hospital surgeon', era: 1, req: 'hospital', out: { cases: 0.05, knowledge: 0.2 }, 'in': { coin: 0.3, patients: 0.01 }, text: 'Treats what can be treated and writes up every case.' },
     { id: 'editor', until: 3, name: 'Editor', era: 1, req: 'transactions', craft: 'journal', rate: 0.002, 'in': { coin: 0.5 }, text: 'Turns letters and case reports into a volume others can cite.' },
-    { id: 'assistant', name: 'Laboratory assistant', era: 2, req: 'university', next: 'gradstudent', out: { notes: 5 }, 'in': { coin: 1 }, text: 'Washes the glassware, sets up the apparatus and keeps the laboratory book. Faraday started this way, under Davy, in 1813.' },
+    { id: 'assistant', name: 'Lab assistant', era: 2, req: 'university', next: 'gradstudent', out: { notes: 5 }, 'in': { coin: 1 }, text: 'Washes the glassware, sets up the apparatus and keeps the laboratory book. Faraday started this way, under Davy, in 1813.' },
     { id: 'professor', name: 'Professor', era: 2, req: 'university', out: { knowledge: 6 }, 'in': { coin: 3, notes: 0.5 }, text: 'Lectures, runs a laboratory and trains the next generation.' },
     { id: 'miner', name: 'Collier', era: 2, req: 'coal_gas', out: { coal: 0.6 }, 'in': { coin: 1 }, text: 'Cuts coal underground for the gasworks and the boilers.' },
     { id: 'chemist', name: 'Organic chemist', era: 2, req: 'organic_chem', out: { reagents: 0.05, knowledge: 3 }, 'in': { coin: 4, tar: 0.08, glass: 0.05 }, text: 'Distils and purifies. Breaks a great deal of glassware.' },
