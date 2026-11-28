@@ -259,4 +259,11 @@ test('era-bound jobs retire after their last era and free their workers', functi
   assert.strictEqual(u.jobs.grinder || 0, 0); assert.ok(!E.jobVisible(u, E.job('grinder'))); assert.strictEqual(E.idle(u), 5);
   assert.ok(E.jobVisible(u, E.job('copyist')) || true);
 });
+test('no job both costs and makes the same resource', function () {
+  D.JOBS.forEach(function (j) {
+    var outs = Object.keys(j.out || {}); if (j.craft) outs.push(E.craftDef(j.craft).out);
+    var ins = Object.keys(j['in'] || {}); if (j.craft) ins = ins.concat(Object.keys(E.craftDef(j.craft).cost));
+    outs.forEach(function (r) { assert.ok(ins.indexOf(r) < 0, j.id + ' costs and makes ' + r); });
+  });
+});
 console.log(n + ' tests passed');

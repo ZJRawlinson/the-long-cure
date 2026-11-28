@@ -119,12 +119,12 @@
   /* Staff jobs. Staff live in housing (buildings with `house`) and arrive over time. Every job pays wages (coin in `in`).
      A job either converts `in` to `out`, or performs a craft (`craft`, crafts per second per worker). */
   D.JOBS = [
-    { id: 'copyist', name: 'Copyist', era: 0, req: null, out: { notes: 0.6 }, 'in': { coin: 0.01 }, text: 'Copies your case notes fair and keeps the candle trimmed.' },
+    { id: 'copyist', name: 'Copyist', era: 0, req: null, next: 'assistant', out: { notes: 0.6 }, 'in': { coin: 0.01 }, text: 'Copies your case notes fair and keeps the candle trimmed.' },
     { id: 'physician', name: 'Physician', era: 0, req: null, out: { coin: 0.12, patients: 0.012 }, 'in': {}, text: 'Takes fees, and sends you the patients nobody else can help.' },
     { id: 'burner', name: 'Charcoal burner', era: 0, req: null, out: { fuel: 0.5 }, 'in': { coin: 0.02 }, text: 'Stacks wood under turf and lets it smoulder for days.' },
     { id: 'scholar', name: 'Scholar', era: 0, req: 'fabrica', next: 'philosopher', out: { knowledge: 0.12 }, 'in': { coin: 0.05, notes: 0.25, specimens: 0.006 }, text: 'Reads Galen against the opened body and writes down where they disagree.' },
     { id: 'prosector', name: 'Prosector', era: 0, req: 'fabrica', out: { specimens: 0.015 }, 'in': { coin: 0.04 }, text: 'Prepares the bodies of the executed for the anatomy lesson.' },
-    { id: 'barber', name: 'Barber-surgeon', era: 0, req: 'pare', next: 'surgeon', out: { coin: 0.1, notes: 0.4 }, 'in': { coin: 0.02, patients: 0.01 }, text: 'Bleeds, sets bones, dresses wounds and lances abscesses for a fee, and notes what he sees.' },
+    { id: 'barber', name: 'Barber-surgeon', era: 0, req: 'pare', next: 'surgeon', out: { coin: 0.08, notes: 0.4 }, 'in': { patients: 0.01 }, text: 'Bleeds, sets bones, dresses wounds and lances abscesses for a fee, and notes what he sees.' },
     { id: 'glassmaker', name: 'Glassmaker', era: 0, req: 'glassmaking', out: { glass: 0.1 }, 'in': { coin: 0.03, fuel: 0.4 }, text: 'Feeds the furnace and pulls clear glass from crushed pebbles and plant ash.' },
     { id: 'grinder', until: 3, name: 'Lens grinder', era: 0, req: 'lensgrinding', craft: 'lens', rate: 0.01, 'in': { coin: 0.04 }, text: 'Grinds discs of glass against a brass lap. The first ones are mostly scrap.' },
     { id: 'printer', until: 3, name: 'Printer', era: 0, req: 'printing', craft: 'treatise', rate: 0.004, 'in': { coin: 0.05 }, text: 'Sets type, pulls proofs and prints the sheets. Binding is another trade.' },
@@ -133,6 +133,7 @@
     { id: 'instrument', until: 3, name: 'Instrument maker', era: 1, req: 'leeuwenhoek', craft: 'microscope', rate: 0.004, 'in': { coin: 0.3 }, text: 'Fits lenses into brass tubes that hold their focus.' },
     { id: 'surgeon', name: 'Hospital surgeon', era: 1, req: 'hospital', out: { cases: 0.05, knowledge: 0.2 }, 'in': { coin: 0.3, patients: 0.01 }, text: 'Treats what can be treated and writes up every case.' },
     { id: 'editor', until: 3, name: 'Editor', era: 1, req: 'transactions', craft: 'journal', rate: 0.002, 'in': { coin: 0.5 }, text: 'Turns letters and case reports into a volume others can cite.' },
+    { id: 'assistant', name: 'Laboratory assistant', era: 2, req: 'university', next: 'gradstudent', out: { notes: 5 }, 'in': { coin: 1 }, text: 'Washes the glassware, sets up the apparatus and keeps the laboratory book. Faraday started this way, under Davy, in 1813.' },
     { id: 'professor', name: 'Professor', era: 2, req: 'university', out: { knowledge: 6 }, 'in': { coin: 3, notes: 0.5 }, text: 'Lectures, runs a laboratory and trains the next generation.' },
     { id: 'miner', name: 'Collier', era: 2, req: 'coal_gas', out: { coal: 0.6 }, 'in': { coin: 1 }, text: 'Cuts coal underground for the gasworks and the boilers.' },
     { id: 'chemist', name: 'Organic chemist', era: 2, req: 'organic_chem', out: { reagents: 0.05, knowledge: 3 }, 'in': { coin: 4, tar: 0.08, glass: 0.05 }, text: 'Distils and purifies. Breaks a great deal of glassware.' },
@@ -143,6 +144,7 @@
     { id: 'technician', name: 'Culture technician', era: 3, req: 'tissue_culture', out: { cells: 0.04 }, 'in': { coin: 30, reagents: 0.05, glass: 0.05 }, text: 'Keeps cells alive in sterile glass, and throws out the ones that are not.' },
     { id: 'keeper', name: 'Animal keeper', era: 3, req: 'institutes', out: { mice: 0.03 }, 'in': { coin: 30 }, text: 'Breeds mice for the laboratory; once strains are inbred, brother to sister, generation after generation.' },
     { id: 'investigator', name: 'Investigator', era: 3, req: 'institutes', next: 'molbio', out: { data: 0.4, knowledge: 60 }, 'in': { coin: 40, cells: 0.02, mice: 0.005 }, text: 'Designs experiments, runs them and writes them up.' },
+    { id: 'gradstudent', name: 'Graduate student', era: 4, req: 'nih', out: { notes: 30, data: 1 }, 'in': { coin: 100 }, text: 'Runs the bench work for a doctorate on a training grant, and keeps the laboratory book late into the night.' },
     { id: 'pharmacologist', name: 'Pharmacologist', era: 4, req: 'ccnsc', out: { compounds: 0.04, data: 2 }, 'in': { coin: 400, reagents: 0.4, mice: 0.03 }, text: 'Tests each compound against a transplanted mouse leukaemia.' },
     { id: 'molbio', name: 'Molecular biologist', era: 4, req: 'double_helix', out: { data: 6, knowledge: 800, enzymes: 0.01 }, 'in': { coin: 500, cells: 0.05, reagents: 0.05 }, text: 'Phage, gels, radioactive labels and long nights.' },
     { id: 'immunologist', name: 'Immunologist', era: 4, req: 'hybridoma', craft: 'antibody', rate: 0.002, 'in': { coin: 600 }, text: 'Fuses spleen cells with myeloma cells and screens thousands of clones.' },
