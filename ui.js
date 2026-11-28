@@ -633,18 +633,9 @@
     if (p.wages > 0) need.coin = (need.coin || 0) + p.wages * n;
     return need;
   }
-  function jobIO(j) {
-    var p = jobPer(j), s = '', outs = flowHtml(p.out, '+');
-    if (p.craft) {
-      outs.push('+' + fmtSmall(p.crate) + ' ' + rn(p.craft.out) + '/s (one every ' + E.fmtTime(1 / p.crate) + ')');
-      var mat = flowHtml(p.cin, '');
-      s += outs.join(', ') + (mat.length ? ' from ' + mat.join(', ') : '');
-    } else {
-      var ins = flowHtml(p.ins, '');
-      s += (outs.length ? outs.join(', ') : 'nothing') + (ins.length ? ' from ' + ins.join(', ') : '');
-    }
-    s += p.wages > 0 ? ' \u00b7 wages ' + fmtSmall(p.wages) + ' ' + rn('coin') + '/s' : ' \u00b7 no wages';
-    return s;
+  function jobIO(j) { // only what the one-line summary does not already say
+    var p = jobPer(j);
+    return p.craft && p.crate > 0 ? 'Each worker finishes one every ' + E.fmtTime(1 / p.crate) + '.' : '';
   }
   function jobBoosts(j) {
     var out = [], m = E.mods(state);
@@ -680,7 +671,7 @@
       '<span class="jsum" data-f="sum"></span></button><span class="count n-big" data-f="n"></span>' + btn(-1) + btn(1) + '</div>' +
       '<div class="why" data-f="eff" hidden></div>' +
       '<div class="jdet" data-f="det"' + (open ? '' : ' hidden') + '>' +
-      '<div class="sub" data-f="io"></div>' +
+      '<div class="sub" data-f="io" hidden></div>' +
       '<div class="boost" data-f="boost" hidden></div>' +
       '<div class="flav">' + esc(j.text) + '</div>' + jobLineage(j) +
       '<div class="ctl">' + btn(-10) + btn(10) + '</div></div></div>';
@@ -748,7 +739,7 @@
       setText(x.f.n, String(n));
       setHtml(x.f.sum, jobSummary(j));
       setHidden(x.f.det, !openJobs[id]);
-      if (openJobs[id]) setHtml(x.f.io, jobIO(j));
+      var io = openJobs[id] ? jobIO(j) : ''; setHtml(x.f.io, io); setHidden(x.f.io, !io);
       var eff = n > 0 ? effLine(F.eff['j:' + id], jobNeed(j, n), 'Working') : '';
       setHtml(x.f.eff, eff); setHidden(x.f.eff, !eff);
       var bo = openJobs[id] ? jobBoosts(j) : '';
