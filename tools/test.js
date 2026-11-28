@@ -16,7 +16,7 @@ test('cannot publish before era 2', function () {
 test('publish banks citations and starts a fresh run', function () {
   var s = E.newState(1); to(s, 2); s.lab.cites = 4;
   var c = E.citations(s).total, n2 = E.publish(s, [], null, 2);
-  assert.strictEqual(c, 3 * 4 + 4); assert.strictEqual(n2.legacy.cites, c + 3 * E.honourCount(n2)); assert.strictEqual(n2.legacy.pubs, 1);
+  assert.strictEqual(c, (3 * 4 + 4) * 2); assert.strictEqual(n2.legacy.cites, c + D.HONOUR_CITES * E.honourCount(n2)); assert.strictEqual(n2.legacy.pubs, 1);
   assert.strictEqual(n2.era, 0); assert.strictEqual(n2.played, 0); assert.strictEqual(n2.lab.cites, 0);
 });
 test('recruit spends citations; team limited to slots', function () {
@@ -127,7 +127,7 @@ test('legacy survives serialise and a malformed legacy is repaired', function ()
   var w = E.deserialize(JSON.stringify(old)); assert.ok(w.legacy && w.lab);
 });
 test('winning counts toward the third slot', function () {
-  var s = E.newState(1); assert.strictEqual(E.slots(s), 2); s.legacy.wins = 1; assert.strictEqual(E.slots(s), 3);
+  var s = E.newState(1); assert.strictEqual(E.slots(s), 2); s.legacy.pubs = 3; assert.strictEqual(E.slots(s), 3); s.legacy.pubs = 0; s.legacy.wins = 1; assert.strictEqual(E.slots(s), 3);
 });
 test('publish can recruit with the citations it earns', function () {
   var s = E.newState(1); to(s, 4); s.lab.cites = 10;
@@ -135,7 +135,7 @@ test('publish can recruit with the citations it earns', function () {
   assert.ok(c >= E.collab('fleming').cost);
   assert.strictEqual(E.publish(s, ['fleming'], null, 2, []), null, 'not recruited');
   var n2 = E.publish(s, ['fleming'], null, 2, ['fleming']);
-  assert.ok(n2 && n2.legacy.rec.fleming); assert.strictEqual(n2.legacy.cites, c - E.collab('fleming').cost + 3 * E.honourCount(n2));
+  assert.ok(n2 && n2.legacy.rec.fleming); assert.strictEqual(n2.legacy.cites, c - E.collab('fleming').cost + D.HONOUR_CITES * E.honourCount(n2));
   var t = E.newState(1); to(t, 2);
   assert.strictEqual(E.publish(t, [], null, 2, ['curie', 'franklin', 'mullis']), null, 'cannot overspend');
 });
@@ -175,7 +175,7 @@ test('publishing with Watson and Crick earns the pair honour', function () {
 test('endowments cost more each level and apply', function () {
   var s = E.newState(1); s.legacy.cites = 1e5; var c1 = E.endowCost(s, 'chair');
   assert.ok(E.endow(s, 'chair')); assert.ok(E.endowCost(s, 'chair') > c1);
-  assert.ok(Math.abs(E.mods(s).r.knowledge - 1.05) < 1e-9);
+  assert.ok(Math.abs(E.mods(s).r.knowledge - 1.08) < 1e-9);
   assert.ok(E.endow(s, 'bequest')); assert.strictEqual(E.offlineCap(s), E.OFFLINE_CAP + 4 * 3600);
   for (var i = 0; i < 20; i++) E.endow(s, 'chair'); assert.strictEqual(E.endowLevel(s, 'chair'), 10); assert.strictEqual(E.endowCost(s, 'chair'), null);
 });

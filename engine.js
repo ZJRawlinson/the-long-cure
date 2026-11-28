@@ -181,9 +181,9 @@
     }
     (s.lab.buffs || []).forEach(function (b) { if (b.until > s.played) mul(m.r, b.r, b.m); });
     var en = (s.legacy && s.legacy.endow) || {};
-    if (en.chair) mul(m.r, 'knowledge', Math.pow(1.05, en.chair));
-    if (en.fellowship) m.nmult *= Math.pow(0.96, en.fellowship);
-    if (en.almshouse) m.pop *= Math.pow(1.1, en.almshouse);
+    if (en.chair) mul(m.r, 'knowledge', Math.pow(1.08, en.chair));
+    if (en.fellowship) m.nmult *= Math.pow(0.95, en.fellowship);
+    if (en.almshouse) m.pop *= Math.pow(1.15, en.almshouse);
     for (var bid in s.bld) {
       var b = idx.bld[bid], n = s.bld[bid]; if (!b || !n || !b.boost) continue;
       for (var jid in b.boost) m.jb[jid] = (m.jb[jid] || 1) + n * b.boost[jid];
@@ -641,7 +641,7 @@
       E.log(s, 'big', 'Gregor Mendel has kept your old notes: ' + s.legacy.mendel.length + ' discoveries are already in the notebook.');
     }
   }
-  E.slots = function (s) { return s.legacy.wins > 0 ? D.LEGACY.slotsAfterWin : D.LEGACY.slots; };
+  E.slots = function (s) { var L = D.LEGACY; return s.legacy.wins > 0 || s.legacy.pubs >= L.slotsAfterPubs ? L.slotsAfterWin : L.slots; };
   E.team = function (s) { return (s.legacy && s.legacy.team) || []; };
   E.hasCollab = function (s, id) { return has(E.team(s), id); };
   E.pair = function (s) { var t = E.team(s); return has(t, 'watson') && has(t, 'crick'); };
@@ -674,7 +674,7 @@
     var sv = E.survival(s).overall, n = E.approvedCount(s);
     var base = 3 * s.era * s.era + 1.5 * n + 250 * sv * sv + (s.won ? 150 : 0), bonus = s.lab.cites || 0;
     var credit = E.hasCollab(s, 'franklin') && !E.grudge(s) ? D.LEGACY.franklinCredit : 1;
-    return { base: base, bonus: bonus, credit: credit, total: Math.round((base + bonus) * credit) };
+    return { base: base, bonus: bonus, credit: credit, mult: D.LEGACY.citeMult || 1, total: Math.round((base + bonus) * credit * (D.LEGACY.citeMult || 1)) };
   };
   E.recruit = function (s, id) {
     var c = idx.collab[id], g = s.legacy;
