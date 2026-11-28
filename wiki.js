@@ -17,7 +17,7 @@
   function resLink(id) { return '<a href="#Resources/' + id + '">' + esc(resName(id)) + '</a>'; }
   function techLink(id) { var t = E.tech(id); return t ? '<a href="#Discoveries/' + id + '">' + esc(t.name) + '</a>' : esc(id); }
   function bldLink(id) { var b = E.building(id); return b ? '<a href="#Institutions/' + id + '">' + esc(b.name) + '</a>' : esc(id); }
-  function jobLink(id) { var j = E.job(id); return j ? '<a href="#Staff/' + id + '">' + esc(j.name) + '</a>' : esc(id); }
+  function jobLink(id) { var j = E.job(id); return j ? '<a href="#Workers/' + id + '">' + esc(j.name) + '</a>' : esc(id); }
   function costHtml(c) { var o = []; for (var r in c) o.push('<span class="mono">' + fmt(c[r]) + ' ' + resLink(r) + '</span>'); return o.join(', ') || '—'; }   // costs read as in the game: wholly monospaced
   function flowHtml(o, unit) { var a = []; for (var r in (o || {})) a.push('<span class="mono">' + fmt(o[r]) + ' ' + resLink(r) + (unit || '/s') + '</span>'); return a.join(', '); }
   function table(head, rows) {
@@ -47,7 +47,7 @@
     if (b.out) p.push('makes ' + flowHtml(b.out));
     if (b['in']) p.push('uses ' + flowHtml(b['in']));
     if (b.cap) { x = []; for (var r in b.cap) x.push('+' + fmt(b.cap[r]) + ' ' + resLink(r)); p.push('stores ' + x.join(', ')); }
-    if (b.house) p.push('houses ' + b.house + ' staff');
+    if (b.house) p.push('houses ' + b.house + (b.house === 1 ? ' worker' : ' workers'));
     if (b.boost) { x = []; for (var j in b.boost) x.push(jobLink(j) + ' +' + Math.round(b.boost[j] * 100) + '%'); p.push('boosts ' + x.join(', ')); }
     if (b.max != null) p.push('at most ' + b.max);
     return p.join('; ');
@@ -73,7 +73,7 @@
   var P = {};
   var NAV = [
     ['The game', ['Main_Page', 'Beginners_guide', 'Eras', 'Tips']],
-    ['Economy', ['Resources', 'Institutions', 'Staff', 'Making', 'Queue']],
+    ['Economy', ['Resources', 'Institutions', 'Workers', 'Making', 'Queue']],
     ['Science and medicine', ['Discoveries', 'Therapies', 'Clinical_trials', 'Landmark_trials', 'Tumour_groups', 'Hallmarks']],
     ['Prestige', ['Publishing', 'Collaborators', 'Endowments', 'Honours']],
     ['Lab life', ['Anomalies', 'Lab_events', 'World_events', 'The_notebook']]
@@ -90,7 +90,7 @@
       '<div class="note-box">This wiki is generated from the game’s own data, so it is always up to date with the version beside it. It contains spoilers: hidden discoveries, chance discoveries and hidden honours are listed in full. Spoilers for hidden honours are blurred until you tap them.</div>' +
       '<h2>At a glance</h2><ul>' +
       '<li><a href="#Eras">' + D.ERAS.length + ' eras</a>, <a href="#Discoveries">' + nT + ' discoveries</a>, <a href="#Therapies">' + nH + ' therapies</a></li>' +
-      '<li><a href="#Resources">' + D.RES.length + ' resources</a>, <a href="#Institutions">' + D.BUILDINGS.length + ' institutions</a>, <a href="#Staff">' + D.JOBS.length + ' jobs</a>, <a href="#Making">' + D.CRAFTS.length + ' things to make</a></li>' +
+      '<li><a href="#Resources">' + D.RES.length + ' resources</a>, <a href="#Institutions">' + D.BUILDINGS.length + ' institutions</a>, <a href="#Workers">' + D.JOBS.length + ' jobs</a>, <a href="#Making">' + D.CRAFTS.length + ' things to make</a></li>' +
       '<li><a href="#Collaborators">' + D.COLLABS.length + ' collaborators</a>, <a href="#Endowments">' + D.ENDOW.length + ' endowments</a>, <a href="#Honours">' + D.HONOURS.length + ' honours</a></li></ul>' +
       '<h2>Where to start</h2><p>New to the game? Read the <a href="#Beginners_guide">Beginner’s guide</a>, then the <a href="#Tips">Tips</a>. Looking something up? Use the search box, or the contents on the left.</p>' +
       '<h2>Pages</h2>' + NAV.map(function (g) { return '<h3>' + esc(g[0]) + '</h3><p>' + g[1].map(function (k) { return '<a href="#' + k + '">' + esc(title(k)) + '</a>'; }).join(' · ') + '</p>'; }).join('') };
@@ -101,8 +101,8 @@
       '<h2>The first minutes</h2><ol>' +
       '<li><b>Observe.</b> Tap Observe on the Work tab to gain ' + resLink('notes') + '. Everything begins with them.</li>' +
       '<li><b>Your first discovery.</b> At ' + fmt(E.techCost(E.tech('fabrica')).notes) + ' observations the Research tab offers ' + techLink('fabrica') + '. It unlocks scholars and prosectors, and the Ledger.</li>' +
-      '<li><b>Money and rooms.</b> A ' + bldLink('patron') + ' pays ' + resLink('coin') + '; ' + bldLink('lodgings') + ' house staff. Staff arrive by themselves while there is room and you have any coin, faster the more you already have.</li>' +
-      '<li><b>Put people to work.</b> On the Staff tab assign workers to jobs. Workers draw no wages; most jobs turn one resource into another. A job short of an input runs at a fraction of capacity, and says which input is short.</li>' +
+      '<li><b>Money and rooms.</b> A ' + bldLink('patron') + ' pays ' + resLink('coin') + '; ' + bldLink('lodgings') + ' house workers. Workers arrive by themselves while there is room and you have any coin, faster the more you already have.</li>' +
+      '<li><b>Put people to work.</b> On the Workers tab assign workers to jobs. Workers draw no wages; most jobs turn one resource into another. A job short of an input runs at a fraction of capacity, and says which input is short.</li>' +
       '<li><b>Storage.</b> Most resources have a limit. Anything that costs more than you can store shows “needs storage”: build storage (a ' + bldLink('study') + ', a ' + bldLink('strongbox') + ', later libraries and warehouses).</li></ol>' +
       '<h2>How things appear</h2><ul>' +
       '<li>An institution, a craft or a discovery appears once you hold at least half of each part of its cost (or half of what storage can hold). Once seen it stays.</li>' +
@@ -147,7 +147,7 @@
     return { title: 'Institutions', sub: 'Buildings, endowments and contracts. Each one bought raises the price of the next by its ratio.', html: h.join('') };
   };
 
-  P.Staff = function () {
+  P.Workers = function () {
     var g = byEra(D.JOBS, function (j) { return j.req ? techEra(j.req) : j.era; }), h = [];
     Object.keys(g).forEach(function (e) {
       h.push('<h2>' + esc(era(+e).name) + '</h2>');
@@ -155,12 +155,12 @@
         var ins = j['in'] || {};
         var c = j.craft ? E.craftDef(j.craft) : null;
         var prev = E.jobFrom(j.id), lineage = (prev ? '<span class="who">Evolves from ' + jobLink(prev.id) + '.</span>' : '') + (j.next ? '<span class="who">Evolves into ' + jobLink(j.next) + '.</span>' : '') + (j.until != null ? '<span class="who">No longer needed after ' + eraLink(j.until) + '.</span>' : '');
-        return row('Staff-' + j.id, ['<b>' + esc(j.name) + '</b><span class="who">' + esc(j.text) + '</span>' + lineage, reqOf(j),
+        return row('Workers-' + j.id, ['<b>' + esc(j.name) + '</b><span class="who">' + esc(j.text) + '</span>' + lineage, reqOf(j),
           c ? '<span class="mono">' + j.rate + '</span> ' + resLink(c.out) + '/s, paying its <a href="#Making/' + c.id + '">making cost</a>' : flowHtml(j.out),
           flowHtml(ins) || '—']);
       })));
     });
-    return { title: 'Staff', sub: 'Staff arrive while you have housing to spare and any coin at all; the more you have, the faster they come.', html: h.join('') };
+    return { title: 'Workers', sub: 'Workers arrive while you have housing to spare and any coin at all; the more you have, the faster they come.', html: h.join('') };
   };
 
   P.Making = function () {
@@ -169,7 +169,7 @@
       return row('Making-' + c.id, ['<b>' + esc(c.name) + '</b><span class="who">' + esc(c.text) + '</span>', resLink(c.out), reqOf(c), costHtml(c.cost),
         Lr ? 'falls to ' + pct(Lr.floor) + ' of the first<span class="who">×(1 + made/' + Lr.k + ')<sup>−' + Lr.b + '</sup></span>' : '—']);
     });
-    return { title: 'Making', sub: 'Crafted resources are made by hand on the Work tab, or by craft jobs on the Staff tab. They are never limited by storage.',
+    return { title: 'Making', sub: 'Crafted resources are made by hand on the Work tab, or by craft jobs on the Workers tab. They are never limited by storage.',
       html: table(['Make', 'Gives', 'Unlocked by', 'First costs', 'Learning curve'], rows) +
         '<p>Every unit made makes the next cheaper, down to a floor: cost = first cost × max(floor, (1 + made ÷ k)<sup>−b</sup>). Some discoveries cut costs further.</p>' };
   };
@@ -341,7 +341,7 @@
   NAV.forEach(function (g) { g[1].forEach(function (k) { idx(k, '', title(k), ''); }); });
   D.RES.forEach(function (r) { idx('Resources', r.id, r.name, 'resource'); });
   D.BUILDINGS.forEach(function (b) { idx('Institutions', b.id, b.name, b.text); });
-  D.JOBS.forEach(function (j) { idx('Staff', j.id, j.name, j.text); });
+  D.JOBS.forEach(function (j) { idx('Workers', j.id, j.name, j.text); });
   D.CRAFTS.forEach(function (c) { idx('Making', c.id, c.name, c.text); });
   D.TECHS.forEach(function (t) { var x = E.techText(t.id); idx('Discoveries', t.id, t.name, x.who + ' ' + x.text + ' ' + (t.hint || '')); });
   D.THERAPIES.forEach(function (h) { idx('Therapies', h.id, h.name, (h.trial || '') + ' ' + E.therapyText(h.id).text); });

@@ -222,7 +222,7 @@
   D.ENDOW = [
     { id: 'chair', name: 'Endowed chair', text: 'Knowledge +8% per level.', max: 10, base: 30, grow: 1.45 },
     { id: 'fellowship', name: 'Travelling fellowship', text: 'Trials need 5% fewer patients per level.', max: 5, base: 40, grow: 1.6 },
-    { id: 'almshouse', name: 'Almshouses', text: 'Staff arrive 15% faster per level.', max: 5, base: 25, grow: 1.5 },
+    { id: 'almshouse', name: 'Almshouses', text: 'Workers arrive 15% faster per level.', max: 5, base: 25, grow: 1.5 },
     { id: 'bequest', name: 'Bequest', text: 'Time away: four more hours credited per level.', max: 6, base: 20, grow: 1.5 }
   ];
 
