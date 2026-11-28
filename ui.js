@@ -1073,7 +1073,7 @@
       h.push('<h2>What is understood</h2>');
       lines.forEach(function (l) { h.push('<p>' + esc(l) + '</p>'); });
     }
-    if (state.era >= 5) h.push('<p>Research integrity: <span class="mono">' + Math.round(state.lab.integrity == null ? 100 : state.lab.integrity) + '%</span> (' + E.integrityText(state) + ')' + (state.lab.falsified ? ', ' + state.lab.falsified + ' figure' + (state.lab.falsified === 1 ? '' : 's') + ' corrected' : '') + '.</p>');
+    if (state.era >= 5) h.push('<p>Research integrity: <span>' + Math.round(state.lab.integrity == null ? 100 : state.lab.integrity) + '%</span> (' + E.integrityText(state) + ')' + (state.lab.falsified ? ', ' + state.lab.falsified + ' figure' + (state.lab.falsified === 1 ? '' : 's') + ' corrected' : '') + '.</p>');
     var n = E.approvedCount(state);
     if (n) h.push('<h2>In practice</h2><p>' + n + ' ' + plural(n, 'therapy', 'therapies') + ' in practice.</p>');
     var lm = approvedList().filter(function (t) { return t.trial; });
@@ -1084,9 +1084,9 @@
     }
     if (E.canPublish(state) || state.legacy.pubs > 0) h.push(legacyHtml());
     else if (E.honourCount(state)) h.push(honoursHtml());
-    h.push('<h2>Institution</h2><p>Staff: <span class="mono">' + Math.floor(state.pop) + '</span> (housing ' + E.housing(state) + ', idle ' + E.idle(state) + ')</p>' +
-      '<p>Discoveries by chance: <span class="mono">' + chance + '</span></p>' +
-      '<p>Time played: <span class="mono" data-f="played"></span></p><p>Observations made by hand: <span class="mono" data-f="clicks"></span></p>');
+    h.push('<h2>Institution</h2><p>Staff: <span>' + Math.floor(state.pop) + '</span> (housing ' + E.housing(state) + ', idle ' + E.idle(state) + ')</p>' +
+      '<p>Discoveries by chance: <span>' + chance + '</span></p>' +
+      '<p>Time played: <span data-f="played"></span></p><p>Observations made by hand: <span data-f="clicks"></span></p>');
     if (md === 'bound') h.push('<p class="nb-sign"><span>Signed: <i>(you)</i></span><span>Countersigned: <i>' + esc(signer()) + '</i></span></p>');
     if (md === 'eln') h.push('<p class="nb-sign eln"><span>e-Signed by you · 21 CFR Part 11</span><span data-f="saved"></span></p>');
     h.push('<div class="donate"><h2>The real work</h2><p>The last ward has not been built yet. Research like this is paid for, mostly, by people who give.</p>' +
@@ -1123,7 +1123,7 @@
     h.push('<h2>Publication</h2>');
     var c = E.citations(state);
     if (E.canPublish(state)) {
-      h.push('<p>Writing this run up now would earn <span class="mono">' + c.total + '</span> ' + plural(c.total, 'citation', 'citations') + '.</p>' +
+      h.push('<p>Writing this run up now would earn <span>' + c.total + '</span> ' + plural(c.total, 'citation', 'citations') + '.</p>' +
         '<div class="btns"><button type="button" data-act="pub-open">Write it up…</button></div>');
     } else {
       h.push('<p>Nothing worth publishing yet. A run can be written up from ' + esc(D.ERAS[D.LEGACY.publishEra].name) + ' (' + esc(D.ERAS[D.LEGACY.publishEra].span) + ').</p>');
@@ -1132,7 +1132,7 @@
     if (g.history.length) {
       h.push('<ol class="pubs">');
       g.history.slice(-5).reverse().forEach(function (x) {
-        h.push('<li><span class="mono">No. ' + x.n + '</span> A.D. ' + x.year + ', ' + esc((D.ERAS[x.era] || D.ERAS[0]).name) + ', ' + pct(x.surv || 0) + ' averted: ' + x.cites + ' citations</li>');
+        h.push('<li><span>No. ' + x.n + '</span> A.D. ' + x.year + ', ' + esc((D.ERAS[x.era] || D.ERAS[0]).name) + ', ' + pct(x.surv || 0) + ' averted: ' + x.cites + ' citations</li>');
       });
       h.push('</ol>');
     }
@@ -1145,7 +1145,7 @@
     var g = state.legacy, h = ['<h2>Endowments</h2><p class="note">Permanent, bought with banked citations (' + E.fmtInt(g.cites) + ').</p><ul class="endow">'];
     D.ENDOW.forEach(function (e) {
       var lv = E.endowLevel(state, e.id), c = E.endowCost(state, e.id);
-      h.push('<li><span><b>' + esc(e.name) + '</b> ' + (lv ? '<span class="mono">' + lv + '/' + e.max + '</span>' : '') + '<br><span class="note">' + esc(e.text) + '</span></span>' +
+      h.push('<li><span><b>' + esc(e.name) + '</b> ' + (lv ? '<span>' + lv + '/' + e.max + '</span>' : '') + '<br><span class="note">' + esc(e.text) + '</span></span>' +
         (c == null ? '<span class="note">complete</span>' : '<button type="button" data-act="endow" data-id="' + e.id + '"' + (g.cites < c ? ' disabled' : '') + '>' + c + ' citations</button>') + '</li>');
     });
     h.push('</ul>');
@@ -1162,10 +1162,10 @@
   function recordsHtml() {
     var r = E.records(state);
     if (!r.runs) return '';
-    return '<h2>Records</h2><p>Runs published: <span class="mono">' + r.runs + '</span>' +
-      (r.fastest != null ? '<br>Fastest to the last ward: <span class="mono">' + esc(E.fmtTime(r.fastest)) + '</span>' : '') +
-      (r.best ? '<br>Most-cited paper: <span class="mono">No. ' + r.best.n + ', ' + r.best.cites + ' citations</span>' : '') +
-      '<br>Furthest reached: <span class="mono">A.D. ' + r.furthest + '</span></p>';
+    return '<h2>Records</h2><p>Runs published: <span>' + r.runs + '</span>' +
+      (r.fastest != null ? '<br>Fastest to the last ward: <span>' + esc(E.fmtTime(r.fastest)) + '</span>' : '') +
+      (r.best ? '<br>Most-cited paper: <span>No. ' + r.best.n + ', ' + r.best.cites + ' citations</span>' : '') +
+      '<br>Furthest reached: <span>A.D. ' + r.furthest + '</span></p>';
   }
   function updateLedger() {
     var html = ledgerHtml();
@@ -1304,7 +1304,7 @@
     if (c.integ < 1) h.push('<tr><td>Research integrity (' + Math.round(state.lab.integrity == null ? 100 : state.lab.integrity) + '%)</td><td>×' + c.integ.toFixed(2) + '</td></tr>');
     if (pubm && pubm.oa) h.push('<tr><td>Open access</td><td>×1.25 for ' + E.fmtInt(E.apc(state)) + ' coin</td></tr>');
     h.push('<tr class="tot"><td>Citations</td><td>' + c.total + '</td></tr></tbody></table>');
-    h.push('<p class="note">To spend: <span class="mono">' + E.fmtInt(avail) + '</span> (' + E.fmtInt(g.cites) + ' banked + ' + c.total + ' from this paper). ' +
+    h.push('<p class="note">To spend: <span>' + E.fmtInt(avail) + '</span> (' + E.fmtInt(g.cites) + ' banked + ' + c.total + ' from this paper). ' +
       'Collaborators: ' + team.length + ' of ' + slots + ' slots' + (slots < D.LEGACY.slotsAfterWin ? '; a third opens at your third publication, or once you have won.' : '.') + ' Citations you do not spend here stay banked for endowments in the Ledger.</p>');
     h.push('<div class="collab-list">');
     D.COLLABS.forEach(function (x) {
@@ -1334,7 +1334,7 @@
       h.push('</div>' + (block ? '<p class="note">' + esc(block) + '</p>' : '') + '</div>');
     });
     h.push('</div>');
-    if (state.era >= 6) h.push('<p><label><input type="checkbox" id="pub-oa"' + (pubm.oa ? ' checked' : '') + (state.res.coin < E.apc(state) ? ' disabled' : '') + '> Open access: pay <span class="mono">' + E.fmtInt(E.apc(state)) + '</span> coin for ×1.25 citations</label></p>');
+    if (state.era >= 6) h.push('<p><label><input type="checkbox" id="pub-oa"' + (pubm.oa ? ' checked' : '') + (state.res.coin < E.apc(state) ? ' disabled' : '') + '> Open access: pay <span>' + E.fmtInt(E.apc(state)) + '</span> coin for ×1.25 citations</label></p>');
     if (pubm.confirm === 0) h.push('<div class="btns"><button type="button" data-act="pub-go">Publish</button></div>');
     else h.push('<p class="note err">This run ends now. Publish and begin again in 1543?</p><div class="btns"><button type="button" data-act="pub-go">Yes, publish</button><button type="button" data-act="pub-cancel">Cancel</button></div>');
     return h.join('');
@@ -1481,9 +1481,9 @@
   }
   function showAway(res) {
     var h = [], any = false, list = res.entries || [], MAXE = 40, rows = [];
-    h.push('<p>Time credited: <span class="mono">' + esc(E.fmtTime(res.seconds)) + '</span>.' +
+    h.push('<p>Time credited: <span>' + esc(E.fmtTime(res.seconds)) + '</span>.' +
       (res.capped ? ' You were gone longer; at most ' + esc(E.fmtTime(res.cap || E.OFFLINE_CAP)) + ' are credited.' : '') + '</p>');
-    if (res.bonus > 1) h.push('<p class="note">Marie Curie\u2019s sources kept decaying while you were gone: <span class="mono">+' + esc(E.fmtTime(res.bonus)) + '</span> more.</p>');
+    if (res.bonus > 1) h.push('<p class="note">Marie Curie\u2019s sources kept decaying while you were gone: <span>+' + esc(E.fmtTime(res.bonus)) + '</span> more.</p>');
     D.RES.forEach(function (x) {
       var r = x.id; if (!(res.gained && res.gained[r] > 0)) return;
       var shown = fmtRes(r, res.gained[r]);

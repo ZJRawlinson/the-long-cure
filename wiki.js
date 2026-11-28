@@ -18,8 +18,8 @@
   function techLink(id) { var t = E.tech(id); return t ? '<a href="#Discoveries/' + id + '">' + esc(t.name) + '</a>' : esc(id); }
   function bldLink(id) { var b = E.building(id); return b ? '<a href="#Institutions/' + id + '">' + esc(b.name) + '</a>' : esc(id); }
   function jobLink(id) { var j = E.job(id); return j ? '<a href="#Staff/' + id + '">' + esc(j.name) + '</a>' : esc(id); }
-  function costHtml(c) { var o = []; for (var r in c) o.push('<span class="mono">' + fmt(c[r]) + '</span> ' + resLink(r)); return o.join(', ') || '—'; }
-  function flowHtml(o, unit) { var a = []; for (var r in (o || {})) a.push('<span class="mono">' + fmt(o[r]) + '</span> ' + resLink(r) + (unit || '/s')); return a.join(', '); }
+  function costHtml(c) { var o = []; for (var r in c) o.push('<span class="mono">' + fmt(c[r]) + ' ' + resLink(r) + '</span>'); return o.join(', ') || '—'; }   // costs read as in the game: wholly monospaced
+  function flowHtml(o, unit) { var a = []; for (var r in (o || {})) a.push('<span class="mono">' + fmt(o[r]) + ' ' + resLink(r) + (unit || '/s') + '</span>'); return a.join(', '); }
   function table(head, rows) {
     return '<div class="scroll"><table class="wikitable"><thead><tr>' + head.map(function (h) { return '<th>' + h + '</th>'; }).join('') +
       '</tr></thead><tbody>' + rows.join('') + '</tbody></table></div>';
