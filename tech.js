@@ -116,6 +116,7 @@
   T('magic_bullet', 3, 1909, 'The magic bullet', 7, { reagents: 2500, dyes: 400 }, ['institutes'], [['b', 'foundation', 1.5]],
     { rv: { res: { dyes: 300 } }, hint: 'If a dye can stain one kind of cell and not another, perhaps a poison can be made to do the same.' });
   T('rous', 3, 1911, 'A tumour virus', 8, { cells: 25, data: 40 }, ['tissue_culture'], [], { cause: 'Viruses (Rous)' });
+  T('warburg', 3, 1924, 'Tumour metabolism', 12, { cells: 30, data: 120 }, ['tissue_culture'], [['j', 'investigator', 1.2]]);
   T('coal_tar', 3, 1915, 'Chemical carcinogenesis', 10, { tar: 2500, data: 80 }, ['tissue_culture'], [],
     { cause: 'Coal tar and its hydrocarbons (Yamagiwa)', rv: { res: { data: 50 } }, hint: 'Paint coal tar on a rabbit’s ear, every few days, for months.' });
   T('inbred_mice', 3, 1929, 'Inbred mice', 12, { data: 120 }, ['mendel2', 'tissue_culture'], []);
@@ -239,8 +240,9 @@
   T('kras', 6, 2021, 'Drugging KRAS', 16, { compute: 1.6e6, compounds: 1.6e5 }, ['deep_learning'], []);
   T('bispecific', 6, 2014, 'T-cell engagers', 17, { biologics: 3800 }, ['humanised'], []);
   T('lnp', 6, 2018, 'Lipid nanoparticles', 18, { mrna: 480 }, ['modified_mrna'], [['craft', 'mrna_batch', 0.5]]);
-  T('alphafold', 6, 2021, 'Protein structure prediction', 20, { compute: 3.2e6 }, ['deep_learning'], [['b', 'hts', 5], ['b', 'gpufarm', 2]], { big: true });
+  T('alphafold', 6, 2021, 'AlphaFold 2: protein structure prediction', 20, { compute: 3.2e6 }, ['deep_learning'], [['b', 'hts', 5], ['b', 'gpufarm', 2]], { big: true });
   T('mrna_vaccine', 6, 2020, 'mRNA vaccines', 22, { mrna: 1900 }, ['lnp'], [['r', 'knowledge', 1.3], ['j', 'rnachemist', 2]], { big: true });
+  T('metabolomics', 6, 2018, 'Metabolomics and oncometabolites', 10, { data: 1e7, compute: 8e5 }, ['warburg'], [['r', 'data', 1.2]]);
   T('radioligand', 6, 2022, 'Radioligand therapy', 24, { isotopes: 4800, compounds: 80000 }, [], []);
   T('immunopeptidomics', 6, 2016, 'Immunopeptidomics', 26, { compute: 2.4e6, data: 3.2e7 }, [], []);
   T('neoantigen', 6, 2023, 'Personalised neoantigen vaccines', 28, { mrna: 2900, seq: 48000 }, ['mrna_vaccine', 'signatures'], []);
