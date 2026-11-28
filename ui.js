@@ -65,7 +65,8 @@
   function bar(frac, n) {
     frac = Math.max(0, Math.min(1, frac || 0));
     // drawn, not typed: block characters come from fallback fonts on iOS and leave seams
-    return '<span class="bar-in" style="width:' + (0.6 * n).toFixed(1) + 'em"><span class="bar-fill" style="width:' + (frac * 100).toFixed(1) + '%"></span></span>';
+    // one element, filled by a gradient: no inner box, so no sub-pixel gaps between fill and frame
+    return '<span class="bar-in" style="width:' + Math.round(7.2 * n) + 'px;background-image:linear-gradient(90deg,var(--accent) ' + (frac * 100).toFixed(1) + '%,transparent 0)"></span>';
   }
   function pct(frac) { var p = frac * 100; return (p > 0 && p < 10 ? p.toFixed(1) : String(Math.round(p))) + '%'; }
   function fields(root) {
