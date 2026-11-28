@@ -70,9 +70,21 @@
 <script src="notebook.js"></script>
 <script src="ui.js"></script>
 <script>
+/* Offline support, and updates: check for a new version on every launch and every return to the app; when a new service
+   worker takes over, save and reload once so the installed app does not lag behind the website. */
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname))) {
+  var hadController = !!navigator.serviceWorker.controller, reloading = false;
+  navigator.serviceWorker.addEventListener('controllerchange', function () {
+    if (!hadController || reloading) return;
+    reloading = true;
+    try { if (window.LongCure) window.LongCure.save(); } catch (e) { /* best effort */ }
+    location.reload();
+  });
   window.addEventListener('load', function () {
-    navigator.serviceWorker.register('sw.js').catch(function () { /* offline support is optional */ });
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (reg) {
+      reg.update();
+      document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') reg.update(); });
+    }).catch(function () { /* offline support is optional */ });
   });
 }
 </script>
