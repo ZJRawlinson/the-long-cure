@@ -310,6 +310,7 @@ button:active:not(:disabled) .cp { border-color: currentColor; }
 .menu-sec > * + * { margin-top: 8px; }
 .menu-sec .btns { display: flex; flex-wrap: wrap; gap: 8px; }
 .menu-sec button { text-align: center; min-width: 110px; }
+.menu-sec a.btn-link { display: inline-block; min-width: 110px; min-height: 44px; padding: 10px 10px; border: 1px solid var(--ink); color: var(--ink); text-align: center; text-decoration: none; }
 .menu-sec label { display: block; font-size: 15px; font-weight: 600; }
 textarea {
   display: block; width: 100%; min-height: 88px; resize: vertical;
