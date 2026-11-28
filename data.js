@@ -119,7 +119,7 @@
   /* Staff jobs. Staff live in housing (buildings with `house`) and arrive over time. Every job pays wages (coin in `in`).
      A job either converts `in` to `out`, or performs a craft (`craft`, crafts per second per worker). */
   D.JOBS = [
-    { id: 'copyist', name: 'Copyist', era: 0, req: null, next: 'assistant', out: { notes: 0.6 }, 'in': { coin: 0.01 }, text: 'Copies your case notes fair and keeps the candle trimmed.' },
+    { id: 'copyist', name: 'Apprentice', era: 0, req: null, next: 'assistant', out: { notes: 0.6 }, 'in': { coin: 0.01 }, text: 'Fetches and carries, writes up your case notes and keeps the candle trimmed. Every trade starts this way.' },
     { id: 'physician', name: 'Physician', era: 0, req: null, out: { coin: 0.12, patients: 0.012 }, 'in': {}, text: 'Takes fees, and sends you the patients nobody else can help.' },
     { id: 'burner', name: 'Charcoal burner', era: 0, req: null, out: { fuel: 0.5 }, 'in': { coin: 0.02 }, text: 'Stacks wood under turf and lets it smoulder for days.' },
     { id: 'scholar', name: 'Scholar', era: 0, req: 'fabrica', next: 'philosopher', out: { knowledge: 0.12 }, 'in': { coin: 0.05, notes: 0.25, specimens: 0.006 }, text: 'Reads Galen against the opened body and writes down where they disagree.' },
