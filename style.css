@@ -156,12 +156,16 @@ button:active:not(:disabled) .cp { border-color: currentColor; }
 .o-main { font-size: 20px; font-weight: 600; letter-spacing: 0.04em; }
 .o-sub { font-family: var(--mono); font-size: 13px; margin-top: 2px; }
 
-.craft-row { display: block; }
-.craft-row .item { display: block; width: 100%; }
-.craft-row .item + .item { margin-top: -4px; border-top-style: dashed; }
-.craft-row .x10 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding-top: 8px; padding-bottom: 8px; min-height: 44px; }
-.craft-row .x10 .name { flex: 0 0 auto; }
-.craft-row .x10 .cost { flex: 1 1 auto; margin-left: auto; padding-left: 0; text-align: right; }
+.craft-row { display: flex; align-items: stretch; }
+.craft-row .item { flex: 1 1 auto; min-width: 0; width: auto; padding-top: 8px; padding-bottom: 8px; }
+.craft-row .item .count { font-family: inherit; font-size: 13px; font-weight: 400; color: var(--muted); margin-left: 4px; }
+.craft-row .item .eta:empty { display: none; }
+.craft-row .item .eta { display: block; }
+.craft-row .x10 { flex: 0 0 56px; margin-left: -1px; padding: 4px; min-height: 0; font-size: 14px; color: var(--muted); text-align: center; }
+.craft-row + .craft-row { margin-top: 6px; }
+.craft-row .item .row { display: block; }
+.craft-row .item .cost { display: block; padding-left: 0; margin: 2px 0 0; text-align: left; }
+.craft-row .x10:not(:disabled) { color: var(--ink); }
 
 .group > * + * { margin-top: 8px; }
 .group + .group { margin-top: 14px; }

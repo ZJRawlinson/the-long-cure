@@ -468,10 +468,8 @@
       '<button type="button" class="item craft" data-act="craft" data-id="' + c.id + '" data-n="1">' +
       '<span class="row"><span class="name">' + esc(c.name) + ' <span class="count" data-f="made"></span>' + newTag('c.' + c.id) + '</span> ' +
       '<span class="cost" data-f="cost">' + costSkel(c.cost) + '</span></span>' +
-      '<span class="row"><span class="sub" data-f="lc"></span> <span class="eta" data-f="eta"></span></span>' +
-      ' <span class="flav">' + esc(c.text) + '</span></button>' +
-      '<button type="button" class="item craft x10" data-act="craft" data-id="' + c.id + '" data-n="10">' +
-      '<span class="name">\u00d710</span> <span class="cost" data-f="cost10">' + costSkel(c.cost) + '</span></button></div>';
+      '<span class="eta" data-f="eta"></span></button>' +
+      '<button type="button" class="x10" data-act="craft" data-id="' + c.id + '" data-n="10" aria-label="Make 10 ' + esc(lc(c.out)) + '">\u00d710</button></div>';
   }
   function bldHtml(b) {
     return '<div class="qrow"><button type="button" class="item bld" data-act="build" data-id="' + b.id + '">' +
@@ -554,7 +552,7 @@
     list = root.querySelectorAll('[data-craft]');
     for (i = 0; i < list.length; i++) {
       var bs = list[i].querySelectorAll('button'), f = fields(list[i]);
-      r.crafts[list[i].getAttribute('data-craft')] = { b1: bs[0], b10: bs[1], f: f, p1: partsOf(f.cost), p10: partsOf(f.cost10) };
+      r.crafts[list[i].getAttribute('data-craft')] = { b1: bs[0], b10: bs[1], f: f, p1: partsOf(f.cost), p10: null };
     }
     list = root.querySelectorAll('[data-act="build"]');
     for (i = 0; i < list.length; i++) { var bf = fields(list[i]); r.blds[list[i].getAttribute('data-id')] = { el: list[i], f: bf, p: partsOf(bf.cost) }; }
@@ -576,9 +574,7 @@
       var cost = E.craftCost(state, c), cost10 = craftTimes(c, 10);
       var can = E.canAfford(state, cost);
       paintCost(cr.p1, cost);
-      paintCost(cr.p10, cost10);
-      setText(cr.f.made, '(made ' + E.fmtInt(Math.floor((state.made[id] || 0) + 1e-9)) + ')');
-      setHtml(cr.f.lc, 'cost now ' + pct(E.learnFactor(state, c) * (m.craft[id] || 1)) + ' of the first \u00b7 <span class="cp">+1 ' + rn(c.out) + ' each</span>');
+      setText(cr.f.made, E.fmtInt(Math.floor((state.made[id] || 0) + 1e-9)) + ' made');
       setText(cr.f.eta, can ? '' : etaText(eta(cost, rates)));
       setDisabled(cr.b1, !can);
       setDisabled(cr.b10, !E.canAfford(state, cost10));
