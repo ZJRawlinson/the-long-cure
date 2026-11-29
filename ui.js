@@ -94,9 +94,13 @@
   }
   function fmtRes(id, x) { return WHOLE[id] ? E.fmtInt(x) : E.fmt(x); }
   function logText(t) { return String(t).replace(/^\d{3,4}s?: /, '').replace(/\bphase (i{1,3})\b/g, function (m, r) { return 'phase ' + r.toUpperCase(); }); }
+  // a rate in the unit that reads best: per second, per minute or per hour for slow trickles
+  function perT(x) { var a = Math.abs(x); if (a >= 0.1 || a === 0) return [fmtSmall(x), '/s']; if (a * 60 >= 1) return [fmtSmall(x * 60), '/min']; return [fmtSmall(x * 3600), '/h']; }
+  function rateOf(x, name) { var p = perT(x); return p[0] + ' ' + name + p[1]; }   // '1.5 case records/min'
+  function rateNum(x) { var p = perT(x); return p[0] + p[1]; }                     // '1.5/min'
   function flowHtml(o, sign) { // {res: perSecond} -> ['+0.5 coal/s', ...]
     var out = [];
-    for (var r in o) if (o[r] > 0) out.push(sign + fmtSmall(o[r]) + ' ' + rn(r) + '/s');
+    for (var r in o) if (o[r] > 0) out.push(sign + rateOf(o[r], rn(r)));
     return out;
   }
 
@@ -394,7 +398,7 @@
       setClass(row.cap, 'full', full);
       setClass(row.tr, 'is-full', full);
       if (r.rare) { var arr = E.anomalyRate(state); setText(row.rate, arr ? '1 per ' + E.fmtTime(1 / arr) : ''); }
-      else setText(row.rate, zero ? '' : (rt > 0 ? '+' : '') + fmtSmall(rt) + '/s');
+      else setText(row.rate, zero ? '' : (rt > 0 ? '+' : '') + rateNum(rt));
       setClass(row.rate, 'neg', rt < 0 && !zero);
     });
     setHidden(el.resBox, !any);
@@ -496,8 +500,8 @@
   }
   function bldProd(b, m, caps) {
     var parts = [], r, x = [], k = (m.b[b.id] || 1);
-    for (r in (b.out || {})) if (r !== 'patients') x.push('+' + fmtSmall(b.out[r] * k * (m.r[r] || 1)) + ' ' + rn(r) + '/s');
-    if (b.out && b.out.patients) parts.push('brings in +' + fmtSmall(b.out.patients * k * (m.r.patients || 1)) + ' ' + rn('patients') + '/s');   // patients are not made
+    for (r in (b.out || {})) if (r !== 'patients') x.push('+' + rateOf(b.out[r] * k * (m.r[r] || 1), rn(r)));
+    if (b.out && b.out.patients) parts.push('brings in +' + rateOf(b.out.patients * k * (m.r.patients || 1), rn('patients')));   // patients are not made
     if (x.length) parts.push('makes ' + x.join(', '));
     x = flowHtml(b['in'] || {}, '');
     if (x.length) parts.push('uses ' + x.join(', '));
@@ -657,8 +661,8 @@
   var openJobs = {};   // job cards the player has opened (this session)
   function jobSummary(j) { // the job in a line: what one worker makes
     var p = jobPer(j);
-    var outs = p.craft ? ['+' + fmtSmall(p.crate) + ' ' + rn(p.craft.out) + '/s'] : flowHtml(p.out, '+'), costs = [], need = jobNeed(j, 1), r;
-    for (r in need) costs.push('\u2212' + fmtSmall(need[r]) + ' ' + rn(r) + '/s');
+    var outs = p.craft ? ['+' + rateOf(p.crate, rn(p.craft.out))] : flowHtml(p.out, '+'), costs = [], need = jobNeed(j, 1), r;
+    for (r in need) costs.push('\u2212' + rateOf(need[r], rn(r)));
     return outs.join(', ') + (costs.length ? ' <span class="jcost">\u00b7 ' + costs.join(', ') + '</span>' : '');
   }
   function jobHtml(j) {
@@ -975,7 +979,7 @@
       var info = E.trialInfo(state, h), isRunning = info.status === 1;
       setText(f.stage, stageText(info));
       paintCost(x.setup, info.setup);
-      setText(f.info, 'Enrols up to ' + fmtSmall(info.enrolRate) + ' patients/s \u00b7 ' +
+      setText(f.info, 'Enrols up to ' + rateOf(info.enrolRate, 'patients') + ' \u00b7 ' +
         (info.fails ? info.fails + ' earlier ' + plural(info.fails, 'failure', 'failures') : 'no earlier failures'));
       setHidden(f.prog, !isRunning);
       setHidden(f.sizes, isRunning);
@@ -986,11 +990,11 @@
         setHtml(f.ppnote, supplyNote(info, left, ppR, 'enrolment is complete')); setHidden(f.ppnote, !ppR.short.length);
         setHtml(f.bar, bar(info.got / info.n, 20));
         setHtml(f.enr, '<span class="cp">enrolled ' + E.fmtInt(Math.floor(info.got + 1e-9)) + ' / ' + E.fmtInt(info.n) + '</span>');
-        setText(f.rate, 'Enrolling ' + fmtSmall(tf.rate) + ' patients/s (' + sizeLabel(info, st) + (info.isPhase1 ? '' : ' size') + ')' +
+        setText(f.rate, 'Enrolling ' + rateOf(tf.rate, 'patients') + ' (' + sizeLabel(info, st) + (info.isPhase1 ? '' : ' size') + ')' +
           (tf.rate > 1e-12 ? ' \u00b7 about ' + E.fmtTime(Math.max(1, Math.ceil(left / tf.rate))) + ' left' : ''));
         var pause = '';
         if (tf.rate < 1e-12) pause = 'Paused: ' + (tf.lim ? 'short of ' + rn(tf.lim) : 'no patients') + '.';
-        else if (tf.rate < tf.max * 0.95) pause = 'Slowed: ' + (tf.lim ? 'short of ' + rn(tf.lim) : 'no patients waiting; enrolling them as they arrive (' + fmtSmall(tf.inflow) + '/s)') + '.';
+        else if (tf.rate < tf.max * 0.95) pause = 'Slowed: ' + (tf.lim ? 'short of ' + rn(tf.lim) : 'no patients waiting; enrolling them as they arrive (' + rateNum(tf.inflow) + ')') + '.';
         setHtml(f.pause, pause); setHidden(f.pause, !pause);
       } else {
         var nFull = info.sizes[info.isPhase1 ? 0 : 1].n;
