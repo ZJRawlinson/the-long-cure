@@ -1095,7 +1095,7 @@
     var un = [];
     D.JOBS.forEach(function (j) { if (j.req === t.id) un.push('job: ' + j.name); });
     D.BUILDINGS.forEach(function (b) { if (b.req === t.id) un.push(b.name); });
-    D.CRAFTS.forEach(function (c) { if (c.req === t.id) un.push('make ' + idx.res[c.out].name); });
+    D.CRAFTS.forEach(function (c) { if (c.req === t.id) un.push(idx.res[c.out].name); });
     D.THERAPIES.forEach(function (h) { if (h.req === t.id) un.push('therapy: ' + h.name); });
     if (un.length) out.push('Unlocks ' + un.join(', '));
     if (t.opens != null) out.push('Opens a new era');
