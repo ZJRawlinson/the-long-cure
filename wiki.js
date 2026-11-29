@@ -20,7 +20,7 @@
   function jobLink(id) { var j = E.job(id); return j ? '<a href="#Workers/' + id + '">' + esc(j.name) + '</a>' : esc(id); }
   function costHtml(c) { var o = []; for (var r in c) o.push('<span class="mono">' + fmt(c[r]) + ' ' + resLink(r) + '</span>'); return o.join(', ') || '—'; }   // costs read as in the game: wholly monospaced
   // per second, or per minute / per hour for slow trickles, as in the game
-  function perT(x) { var a = Math.abs(x); if (a >= 0.1 || a === 0) return [x, '/s']; if (a * 60 >= 1) return [x * 60, '/min']; return [x * 3600, '/h']; }
+  function perT(x) { var a = Math.abs(x); if (a >= 0.1 || a === 0) return [x, '/s']; if (a * 60 >= 0.1) return [x * 60, '/min']; return [x * 3600, '/h']; }
   function flowHtml(o, unit) { var a = []; for (var r in (o || {})) { var p = unit ? [o[r], unit] : perT(o[r]); a.push('<span class="mono">' + fmt(p[0]) + ' ' + resLink(r) + p[1] + '</span>'); } return a.join(', '); }
   function table(head, rows) {
     return '<div class="scroll"><table class="wikitable"><thead><tr>' + head.map(function (h) { return '<th>' + h + '</th>'; }).join('') +
