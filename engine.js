@@ -816,8 +816,8 @@
       var ok = false; try { ok = !!h.test(s, E, ctx || {}); } catch (e) { ok = false; }
       if (!ok) return;
       g.honours[h.id] = 1; g.cites += D.HONOUR_CITES; g.earned += D.HONOUR_CITES; got.push(h);
-      // short form for the journal: 'Name: what you did. +10 citations.' (lead-ins and attributions stay in the list and the wiki)
-      var what = h.text.replace(/\s*\([^()]*\)\s*$/, '').replace(/^[^:.]{1,40}:\s+/, '');
+      // journal form: 'Name: what you did. (Attribution.) +10 citations.'
+      var what = h.text.replace(/^[^:.(]{1,40}:\s+/, '');   // drop a lead-in like 'Keep the candle lit:'; the attribution stays
       var q = /[?!]$/.test(h.name);   // 'Association or Causation? Identify ...'
       what = (q ? what.charAt(0).toUpperCase() : what.charAt(0).toLowerCase()) + what.slice(1);
       E.log(s, 'honour', h.name.replace(/[.]$/, '') + (q ? ' ' : ': ') + what + ' +' + D.HONOUR_CITES + ' citations.');
