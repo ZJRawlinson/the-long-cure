@@ -95,7 +95,7 @@
   function fmtRes(id, x) { return WHOLE[id] ? E.fmtInt(x) : E.fmt(x); }
   function logText(t) { return String(t).replace(/^\d{3,4}s?: /, '').replace(/\bphase (i{1,3})\b/g, function (m, r) { return 'phase ' + r.toUpperCase(); }); }
   // a rate in the unit that reads best: per second, per minute or per hour for slow trickles
-  function perT(x) { var a = Math.abs(x); if (a >= 0.1 || a === 0) return [fmtSmall(x), '/s']; if (a * 60 >= 1) return [fmtSmall(x * 60), '/min']; return [fmtSmall(x * 3600), '/h']; }
+  function perT(x) { var a = Math.abs(x); if (a >= 0.1 || a === 0) return [fmtSmall(x), '/s']; if (a * 60 >= 0.1) return [fmtSmall(x * 60), '/min']; return [fmtSmall(x * 3600), '/h']; }
   function rateOf(x, name) { var p = perT(x); return p[0] + ' ' + name + p[1]; }   // '1.5 case records/min'
   function rateNum(x) { var p = perT(x); return p[0] + p[1]; }                     // '1.5/min'
   function flowHtml(o, sign) { // {res: perSecond} -> ['+0.5 coal/s', ...]
