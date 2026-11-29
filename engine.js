@@ -129,6 +129,9 @@
     if (!s || !s.tech) return y;
     for (id in s.tech) if (idx.tech[id] && idx.tech[id].year > y) y = idx.tech[id].year;
     for (id in s.ther) if (s.ther[id].st === 2 && idx.ther[id] && idx.ther[id].year > y) y = idx.ther[id].year;
+    // kept inside the current era's span: an early discovery of the next era does not move the calendar on
+    var span = (D.ERAS[s.era || 0] || {}).span || '', m = span.match(/(\d{3,4})\D+(\d{3,4})?/);
+    if (m) { var lo = +m[1], hi = m[2] ? +m[2] : Infinity; y = Math.max(lo, Math.min(hi, y)); }
     return y;
   };
 
