@@ -289,4 +289,11 @@ test('every treatment a discovery waits for exists and is reachable before it', 
     assert.ok(h.req !== t.id, t.id + ' needs its own therapy');
   }); });
 });
+test('a save from the doubled-worker days comes back with half the workers', function () {
+  var s = E.newState(1); s.pop = 40; s.jobs.copyist = 20; s.jobs.burner = 1; delete s.ss;
+  var f = E.deserialize(E.serialize(s));
+  assert.strictEqual(Math.floor(f.pop), 20); assert.strictEqual(f.jobs.copyist, 10); assert.strictEqual(f.jobs.burner, 1);
+  assert.ok(E.employed(f) <= Math.floor(f.pop));
+  var g = E.deserialize(E.serialize(f)); assert.strictEqual(Math.floor(g.pop), 20);   // converted once only
+});
 console.log(n + ' tests passed');
