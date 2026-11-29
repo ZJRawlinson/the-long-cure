@@ -19,7 +19,9 @@
   function bldLink(id) { var b = E.building(id); return b ? '<a href="#Institutions/' + id + '">' + esc(b.name) + '</a>' : esc(id); }
   function jobLink(id) { var j = E.job(id); return j ? '<a href="#Workers/' + id + '">' + esc(j.name) + '</a>' : esc(id); }
   function costHtml(c) { var o = []; for (var r in c) o.push('<span class="mono">' + fmt(c[r]) + ' ' + resLink(r) + '</span>'); return o.join(', ') || '—'; }   // costs read as in the game: wholly monospaced
-  function flowHtml(o, unit) { var a = []; for (var r in (o || {})) a.push('<span class="mono">' + fmt(o[r]) + ' ' + resLink(r) + (unit || '/s') + '</span>'); return a.join(', '); }
+  // per second, or per minute / per hour for slow trickles, as in the game
+  function perT(x) { var a = Math.abs(x); if (a >= 0.1 || a === 0) return [x, '/s']; if (a * 60 >= 1) return [x * 60, '/min']; return [x * 3600, '/h']; }
+  function flowHtml(o, unit) { var a = []; for (var r in (o || {})) { var p = unit ? [o[r], unit] : perT(o[r]); a.push('<span class="mono">' + fmt(p[0]) + ' ' + resLink(r) + p[1] + '</span>'); } return a.join(', '); }
   function table(head, rows) {
     return '<div class="scroll"><table class="wikitable"><thead><tr>' + head.map(function (h) { return '<th>' + h + '</th>'; }).join('') +
       '</tr></thead><tbody>' + rows.join('') + '</tbody></table></div>';
@@ -160,7 +162,7 @@
         var c = j.craft ? E.craftDef(j.craft) : null;
         var prev = E.jobFrom(j.id), lineage = (prev ? '<span class="who">Evolves from ' + jobLink(prev.id) + '.</span>' : '') + (j.next ? '<span class="who">Evolves into ' + jobLink(j.next) + '.</span>' : '') + (j.until != null ? '<span class="who">No longer needed after ' + eraLink(j.until) + '.</span>' : '');
         return row('Workers-' + j.id, ['<b>' + esc(j.name) + '</b><span class="who">' + esc(j.text) + '</span>' + lineage, reqOf(j),
-          c ? '<span class="mono">' + j.rate + '</span> ' + resLink(c.out) + '/s, paying its <a href="#Making/' + c.id + '">making cost</a>' : flowHtml(j.out),
+          c ? (function () { var p = perT(j.rate); return '<span class="mono">' + fmt(p[0]) + '</span> ' + resLink(c.out) + p[1]; })() + ', paying its <a href="#Making/' + c.id + '">making cost</a>' : flowHtml(j.out),
           flowHtml(ins) || '—']);
       })));
     });
@@ -223,7 +225,7 @@
 
   P.Clinical_trials = function () {
     var T = D.TRIALS, rows = D.ERAS.map(function (e, i) {
-      return row('', [esc(e.name), num(T.stages(i)), T.names[T.stages(i)].join(' → '), num(fmt(T.setup[i])), num(fmt(T.perPt[i])), num(fmt(T.enrol[i]) + '/s')]);
+      return row('', [esc(e.name), num(T.stages(i)), T.names[T.stages(i)].join(' → '), num(fmt(T.setup[i])), num(fmt(T.perPt[i])), num((function () { var p = perT(T.enrol[i]); return fmt(p[0]) + p[1]; })())]);
     });
     return { title: 'Clinical trials', html:
       '<p>A therapy must pass every stage of its trial in the Clinic before it is in practice. Trials draw patients from your pool and cost coin to open and per patient enrolled; some therapies also need supplies per patient.</p>' +
