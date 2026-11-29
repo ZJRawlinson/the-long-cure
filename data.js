@@ -160,7 +160,7 @@
      boost = {job: fraction} added to that job's output per building. */
   D.BUILDINGS = [
     // era 0
-    { id: 'lodgings', name: 'Lodgings', era: 0, req: null, cost: { coin: 10, notes: 6 }, ratio: 1.22, house: 1, text: 'Rooms above a shop for two more pairs of hands.' },
+    { id: 'lodgings', name: 'Lodgings', era: 0, req: null, cost: { coin: 10, notes: 6 }, ratio: 1.22, house: 1, text: 'A room above a shop for one more pair of hands.' },
     { id: 'patron', name: 'Patron', era: 0, req: null, cost: { notes: 20 }, ratio: 1.22, out: { coin: 0.1 }, text: 'A dedication on the title page; a purse in return.' },
     { id: 'strongbox', name: 'Strongbox', era: 0, req: null, cost: { coin: 40 }, ratio: 1.18, cap: { coin: 100 }, text: 'Iron-bound, two locks, kept under the bed.' },
     { id: 'study', name: 'Study', era: 0, req: null, cost: { coin: 25 }, ratio: 1.22, cap: { notes: 50, knowledge: 30 }, text: 'Shelves, a lockable chest and a table by the window.' },
@@ -288,7 +288,7 @@
 
   /* Staff scale (Nov 2026): twice the people, each doing half as much, so there are hands enough for every job while a fully
      staffed institution makes what it did before. Housing is doubled; every job's output, inputs, wages and craft rate halved. */
-  D.STAFF_SCALE = 2;
+  D.STAFF_SCALE = 1;   // Nov 2026: back to 1 (was 2): fewer workers, each making twice as much
   D.JOBS.forEach(function (j) {
     ['out', 'in'].forEach(function (k) { if (j[k]) for (var r in j[k]) j[k][r] /= D.STAFF_SCALE; });
     if (j.rate) j.rate /= D.STAFF_SCALE;

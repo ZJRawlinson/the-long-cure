@@ -56,7 +56,7 @@
   // ── state
   E.newState = function (now, legacy) {
     var s = { v: SAVE_VERSION, t: now || 0, played: 0, era: 0, res: {}, bld: {}, tech: {}, ther: {}, seen: {}, rev: {},
-      made: {}, jobs: {}, vis: {}, peak: {}, pop: 0, popT: 0, log: [], ev: {}, nextEv: 300, seed: ((now || 1) >>> 0) || 1, clicks: 0,
+      made: {}, jobs: {}, vis: {}, peak: {}, ss: D.STAFF_SCALE || 1, pop: 0, popT: 0, log: [], ev: {}, nextEv: 300, seed: ((now || 1) >>> 0) || 1, clicks: 0,
       won: false, wonAt: 0, startedAt: now || 0, legacy: legacy || E.newLegacy(), lab: newLab(), queue: [], insight: {}, anomT: 0 };
     D.RES.forEach(function (r) { s.res[r.id] = 0; });
     E.log(s, 'era', D.ERAS[0].intro);
@@ -87,6 +87,12 @@
     if (!(f.era >= 0 && f.era < D.ERAS.length)) f.era = Math.max(0, Math.min(D.ERAS.length - 1, Math.floor(f.era) || 0));
     if ((s.v || 1) < 2) migrate1(f);
     if (!(f.pop >= 0)) f.pop = 0;
+    var ss = D.STAFF_SCALE || 1, was = s.ss || 2;   // saves from before staff scale was recorded used 2
+    if (was !== ss) {   // the same work done by fewer (or more) hands: scale workers, never below one in a staffed job
+      var fk = ss / was; f.pop = Math.floor(f.pop * fk);
+      for (var jj in f.jobs) if (f.jobs[jj] > 0) f.jobs[jj] = Math.max(1, Math.floor(f.jobs[jj] * fk));
+      f.ss = ss;
+    }
     for (var h in f.ther) {
       var st = f.ther[h];
       if (!st || typeof st !== 'object') { delete f.ther[h]; continue; }
