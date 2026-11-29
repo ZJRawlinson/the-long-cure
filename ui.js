@@ -374,9 +374,10 @@
     setText(el.era, era.name);
     setText(el.span, era.span);
     setText(el.line, state.tech.bills
-      ? 'Of every 100 cancer deaths, ' + Math.round(E.survival(state).overall * 100) + ' are now averted.'
+      ? avertedLine(E.survival(state).overall)
       : 'No one counts the dead.');
   }
+  function avertedLine(f) { var n = Math.round(f * 100); return 'Of every 100 cancer deaths, ' + n + (n === 1 ? ' is' : ' are') + ' now averted.'; }
   function madeOf(resId) { var c = E.craftFor(resId); return c ? Math.floor((state.made[c.id] || 0) + 1e-9) : 0; }
   function updateResources(F) {
     var any = false, caps = E.caps(state), rates = F.net;
@@ -1059,7 +1060,7 @@
     }
     if (state.tech.bills) {
       h.push('<h2>The count</h2>');
-      h.push('<p>Of every 100 cancer deaths, ' + Math.round(sv.overall * 100) + ' are now averted.</p>' +
+      h.push('<p>' + avertedLine(sv.overall) + '</p>' +
         '<p class="mono"><span class="bar" aria-hidden="true">' + bar(sv.overall, 20) + '</span>' + pct(sv.overall) + '</p>');
     }
     if (has.types) {
